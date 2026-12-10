@@ -7,6 +7,8 @@ export const motionConfig = {
   typewriter: true, // headings typed out with caret (Figma Typewriter code behavior)
   // site UI not in the design
   langSwitch: true, // small EN / عربي link in the nav
+  // polish layer (not in Figma)
+  spacing: true, // tighter section gaps + footer band + softer justified text (app/fixes.css, .mx-sp)
 } as const;
 
 export type MotionConfig = typeof motionConfig;

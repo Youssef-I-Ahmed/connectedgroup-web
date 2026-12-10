@@ -7,3 +7,24 @@ html[dir="rtl"] .n-8-3073 { scale: -1 1; }
 
 /* AR: phone number must read left-to-right */
 html[dir="rtl"] [data-i18n^="+"] .tx { direction: ltr; unicode-bidi: isolate; text-align: right; }
+
+/* ===== Spacing polish (flag: spacing). Desktop only, units = Figma design units. =====
+   Absolute nodes are moved with margin-top (translate is reserved for the appear effect). */
+.mx-lang { top: calc(44 * var(--u)); } /* center on nav pill (nav 36+47/2 = 59.5) */
+
+/* Justified paragraphs: keep justify (Figma), shrink word gaps */
+.mx-sp :is(.n-21-7084, .n-11-11586, .n-8-4713, .n-12-11720, .n-12-12504) { hyphens: auto; -webkit-hyphens: auto; text-wrap: pretty; }
+html[lang="ar"] .mx-sp :is(.n-21-7084, .n-11-11586, .n-8-4713, .n-12-11720, .n-12-12504) { hyphens: manual; }
+
+/* Home: tighten gaps around Vision/Mission, trim band under footer */
+.mx-sp .cg-home .n-3-2096 { margin-top: calc(-70 * var(--u)); }
+.mx-sp .cg-home .n-11-11395 { margin-top: calc(-120 * var(--u)); }
+.mx-sp .cg-home > div { height: calc(2449 * var(--u)); }
+
+/* About: same rhythm, everything below the man section moves up 70 */
+.mx-sp .cg-about :is(.n-8-6212, .n-4-166, .n-4-168, .n-8-5710, .n-11-11209) { margin-top: calc(-70 * var(--u)); }
+.mx-sp .cg-about > div { height: calc(3746 * var(--u)); }
+
+/* Short pages: footer band */
+.mx-sp :is(.cg-subsidiaries, .cg-careers) > div { height: calc(1095 * var(--u)); }
+.mx-sp .cg-connect > div { height: calc(1254 * var(--u)); }
