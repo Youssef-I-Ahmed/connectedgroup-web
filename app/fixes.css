@@ -19,6 +19,9 @@ html[lang="ar"] .mx-sp :is(.n-21-7084, .n-11-11586, .n-8-4713, .n-12-11720, .n-1
 /* AR home: the ring art is not mirrored, so keep the About text at the same physical spot (centered in the ring) */
 html[dir="rtl"] .mx-sp .cg-home .n-22-7238 { inset-inline-start: calc(379 * var(--u)); }
 
+/* AR careers: subtitle box is Figma-centered and wider than the Arabic text; align it to the title edge */
+html[dir="rtl"] .mx-sp .cg-careers :is(.n-12-11608, .n-12-11719) { text-align: start; }
+
 /* Home: tighten gaps around Vision/Mission, trim band under footer */
 .mx-sp .cg-home .n-3-2096 { margin-top: calc(-70 * var(--u)); }
 .mx-sp .cg-home .n-11-11395 { margin-top: calc(-120 * var(--u)); }
