@@ -16,6 +16,9 @@ html[dir="rtl"] [data-i18n^="+"] .tx { direction: ltr; unicode-bidi: isolate; te
 .mx-sp :is(.n-21-7084, .n-11-11586, .n-8-4713, .n-12-11720, .n-12-12504) { hyphens: auto; -webkit-hyphens: auto; text-wrap: pretty; }
 html[lang="ar"] .mx-sp :is(.n-21-7084, .n-11-11586, .n-8-4713, .n-12-11720, .n-12-12504) { hyphens: manual; }
 
+/* AR home: the ring art is not mirrored, so keep the About text at the same physical spot (centered in the ring) */
+html[dir="rtl"] .mx-sp .cg-home .n-22-7238 { inset-inline-start: calc(379 * var(--u)); }
+
 /* Home: tighten gaps around Vision/Mission, trim band under footer */
 .mx-sp .cg-home .n-3-2096 { margin-top: calc(-70 * var(--u)); }
 .mx-sp .cg-home .n-11-11395 { margin-top: calc(-120 * var(--u)); }
