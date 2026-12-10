@@ -6,7 +6,7 @@ export const SLUGS = ["home", "about", "subsidiaries", "careers", "news", "conne
 export type Slug = (typeof SLUGS)[number];
 
 type PageData = { height: number; width: number; html: string };
-const data = pages as Record<string, PageData>;
+const data = pages as unknown as Record<string, PageData>; // pages.json also holds `_parts` (mobile fragments)
 const dict = ar as Record<string, string>;
 
 const unescape = (s: string) =>
