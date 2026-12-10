@@ -50,3 +50,8 @@ html[lang="ar"] .mx-sp :is(.n-21-7084, .n-11-11586, .n-8-4713, .n-12-11720, .n-1
 }
 @keyframes mx-hero-settle { from { transform: scale(1.12); opacity: .35; } 40% { opacity: 1; } to { transform: scale(1); opacity: 1; } }
 @keyframes mx-hero-rise { from { clip-path: inset(0 0 100% 0); transform: translateY(40%); opacity: 0; } to { clip-path: inset(0 0 -20% 0); transform: none; opacity: 1; } }
+
+/* ===== C1 Heading mask reveal (flag headingReveal, lib/fx/heading-reveal.js) =====
+   Above-the-fold headings are hidden before first paint; JS shows them. Safety: shown after 2.5s anyway. */
+html.mx-appear.mxf-headingReveal :is(.cg-news .n-12-12503, .cg-connect .n-3-1507) { visibility: hidden; animation: mx-hd-safety 0s 2.5s forwards; }
+@keyframes mx-hd-safety { to { visibility: visible; } }
