@@ -9,6 +9,7 @@ import mountStickyNav from "@/lib/fx/sticky-nav.js";
 import mountHeadingReveal from "@/lib/fx/heading-reveal.js";
 import mountParallax from "@/lib/fx/parallax.js";
 import mountRingZoom from "@/lib/fx/ring-zoom.js";
+import mountValuesLine from "@/lib/fx/values-line.js";
 import { mountRefreshOnAppear } from "@/lib/fx/gsap.js";
 
 export default function SiteShell({ children, lang, slug }: { children: ReactNode; lang: Lang; slug: Slug }) {
@@ -27,6 +28,7 @@ export default function SiteShell({ children, lang, slug }: { children: ReactNod
     if (motionConfig.headingReveal) cleanups.push(mountHeadingReveal(root));
     if (motionConfig.parallax) cleanups.push(mountParallax(root));
     if (motionConfig.ringZoom) cleanups.push(mountRingZoom(root));
+    if (motionConfig.valuesLine) cleanups.push(mountValuesLine(root));
     return () => {
       cleanups.forEach((c) => c && c());
       root.classList.remove("mx-hover", "mx-appear");

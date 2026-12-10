@@ -64,3 +64,20 @@ html.mx-appear.mxf-headingReveal :is(.cg-news .n-12-12503, .cg-connect .n-3-1507
 
 /* ===== B2 Ring zoom-through (flag ringZoom, lib/fx/ring-zoom.js). Origin = center of the About text. ===== */
 .mx-ring { position: absolute; inset: 0; scale: var(--mx-rs, 1); transform-origin: 54.5% 55.4%; will-change: scale; }
+
+/* ===== D1 Values scrub line draw (flag valuesLine, lib/fx/values-line.js) ===== */
+/* desktop: Figma line stays as a faint track; a clone of it is revealed top to bottom (its box is rotated 90deg) */
+.mx-vbase { opacity: .28; }
+.mx-vfill { clip-path: inset(-4px calc((1 - var(--mx-vp, 0)) * 100%) -4px 0); }
+.mx-vi { transition: opacity .6s ease; }
+.mx-vi:not(.mx-on) { opacity: .32; }
+.cg-about .mx-vdisc { transition: background-color .45s ease; }
+.cg-about .mx-vn.mx-on .mx-vdisc { background: rgb(176, 155, 120) !important; }
+.cg-about .mx-vn .tx { transition: color .45s ease; }
+.cg-about .mx-vn.mx-on .tx { color: #fff !important; }
+/* mobile */
+.mx-vtrack::after { content: ""; position: absolute; inset-inline-start: calc(21 * var(--m)); top: calc(10 * var(--m)); bottom: calc(10 * var(--m)); width: calc(4 * var(--m));
+  border-radius: 4px; background: var(--brown); transform-origin: top; transform: scaleY(var(--mx-vp, 0)); }
+.mx-vtrack::before { opacity: .25; }
+.m-num.mx-vn { z-index: 1; transition: background-color .45s ease, color .45s ease; }
+.m-num.mx-vn.mx-on { background: #b09b78; color: #fff; }

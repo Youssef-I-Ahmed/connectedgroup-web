@@ -14,6 +14,7 @@ export const motionConfig = {
   headingReveal: true, // C1 big headings rise line by line from a mask (lib/fx/heading-reveal.js)
   parallax: true, // B1 hero photo + about 3D art drift slower than the page (lib/fx/parallax.js)
   ringZoom: true, // B2 home About: scrolling past zooms into the gold ring (lib/fx/ring-zoom.js)
+  valuesLine: true, // D1 About values: line fills on scroll, numbers turn gold when reached (lib/fx/values-line.js)
   spacing: true, // tighter section gaps + footer band + softer justified text (app/fixes.css, .mx-sp)
 } as const;
 
