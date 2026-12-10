@@ -1,0 +1,9 @@
+/* Hand fixes on top of generated.css (never edit generated.css). */
+
+/* AR (RTL): mirror the hero photo and the about 3D art so they sit on the mirrored side of the text.
+   Portrait (8-6435) stays unflipped. */
+html[dir="rtl"] .n-3-840,
+html[dir="rtl"] .n-8-3073 { scale: -1 1; }
+
+/* AR: phone number must read left-to-right */
+html[dir="rtl"] [data-i18n^="+"] .tx { direction: ltr; unicode-bidi: isolate; text-align: right; }

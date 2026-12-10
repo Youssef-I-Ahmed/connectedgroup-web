@@ -1,0 +1,12 @@
+// Every motion/effect is behind a flag. Old options stay; flip to compare.
+// Design-native = behaviors that exist in the Figma file itself.
+export const motionConfig = {
+  // design-native (from Figma behaviors)
+  hover: true, // nav/buttons scale on hover (Figma "hover" behavior)
+  appear: true, // sections slide up 150px + fade on view/load (Figma "appear")
+  typewriter: true, // headings typed out with caret (Figma Typewriter code behavior)
+  // site UI not in the design
+  langSwitch: true, // small EN / عربي link in the nav
+} as const;
+
+export type MotionConfig = typeof motionConfig;

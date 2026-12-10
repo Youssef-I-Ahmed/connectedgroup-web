@@ -1,0 +1,20 @@
+import type { ReactNode } from "react";
+import { fontVars } from "./fonts";
+import { motionConfig } from "./motion-config";
+import "../app/globals.css";
+import "../app/generated.css";
+import "../app/fixes.css";
+
+// Hide "appear" elements before first paint so they don't flash (skipped for reduced motion).
+const preAppear = `try{if(${motionConfig.appear}&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('mx-appear')}catch(e){}`;
+
+export default function RootLayout({ children, lang }: { children: ReactNode; lang: "en" | "ar" }) {
+  return (
+    <html lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} className={fontVars} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: preAppear }} />
+      </head>
+      <body>{children}</body>
+    </html>
+  );
+}
