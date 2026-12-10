@@ -52,3 +52,8 @@ html[lang="ar"] .cg-page [lang="ar"] * { font-family: var(--f-alexandria), sans-
 @media (prefers-reduced-motion: reduce) {
   .mx-appear [data-appear] { transition: none !important; opacity: 1 !important; translate: none !important; }
 }
+
+/* Lenis (flag smoothScroll) */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: clip; }

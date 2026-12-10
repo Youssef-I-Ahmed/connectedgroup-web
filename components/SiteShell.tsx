@@ -4,6 +4,8 @@ import { motionConfig } from "@/lib/motion-config";
 import type { Lang, Slug } from "@/lib/pages";
 import mountAppear from "@/lib/fx/appear.js";
 import mountTypewriter from "@/lib/fx/typewriter.js";
+import mountLenis from "@/lib/fx/lenis.js";
+import { mountRefreshOnAppear } from "@/lib/fx/gsap.js";
 
 export default function SiteShell({ children, lang, slug }: { children: ReactNode; lang: Lang; slug: Slug }) {
   useEffect(() => {
@@ -15,6 +17,8 @@ export default function SiteShell({ children, lang, slug }: { children: ReactNod
       cleanups.push(mountAppear(root));
     }
     if (motionConfig.typewriter) cleanups.push(mountTypewriter(root));
+    cleanups.push(mountRefreshOnAppear(root));
+    if (motionConfig.smoothScroll) cleanups.push(mountLenis());
     return () => {
       cleanups.forEach((c) => c && c());
       root.classList.remove("mx-hover", "mx-appear");

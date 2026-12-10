@@ -8,6 +8,7 @@ export const motionConfig = {
   // site UI not in the design
   langSwitch: true, // small EN / عربي link in the nav
   // polish layer (not in Figma)
+  smoothScroll: true, // E1 Lenis inertial wheel scroll (lib/fx/lenis.js)
   spacing: true, // tighter section gaps + footer band + softer justified text (app/fixes.css, .mx-sp)
 } as const;
 
