@@ -28,3 +28,14 @@ html[lang="ar"] .mx-sp :is(.n-21-7084, .n-11-11586, .n-8-4713, .n-12-11720, .n-1
 /* Short pages: footer band */
 .mx-sp :is(.cg-subsidiaries, .cg-careers) > div { height: calc(1095 * var(--u)); }
 .mx-sp .cg-connect > div { height: calc(1254 * var(--u)); }
+
+/* ===== E2 Smart Sticky Nav (flag stickyNav, lib/fx/sticky-nav.js) ===== */
+.mx-navhost { position: fixed; inset: 0 0 auto 0; height: 0; z-index: 50; container-type: inline-size; margin: 0; }
+.mx-navhost-in { position: relative; width: 100%; height: 0; }
+.mx-navhost .mx-navpill, .mx-navhost .mx-lang {
+  transition: transform .55s cubic-bezier(.2,.8,.2,1), background-color .35s ease, box-shadow .35s ease, scale .3s cubic-bezier(.34,1.56,.64,1);
+}
+.mx-navhost.is-solid .mx-navpill { background: rgba(241, 237, 228, 0.94) !important; box-shadow: 0 calc(10 * var(--u)) calc(30 * var(--u)) rgba(42, 45, 52, 0.08); }
+.mx-navhost.is-solid .mx-lang { background: rgba(241, 237, 228, 0.94); box-shadow: 0 calc(10 * var(--u)) calc(30 * var(--u)) rgba(42, 45, 52, 0.08); }
+.mx-navhost.is-hidden .mx-navpill, .mx-navhost.is-hidden .mx-lang { transform: translateY(calc(-130 * var(--u))); }
+@media (max-width: 767px) { .mx-navhost { display: none; } }

@@ -9,6 +9,7 @@ export const motionConfig = {
   langSwitch: true, // small EN / عربي link in the nav
   // polish layer (not in Figma)
   smoothScroll: true, // E1 Lenis inertial wheel scroll (lib/fx/lenis.js)
+  stickyNav: true, // E2 nav pill stays on screen, hides on scroll down (lib/fx/sticky-nav.js)
   spacing: true, // tighter section gaps + footer band + softer justified text (app/fixes.css, .mx-sp)
 } as const;
 
