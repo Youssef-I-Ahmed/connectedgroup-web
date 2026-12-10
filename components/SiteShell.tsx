@@ -7,6 +7,7 @@ import mountTypewriter from "@/lib/fx/typewriter.js";
 import mountLenis from "@/lib/fx/lenis.js";
 import mountStickyNav from "@/lib/fx/sticky-nav.js";
 import mountHeadingReveal from "@/lib/fx/heading-reveal.js";
+import mountParallax from "@/lib/fx/parallax.js";
 import { mountRefreshOnAppear } from "@/lib/fx/gsap.js";
 
 export default function SiteShell({ children, lang, slug }: { children: ReactNode; lang: Lang; slug: Slug }) {
@@ -23,6 +24,7 @@ export default function SiteShell({ children, lang, slug }: { children: ReactNod
     if (motionConfig.smoothScroll) cleanups.push(mountLenis());
     if (motionConfig.stickyNav) cleanups.push(mountStickyNav(root));
     if (motionConfig.headingReveal) cleanups.push(mountHeadingReveal(root));
+    if (motionConfig.parallax) cleanups.push(mountParallax(root));
     return () => {
       cleanups.forEach((c) => c && c());
       root.classList.remove("mx-hover", "mx-appear");

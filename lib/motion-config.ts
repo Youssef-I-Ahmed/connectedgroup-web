@@ -12,6 +12,7 @@ export const motionConfig = {
   stickyNav: true, // E2 nav pill stays on screen, hides on scroll down (lib/fx/sticky-nav.js)
   heroIntro: true, // A1 home hero: photo settles from 1.12 zoom, subtitle + button rise from a mask (CSS, app/fixes.css)
   headingReveal: true, // C1 big headings rise line by line from a mask (lib/fx/heading-reveal.js)
+  parallax: true, // B1 hero photo + about 3D art drift slower than the page (lib/fx/parallax.js)
   spacing: true, // tighter section gaps + footer band + softer justified text (app/fixes.css, .mx-sp)
 } as const;
 

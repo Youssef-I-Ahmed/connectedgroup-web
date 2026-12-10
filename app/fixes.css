@@ -55,3 +55,6 @@ html[lang="ar"] .mx-sp :is(.n-21-7084, .n-11-11586, .n-8-4713, .n-12-11720, .n-1
    Above-the-fold headings are hidden before first paint; JS shows them. Safety: shown after 2.5s anyway. */
 html.mx-appear.mxf-headingReveal :is(.cg-news .n-12-12503, .cg-connect .n-3-1507) { visibility: hidden; animation: mx-hd-safety 0s 2.5s forwards; }
 @keyframes mx-hd-safety { to { visibility: visible; } }
+
+/* ===== B1 Soft parallax (flag parallax, lib/fx/parallax.js) ===== */
+.mx-px { translate: 0 var(--mx-py, 0px); will-change: translate; }
