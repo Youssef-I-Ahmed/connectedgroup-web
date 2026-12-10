@@ -31,7 +31,7 @@ html[lang="ar"] .cg-page [lang="ar"] * { font-family: var(--f-alexandria), sans-
 
 /* typewriter (Figma code behavior) */
 .mx-tw-c.mx-tw-hide { visibility: hidden; }
-.mx-tw-caret { display: inline-block; width: 0; position: relative; }
+.mx-tw-caret { display: inline; position: relative; }
 .mx-tw-caret::after {
   content: ""; position: absolute; inset-inline-start: 0; top: 0.08em; height: 0.95em; width: 0.06em; min-width: 2px;
   background: currentColor; animation: mx-tw-blink 1s steps(1) infinite;

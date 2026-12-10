@@ -3,6 +3,7 @@ import { fontVars } from "./fonts";
 import { motionConfig } from "./motion-config";
 import "../app/globals.css";
 import "../app/generated.css";
+import "../app/mobile.css";
 import "../app/fixes.css";
 
 // Hide "appear" elements before first paint so they don't flash (skipped for reduced motion).

@@ -563,6 +563,27 @@ for (const set of doc.nodeChanges.filter((n) => n.type === "RESPONSIVE_SET")) {
   pages[slug] = { height: r2(desktop.size.y), width: r2(desktop.size.x), html: renderNode(desktop, true) };
 }
 
+// standalone fragments reused by the mobile view (art, logo, icons)
+const PARTS = {
+  logo: "3-22",
+  homeArt: "22-7242",
+  social1: "11-11403",
+  social2: "11-11405",
+  iconPhone: "3-1498",
+  iconMail: "3-1503",
+  iconPin: "3-1494",
+};
+const parts = {};
+for (const [k, id] of Object.entries(PARTS)) {
+  const n = byId[id];
+  parts[k] = {
+    width: r2(n.size.x),
+    height: r2(n.size.y),
+    html: renderNode(n).replace(/ data-appear="[^"]*"/g, "").replace(/ href="[^"]*" data-link/g, ""),
+  };
+}
+pages._parts = parts;
+
 fs.mkdirSync(path.join(ROOT, "lib/generated"), { recursive: true });
 fs.writeFileSync(path.join(ROOT, "lib/generated/pages.json"), JSON.stringify(pages, null, 0));
 fs.writeFileSync(
