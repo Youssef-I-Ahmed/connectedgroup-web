@@ -58,3 +58,6 @@ html.mx-appear.mxf-headingReveal :is(.cg-news .n-12-12503, .cg-connect .n-3-1507
 
 /* ===== B1 Soft parallax (flag parallax, lib/fx/parallax.js) ===== */
 .mx-px { translate: 0 var(--mx-py, 0px); will-change: translate; }
+
+/* ===== B2 Ring zoom-through (flag ringZoom, lib/fx/ring-zoom.js). Origin = center of the About text. ===== */
+.mx-ring { position: absolute; inset: 0; scale: var(--mx-rs, 1); transform-origin: 54.5% 55.4%; will-change: scale; }
