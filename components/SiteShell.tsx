@@ -4,6 +4,13 @@ import { motionConfig } from "@/lib/motion-config";
 import type { Lang, Slug } from "@/lib/pages";
 import mountAppear from "@/lib/fx/appear.js";
 import mountTypewriter from "@/lib/fx/typewriter.js";
+import mountLenis from "@/lib/fx/lenis.js";
+import mountStickyNav from "@/lib/fx/sticky-nav.js";
+import mountHeadingReveal from "@/lib/fx/heading-reveal.js";
+import mountParallax from "@/lib/fx/parallax.js";
+import mountRingZoom from "@/lib/fx/ring-zoom.js";
+import mountValuesLine from "@/lib/fx/values-line.js";
+import { mountRefreshOnAppear } from "@/lib/fx/gsap.js";
 
 export default function SiteShell({ children, lang, slug }: { children: ReactNode; lang: Lang; slug: Slug }) {
   useEffect(() => {
@@ -15,6 +22,13 @@ export default function SiteShell({ children, lang, slug }: { children: ReactNod
       cleanups.push(mountAppear(root));
     }
     if (motionConfig.typewriter) cleanups.push(mountTypewriter(root));
+    cleanups.push(mountRefreshOnAppear(root));
+    if (motionConfig.smoothScroll) cleanups.push(mountLenis());
+    if (motionConfig.stickyNav) cleanups.push(mountStickyNav(root));
+    if (motionConfig.headingReveal) cleanups.push(mountHeadingReveal(root));
+    if (motionConfig.parallax) cleanups.push(mountParallax(root));
+    if (motionConfig.ringZoom) cleanups.push(mountRingZoom(root));
+    if (motionConfig.valuesLine) cleanups.push(mountValuesLine(root));
     return () => {
       cleanups.forEach((c) => c && c());
       root.classList.remove("mx-hover", "mx-appear");

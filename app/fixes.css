@@ -7,3 +7,80 @@ html[dir="rtl"] .n-8-3073 { scale: -1 1; }
 
 /* AR: phone number must read left-to-right */
 html[dir="rtl"] [data-i18n^="+"] .tx { direction: ltr; unicode-bidi: isolate; text-align: right; }
+
+/* ===== Spacing polish (flag: spacing). Desktop only, units = Figma design units. =====
+   Absolute nodes are moved with margin-top (translate is reserved for the appear effect). */
+.mx-lang { top: calc(44 * var(--u)); } /* center on nav pill (nav 36+47/2 = 59.5) */
+
+/* Justified paragraphs: keep justify (Figma), shrink word gaps */
+.mx-sp :is(.n-21-7084, .n-11-11586, .n-8-4713, .n-12-11720, .n-12-12504) { hyphens: auto; -webkit-hyphens: auto; text-wrap: pretty; }
+html[lang="ar"] .mx-sp :is(.n-21-7084, .n-11-11586, .n-8-4713, .n-12-11720, .n-12-12504) { hyphens: manual; }
+
+/* AR home: the ring art is not mirrored, so keep the About text at the same physical spot (centered in the ring) */
+html[dir="rtl"] .mx-sp .cg-home .n-22-7238 { inset-inline-start: calc(379 * var(--u)); }
+
+/* AR careers: subtitle box is Figma-centered and wider than the Arabic text; align it to the title edge */
+html[dir="rtl"] .mx-sp .cg-careers :is(.n-12-11608, .n-12-11719) { text-align: start; }
+
+/* Home: tighten gaps around Vision/Mission, trim band under footer */
+.mx-sp .cg-home .n-3-2096 { margin-top: calc(-70 * var(--u)); }
+.mx-sp .cg-home .n-11-11395 { margin-top: calc(-120 * var(--u)); }
+.mx-sp .cg-home > div { height: calc(2449 * var(--u)); }
+
+/* About: same rhythm, everything below the man section moves up 70 */
+.mx-sp .cg-about :is(.n-8-6212, .n-4-166, .n-4-168, .n-8-5710, .n-11-11209) { margin-top: calc(-70 * var(--u)); }
+.mx-sp .cg-about > div { height: calc(3746 * var(--u)); }
+
+/* Short pages: footer band */
+.mx-sp :is(.cg-subsidiaries, .cg-careers) > div { height: calc(1095 * var(--u)); }
+.mx-sp .cg-connect > div { height: calc(1254 * var(--u)); }
+
+/* ===== E2 Smart Sticky Nav (flag stickyNav, lib/fx/sticky-nav.js) ===== */
+.mx-navhost { position: fixed; inset: 0 0 auto 0; height: 0; z-index: 50; container-type: inline-size; margin: 0; }
+.mx-navhost-in { position: relative; width: 100%; height: 0; }
+.mx-navhost .mx-navpill, .mx-navhost .mx-lang {
+  transition: transform .55s cubic-bezier(.2,.8,.2,1), background-color .35s ease, box-shadow .35s ease, scale .3s cubic-bezier(.34,1.56,.64,1);
+}
+.mx-navhost.is-solid .mx-navpill { background: rgba(241, 237, 228, 0.94) !important; box-shadow: 0 calc(10 * var(--u)) calc(30 * var(--u)) rgba(42, 45, 52, 0.08); }
+.mx-navhost.is-solid .mx-lang { background: rgba(241, 237, 228, 0.94); box-shadow: 0 calc(10 * var(--u)) calc(30 * var(--u)) rgba(42, 45, 52, 0.08); }
+.mx-navhost.is-hidden .mx-navpill, .mx-navhost.is-hidden .mx-lang { transform: translateY(calc(-130 * var(--u))); }
+@media (max-width: 767px) { .mx-navhost { display: none; } }
+
+/* ===== A1 Hero intro (flag heroIntro). CSS only: no JS, no flash. Title keeps the Figma typewriter. ===== */
+@media (prefers-reduced-motion: no-preference) {
+  .mxf-heroIntro .cg-home .n-3-840 { animation: mx-hero-settle 2.6s cubic-bezier(.16, 1, .3, 1) both; transform-origin: 50% 60%; } /* x must stay 50%: AR mirrors this node with scale:-1 1 */
+  .mxf-heroIntro .cg-home :is(.n-3-163, .n-3-164) { animation: mx-hero-rise 1.1s cubic-bezier(.16, 1, .3, 1) both; }
+  .mxf-heroIntro .cg-home .n-3-163 { animation-delay: .85s; }
+  .mxf-heroIntro .cg-home .n-3-164 { animation-delay: 1.1s; }
+  .mxf-heroIntro .mp-home .m-hero-img { animation: mx-hero-settle 2.4s cubic-bezier(.16, 1, .3, 1) both; transform-origin: 62% 100%; }
+}
+@keyframes mx-hero-settle { from { transform: scale(1.12); opacity: .35; } 40% { opacity: 1; } to { transform: scale(1); opacity: 1; } }
+@keyframes mx-hero-rise { from { clip-path: inset(0 0 100% 0); transform: translateY(40%); opacity: 0; } to { clip-path: inset(0 0 -20% 0); transform: none; opacity: 1; } }
+
+/* ===== C1 Heading mask reveal (flag headingReveal, lib/fx/heading-reveal.js) =====
+   Above-the-fold headings are hidden before first paint; JS shows them. Safety: shown after 2.5s anyway. */
+html.mx-appear.mxf-headingReveal :is(.cg-news .n-12-12503, .cg-connect .n-3-1507) { visibility: hidden; animation: mx-hd-safety 0s 2.5s forwards; }
+@keyframes mx-hd-safety { to { visibility: visible; } }
+
+/* ===== B1 Soft parallax (flag parallax, lib/fx/parallax.js) ===== */
+.mx-px { translate: 0 var(--mx-py, 0px); will-change: translate; }
+
+/* ===== B2 Ring zoom-through (flag ringZoom, lib/fx/ring-zoom.js). Origin = center of the About text. ===== */
+.mx-ring { position: absolute; inset: 0; scale: var(--mx-rs, 1); transform-origin: 54.5% 55.4%; will-change: scale; }
+
+/* ===== D1 Values scrub line draw (flag valuesLine, lib/fx/values-line.js) ===== */
+/* desktop: Figma line stays as a faint track; a clone of it is revealed top to bottom (its box is rotated 90deg) */
+.mx-vbase { opacity: .28; }
+.mx-vfill { clip-path: inset(-4px calc((1 - var(--mx-vp, 0)) * 100%) -4px 0); }
+.mx-vi { transition: opacity .6s ease; }
+.mx-vi:not(.mx-on) { opacity: .32; }
+.cg-about .mx-vdisc { transition: background-color .45s ease; }
+.cg-about .mx-vn.mx-on .mx-vdisc { background: rgb(176, 155, 120) !important; }
+.cg-about .mx-vn .tx { transition: color .45s ease; }
+.cg-about .mx-vn.mx-on .tx { color: #fff !important; }
+/* mobile */
+.mx-vtrack::after { content: ""; position: absolute; inset-inline-start: calc(21 * var(--m)); top: calc(10 * var(--m)); bottom: calc(10 * var(--m)); width: calc(4 * var(--m));
+  border-radius: 4px; background: var(--brown); transform-origin: top; transform: scaleY(var(--mx-vp, 0)); }
+.mx-vtrack::before { opacity: .25; }
+.m-num.mx-vn { z-index: 1; transition: background-color .45s ease, color .45s ease; }
+.m-num.mx-vn.mx-on { background: #b09b78; color: #fff; }

@@ -9,9 +9,12 @@ import "../app/fixes.css";
 // Hide "appear" elements before first paint so they don't flash (skipped for reduced motion).
 const preAppear = `try{if(${motionConfig.appear}&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('mx-appear')}catch(e){}`;
 
+// Every true flag becomes a class on <html> (mxf-<flag>) so CSS-only effects render without JS.
+const flagClasses = Object.entries(motionConfig).filter(([, v]) => v).map(([k]) => `mxf-${k}`).join(" ");
+
 export default function RootLayout({ children, lang }: { children: ReactNode; lang: "en" | "ar" }) {
   return (
-    <html lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} className={fontVars} suppressHydrationWarning>
+    <html lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} className={`${fontVars} ${flagClasses}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: preAppear }} />
       </head>
