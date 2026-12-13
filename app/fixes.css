@@ -325,3 +325,6 @@ html.mx-ps-off .mx-ps { display: none !important; }
   .mx-arrow.is-link path { stroke: rgb(214, 190, 140); stroke-width: 1.8; }
   .mx-arrow.is-link svg { scale: 1.25; }
 }
+
+/* S1 follow-up: the contact form overlay sits in .cg-wrap, so on screens wider than the frame it needs the same gutter as the page content (it was off by --g). */
+@media (min-width: 768px) { .mxf-fitScale .cf--desktop { margin-inline-start: var(--g); } }
