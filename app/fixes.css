@@ -237,3 +237,43 @@ html[dir="rtl"] .mx-hv-tint { scale: -1 1; } /* keep the clear window on the (un
   /* Arabic keeps Alexandria everywhere */
   html[lang="ar"].mxf-typeScale .cg-page [lang="ar"] { font-family: var(--f-alexandria), sans-serif !important; letter-spacing: 0 !important; }
 }
+
+/* ===== Effects batch 1 from examples.md (desktop only) ===== */
+@media (min-width: 768px) {
+  /* E3 Progress line (flag progressBar, lib/fx/progress.js) */
+  .mx-progress { position: fixed; inset: 0 0 auto 0; height: 2px; z-index: 55; pointer-events: none; transform-origin: 0 50%; transform: scaleX(0);
+    background: linear-gradient(90deg, rgb(176, 155, 120), rgb(214, 190, 140)); }
+  html[dir="rtl"] .mx-progress { transform-origin: 100% 50%; }
+
+  /* G1 Card lift + edge glow (flag cardLift, lib/fx/card-lift.js) */
+  .mx-lift { transition: transform .5s cubic-bezier(.2, .8, .2, 1), filter .5s cubic-bezier(.2, .8, .2, 1); }
+  .mx-lift::after { content: ""; position: absolute; inset: 0; border-radius: calc(8 * var(--u)); pointer-events: none; opacity: 0; transition: opacity .35s ease;
+    background: radial-gradient(calc(220 * var(--u)) circle at var(--mx, 50%) var(--my, 50%), rgba(176, 155, 120, .22), transparent 70%); }
+  .mx-lift:hover { transform: translateY(calc(-10 * var(--u))); filter: drop-shadow(0 calc(24 * var(--u)) calc(30 * var(--u)) rgba(110, 88, 54, .18)); }
+  .mx-lift:hover::after { opacity: 1; }
+
+  /* G2 CTA glow (flag ctaGlow): a gold light travels round the hero button; warm fill on hover */
+  .mxf-ctaGlow .cg-home .n-3-165 { overflow: visible; isolation: isolate; transition: background-color .35s ease, box-shadow .35s ease; }
+  .mxf-ctaGlow .cg-home .n-3-165::before { content: ""; position: absolute; inset: -2px; border-radius: inherit; z-index: -1; padding: 2px;
+    background: conic-gradient(from var(--mx-cta-a, 0deg), transparent 0 70%, rgba(255, 238, 200, .95) 85%, transparent 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+    animation: mx-cta-spin 3.2s linear infinite; }
+  .mxf-ctaGlow .cg-home .n-3-165:hover { background-color: rgb(196, 172, 128) !important; box-shadow: 0 0 calc(28 * var(--u)) rgba(214, 190, 140, .55); }
+  .mxf-ctaGlow .cg-home .n-3-165:hover::before { animation-duration: 1.6s; }
+
+  /* G3 Light hover (flag lightHover): Send Message gets a gold ring + soft glow under it */
+  .mxf-lightHover .n-3-1533 { transition: box-shadow .35s ease, transform .35s cubic-bezier(.2, .8, .2, 1); }
+  .mxf-lightHover .cg-wrap:has(.cf-send:hover) .n-3-1533 { box-shadow: 0 0 0 2px rgb(176, 155, 120), 0 calc(14 * var(--u)) calc(30 * var(--u)) rgba(176, 155, 120, .45); transform: translateY(-2px); }
+
+  /* H2 Wordmark (flag wordmark, lib/fx/wordmark.js) */
+  .mx-wordmark { position: relative; overflow: hidden; background: rgb(241, 237, 228); padding: calc(8 * var(--u)) 0 calc(40 * var(--u)); text-align: center; line-height: .8; user-select: none; }
+  .mx-wordmark__t { display: inline-block; white-space: nowrap; font: 800 calc(112 * var(--u)) / .9 var(--f-alexandria), sans-serif; letter-spacing: -0.02em;
+    color: transparent; -webkit-background-clip: text; background-clip: text;
+    background-image: radial-gradient(calc(260 * var(--u)) circle at var(--mx, -999px) var(--my, -999px), rgb(176, 155, 120), rgba(176, 155, 120, .2) 70%), linear-gradient(rgba(42, 45, 52, .08), rgba(42, 45, 52, .08)); }
+}
+@property --mx-cta-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes mx-cta-spin { to { --mx-cta-a: 360deg; } }
+@media (prefers-reduced-motion: reduce) {
+  .mxf-ctaGlow .cg-home .n-3-165::before { animation: none; }
+  .mx-lift, .mx-lift:hover { transition: none; transform: none; }
+}
