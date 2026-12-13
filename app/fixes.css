@@ -286,3 +286,29 @@ html[dir="rtl"] .mx-hv-tint { scale: -1 1; } /* keep the clear window on the (un
   .mxf-contrastFix .n-3-1480 path { fill: rgb(132, 112, 78); }
   .mxf-contrastFix.mxf-meshBg .n-3-1480::after { opacity: .2; }
 }
+
+/* ===== Effects batch 2 (desktop) ===== */
+/* A2 Split preloader + E4 split page transition (flags preloader, pageTransition; components/Preloader.tsx) */
+.mx-ps { display: none; }
+@media (min-width: 768px) {
+  html.mx-ps-on .mx-ps { display: block; position: fixed; inset: 0; z-index: 100; pointer-events: all; --k: 18%; }
+  .mx-ps__half { position: absolute; inset: 0; background: rgb(42, 45, 52); transition: transform 1s cubic-bezier(.77, 0, .18, 1); }
+  .mx-ps__half--a { clip-path: polygon(0 0, calc(50% + var(--k)) 0, calc(50% - var(--k)) 100%, 0 100%); }
+  .mx-ps__half--b { clip-path: polygon(calc(50% + var(--k)) 0, 100% 0, 100% 100%, calc(50% - var(--k)) 100%); }
+  .mx-ps__mark { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 220px; height: calc(220px * 43 / 83); transition: opacity .35s ease; }
+  .mx-ps__logo { position: absolute !important; inset: 0; }
+  .mx-ps__logo--base { opacity: .18; filter: grayscale(1) brightness(2); }
+  .mx-ps__logo--fill { clip-path: inset(calc((1 - var(--p, 0)) * 100%) 0 0 0); transition: clip-path .25s linear; }
+  html.mx-ps-open .mx-ps__mark { opacity: 0; }
+  html.mx-ps-open .mx-ps__half--a { transform: translate(-60%, -8%); }
+  html.mx-ps-open .mx-ps__half--b { transform: translate(60%, 8%); }
+  html.mx-ps-open .mx-ps { pointer-events: none; }
+  /* page transition: start open, close, then the next page boots closed */
+  html.mx-ps-closing .mx-ps__half--a { animation: mx-ps-close-a .6s cubic-bezier(.77, 0, .18, 1) both; }
+  html.mx-ps-closing .mx-ps__half--b { animation: mx-ps-close-b .6s cubic-bezier(.77, 0, .18, 1) both; }
+  html.mx-ps-closing .mx-ps__mark, html.mx-ps-via .mx-ps__mark { opacity: 0; }
+  html.mx-ps-via .mx-ps__half { transition-duration: .7s; }
+}
+@keyframes mx-ps-close-a { from { transform: translate(-60%, -8%); } to { transform: none; } }
+@keyframes mx-ps-close-b { from { transform: translate(60%, 8%); } to { transform: none; } }
+html.mx-ps-off .mx-ps { display: none !important; }
