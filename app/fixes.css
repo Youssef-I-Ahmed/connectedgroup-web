@@ -4,6 +4,9 @@
    Portrait (8-6435) stays unflipped. */
 html[dir="rtl"] .n-3-840,
 html[dir="rtl"] .n-8-3073 { scale: -1 1; }
+/* 8-3073 has transform-origin 0 0, so the flip swings it off its box (art lands off-screen left, under
+   the text). Shift it back by its own width so the mirrored art sits where the box is. */
+html[dir="rtl"] .n-8-3073 { translate: calc(1113.12 * var(--u)) var(--mx-py, 0px); }
 
 /* AR: phone number must read left-to-right */
 html[dir="rtl"] [data-i18n^="+"] .tx { direction: ltr; unicode-bidi: isolate; text-align: right; }
