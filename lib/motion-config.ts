@@ -31,6 +31,9 @@ export const motionConfig = {
   wordmark: true, // H2 big CONNECTED GROUP under the footer, gold light follows the pointer, desktop (lib/fx/wordmark.js)
   typeScale: true, // L1 Major Third type scale (16 base), start-aligned body, one family, 8pt gaps, desktop (app/fixes.css)
   contrastFix: true, // K1 darker gold for Vision/Mission titles + Connect panel so text passes WCAG AA, desktop (app/fixes.css)
+  preloader: true, // A2 logo fills with real load progress, then splits on the diagonal (first visit), desktop (components/Preloader.tsx)
+  pageTransition: true, // E4 halves close over the page on link click, open on arrival, desktop, needs preloader (lib/fx/page-transition.js)
+  cursor: true, // E5 small gold arrow follows the pointer, grows on links, hides in text fields, desktop pointer only (lib/fx/cursor.js)
 } as const;
 
 export type MotionConfig = typeof motionConfig;

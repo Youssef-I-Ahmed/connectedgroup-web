@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { fontVars } from "./fonts";
 import { motionConfig } from "./motion-config";
+import Preloader from "@/components/Preloader";
 import "../app/globals.css";
 import "../app/generated.css";
 import "../app/mobile.css";
@@ -18,7 +19,10 @@ export default function RootLayout({ children, lang }: { children: ReactNode; la
       <head>
         <script dangerouslySetInnerHTML={{ __html: preAppear }} />
       </head>
-      <body>{children}</body>
+      <body>
+        {motionConfig.preloader && <Preloader />}
+        {children}
+      </body>
     </html>
   );
 }
