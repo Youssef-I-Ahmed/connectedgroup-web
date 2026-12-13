@@ -150,3 +150,36 @@ html[dir="rtl"] .mx-hv-tint { scale: -1 1; } /* keep the clear window on the (un
 @media (max-width: 767px) { .mx-l3 { display: none; } }
 .mx-l3-took .mx-hv-tint { opacity: 1 !important; -webkit-mask: none; mask: none; }
 .mx-l3-ready .cg-home .mx-ha .n-8-3073 { visibility: hidden; }
+
+/* ===== G1 Film grain (flag grain). Desktop only. Static noise over every solid colour, no motion. ===== */
+@media (min-width: 768px) {
+  .mxf-grain body::after {
+    content: ""; position: fixed; inset: 0; z-index: 45; pointer-events: none; opacity: .12; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.3 0 0 0 0 0.22 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* ===== G2 Mesh gradient (flag meshBg). Desktop only. Soft light/shade blobs over the flat bands, slow drift. ===== */
+@media (min-width: 768px) {
+  .mxf-meshBg .mx-ha { overflow: visible; clip-path: inset(0 -100vmax); }
+  .mxf-meshBg :is(.n-8-3070, .n-3-1480, .n-8-4540, .n-3-878, .n-3-1416, .n-5-364, .n-12-12459, .n-42-13057)::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; background-size: 130% 130%;
+    animation: mx-mesh-drift 26s ease-in-out infinite alternate;
+  }
+  /* gold bands (about hero, home About, connect panel) */
+  .mxf-meshBg :is(.n-8-3070, .n-3-1480)::after {
+    background-image:
+      radial-gradient(55% 70% at 18% 22%, rgba(240, 226, 196, .6), transparent 65%),
+      radial-gradient(45% 60% at 82% 78%, rgba(110, 88, 54, .35), transparent 65%),
+      radial-gradient(35% 45% at 72% 12%, rgba(255, 246, 222, .3), transparent 65%);
+  }
+  /* light bands + page backgrounds */
+  .mxf-meshBg :is(.n-8-4540, .n-3-878, .n-3-1416, .n-5-364, .n-12-12459, .n-42-13057)::after {
+    background-image:
+      radial-gradient(40% 30% at 88% 18%, rgba(176, 155, 120, .22), transparent 70%),
+      radial-gradient(35% 25% at 8% 62%, rgba(255, 255, 255, .55), transparent 70%),
+      radial-gradient(40% 30% at 70% 92%, rgba(176, 155, 120, .16), transparent 70%);
+  }
+}
+@keyframes mx-mesh-drift { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
+@media (prefers-reduced-motion: reduce) { .mxf-meshBg :is(.n-8-3070, .n-3-1480, .n-8-4540, .n-3-878, .n-3-1416, .n-5-364, .n-12-12459, .n-42-13057)::after { animation: none; } }

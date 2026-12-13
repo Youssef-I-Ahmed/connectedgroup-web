@@ -22,6 +22,8 @@ export const motionConfig = {
   logo3dHQ: true, // L2: 3D logo built in code (rounded bevels, deep grooves like the video) + soft studio light + perspective camera. false = L1 (GLB, room light, flat look)
   spacing: true, // tighter section gaps + footer band + softer justified text (app/fixes.css, .mx-sp)
   fitScale: true, // S1 desktop stops scaling past --u-max (app/fixes.css); content centered, backgrounds full width
+  grain: true, // G1 film grain over the solid colours, desktop (app/fixes.css)
+  meshBg: true, // G2 soft mesh gradient on the flat bands, slow drift, desktop (app/fixes.css)
 } as const;
 
 export type MotionConfig = typeof motionConfig;
