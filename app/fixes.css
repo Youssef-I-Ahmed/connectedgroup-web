@@ -312,3 +312,16 @@ html[dir="rtl"] .mx-hv-tint { scale: -1 1; } /* keep the clear window on the (un
 @keyframes mx-ps-close-a { from { transform: translate(-60%, -8%); } to { transform: none; } }
 @keyframes mx-ps-close-b { from { transform: translate(60%, 8%); } to { transform: none; } }
 html.mx-ps-off .mx-ps { display: none !important; }
+
+/* E5 Arrow cursor (flag cursor, lib/fx/cursor.js) */
+@media (min-width: 768px) and (pointer: fine) {
+  html.mx-cursor-on, html.mx-cursor-on * { cursor: none !important; }
+  html.mx-cursor-on :is(input, textarea, select, [contenteditable]) { cursor: text !important; }
+  .mx-arrow { position: fixed; left: 0; top: 0; z-index: 120; pointer-events: none; margin: -3px 0 0 -3px; transform-origin: 3px 3px; opacity: 0; transition: opacity .2s ease; will-change: transform; }
+  .mx-arrow.is-on { opacity: 1; }
+  .mx-arrow.is-text { opacity: 0; }
+  .mx-arrow svg { display: block; transform-origin: 3px 3px; transition: scale .25s cubic-bezier(.2, .8, .2, 1); }
+  .mx-arrow path { fill: rgb(42, 45, 52); stroke: rgb(241, 237, 228); stroke-width: 1.4; stroke-linejoin: round; transition: stroke .2s ease; }
+  .mx-arrow.is-link path { stroke: rgb(214, 190, 140); stroke-width: 1.8; }
+  .mx-arrow.is-link svg { scale: 1.25; }
+}
