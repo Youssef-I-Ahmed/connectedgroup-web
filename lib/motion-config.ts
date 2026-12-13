@@ -18,6 +18,7 @@ export const motionConfig = {
   heroVideo: true, // F1 home hero: scroll scrubs a frame sequence dusk -> morning -> logo while the page is pinned (lib/fx/hero-video.js, desktop)
   homeAboutDesktop: true, // G1 home About = the About page's About section (3D A+O art + text), desktop (lib/pages.ts, app/fixes.css .mx-ha). Off = Figma gold-ring About
   homeAboutMobile: true, // G1 same swap on mobile (components/mobile/MobileView.tsx). Off = ring art About
+  logo3d: true, // L1 home: after the hero video ends on the logo, a real 3D logo (GLB, Three.js) takes over and travels into About, replacing the static art (lib/fx/logo-3d.js, desktop)
   spacing: true, // tighter section gaps + footer band + softer justified text (app/fixes.css, .mx-sp)
   fitScale: true, // S1 desktop stops scaling past --u-max (app/fixes.css); content centered, backgrounds full width
 } as const;
