@@ -326,5 +326,25 @@ html.mx-ps-off .mx-ps { display: none !important; }
   .mx-arrow.is-link svg { scale: 1.25; }
 }
 
+/* ===== I1 Subsidiaries deck (flag subsDeck, components/SubsidiariesDeck.tsx + lib/fx/deck.js). Desktop only.
+   Fills the empty band of the Figma Subsidiaries page (between the title and the footer line) with the 8 companies. ===== */
+.mx-deck { display: none; }
+@media (min-width: 768px) {
+  .mx-deck { display: block; position: absolute; inset-inline-start: calc(61 * var(--u) + var(--g, 0px)); top: calc(330 * var(--u)); width: calc(1158 * var(--u)); z-index: 2; }
+  .mx-deck__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(24 * var(--u)); }
+  .mx-deck__card { --ud: var(--u); position: relative; height: calc(176 * var(--u)); padding: calc(24 * var(--u)); border-radius: calc(8 * var(--u)); overflow: hidden;
+    background: rgb(42, 45, 52); color: rgb(241, 237, 228); display: flex; flex-direction: column; justify-content: space-between; }
+  .mx-deck__card.mx-lift::after { border-radius: calc(8 * var(--u)); }
+  .mx-deck__mark { display: block; }
+  .mx-deck__mark .n-3-25 path { fill: rgba(214, 190, 140, .55); } /* the shared gradient id resolves to a hidden copy, so the A stroke gets a flat tint here */
+  :is(.mx-deck__mark, .mx-ps__logo) > div { margin: 0 !important; } /* the logo node is also pinned by S1 fitScale; not inside these copies */
+  .mx-deck__name { font-family: var(--f-inter), sans-serif; font-weight: 600; font-size: calc(20 * var(--u)); line-height: 1.25; letter-spacing: -0.01em; }
+  html[lang="ar"] .mx-deck__name { font-family: var(--f-alexandria), sans-serif; }
+  .mx-deck__card::before { content: ""; position: absolute; inset-inline-end: calc(-40 * var(--u)); top: calc(-40 * var(--u)); width: calc(160 * var(--u)); height: calc(160 * var(--u));
+    border-radius: 50%; border: 1px solid rgba(176, 155, 120, .35); pointer-events: none; }
+  .mx-appear .mx-deck.is-stacked .mx-deck__card { opacity: 0; }
+  .mx-deck.is-dealing .mx-deck__card { transition: none; }
+}
+
 /* S1 follow-up: the contact form overlay sits in .cg-wrap, so on screens wider than the frame it needs the same gutter as the page content (it was off by --g). */
 @media (min-width: 768px) { .mxf-fitScale .cf--desktop { margin-inline-start: var(--g); } }
