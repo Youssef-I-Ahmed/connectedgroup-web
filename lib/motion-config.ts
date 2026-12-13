@@ -19,6 +19,7 @@ export const motionConfig = {
   homeAboutDesktop: true, // G1 home About = the About page's About section (3D A+O art + text), desktop (lib/pages.ts, app/fixes.css .mx-ha). Off = Figma gold-ring About
   homeAboutMobile: true, // G1 same swap on mobile (components/mobile/MobileView.tsx). Off = ring art About
   spacing: true, // tighter section gaps + footer band + softer justified text (app/fixes.css, .mx-sp)
+  fitScale: true, // S1 desktop stops scaling past --u-max (app/fixes.css); content centered, backgrounds full width
 } as const;
 
 export type MotionConfig = typeof motionConfig;
