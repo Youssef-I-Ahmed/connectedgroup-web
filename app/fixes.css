@@ -103,3 +103,14 @@ html.mx-appear.mxf-headingReveal :is(.cg-news .n-12-12503, .cg-connect .n-3-1507
   -webkit-mask: radial-gradient(ellipse 36% 46% at 57% 52%, transparent 62%, #000 100%);
   mask: radial-gradient(ellipse 36% 46% at 57% 52%, transparent 62%, #000 100%); }
 html[dir="rtl"] .mx-hv-tint { scale: -1 1; } /* keep the clear window on the (un-mirrored) logo */
+
+/* ===== G1 Home About = About page's About section (flag homeAboutDesktop, lib/pages.ts). Desktop. =====
+   .mx-ha sits where the gold-ring section was (top 812) and is as tall as the About page section (809,
+   was 717), so everything below moves down 92. Inner nodes keep their About-page Figma coordinates. */
+.mx-ha { position: absolute; inset-inline-start: 0; top: calc(812 * var(--u)); width: calc(1280 * var(--u)); height: calc(809 * var(--u)); overflow: hidden; background: rgb(176, 155, 120); }
+.mxf-homeAboutDesktop .cg-home .n-3-2096 { top: calc(1761 * var(--u)); }
+.mxf-homeAboutDesktop .cg-home .n-11-11395 { top: calc(2301 * var(--u)); }
+.mxf-homeAboutDesktop .cg-home > div { height: calc(2784 * var(--u)); }
+.mxf-homeAboutDesktop .mx-sp .cg-home > div { height: calc(2541 * var(--u)); }
+/* hero video ends on the logo over this section's beige: match the tint */
+.mxf-homeAboutDesktop .mx-hv-tint { background: rgb(176, 155, 120); }

@@ -94,7 +94,7 @@ html[dir="rtl"] .m-hero-img { scale: -1 1; }
 .m-about-art { position: relative; height: calc(330 * var(--m)); overflow: hidden; }
 .m-about-art .m-part { position: absolute; left: 50%; top: 0; translate: -50% 0; }
 .m-about-text { padding: calc(28 * var(--m)) calc(24 * var(--m)) calc(48 * var(--m)); }
-.m-about h2, .m-about2 h1, .m-founder h2 { font-weight: 900; font-size: calc(26 * var(--m)); line-height: 1.35; letter-spacing: -0.005em; color: var(--ink); }
+.m-about h2, .m-about2 h1, .m-about2 h2, .m-founder h2 { font-weight: 900; font-size: calc(26 * var(--m)); line-height: 1.35; letter-spacing: -0.005em; color: var(--ink); }
 .m-about p, .m-about2 p, .m-founder p { margin-top: calc(12 * var(--m)); font-weight: 700; font-size: calc(14.5 * var(--m)); line-height: 1.55; letter-spacing: -0.005em; color: var(--ink); }
 
 /* cards */
@@ -108,6 +108,7 @@ html[dir="rtl"] .m-hero-img { scale: -1 1; }
 .m-about2 { background: var(--gold); padding-top: calc(70 * var(--m)); overflow: hidden; }
 .m-about2-art { display: block; width: 100%; height: calc(330 * var(--m)); object-fit: cover; object-position: 50% 42%; }
 html[dir="rtl"] .m-about2-art { scale: -1 1; }
+.m-about2--home { padding-top: 0; } /* G1 home: no header above it, so no header room */
 .m-about2-text { padding: calc(8 * var(--m)) calc(24 * var(--m)) calc(48 * var(--m)); }
 .m-founder { background: rgba(176,155,120,.3); }
 .m-founder-text { padding: calc(48 * var(--m)) calc(24 * var(--m)) calc(24 * var(--m)); }

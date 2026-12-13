@@ -1,5 +1,6 @@
 import pages from "./generated/pages.json";
 import ar from "../i18n/ar.json";
+import { motionConfig } from "./motion-config";
 
 export type Lang = "en" | "ar";
 export const SLUGS = ["home", "about", "subsidiaries", "careers", "news", "connect"] as const;
@@ -13,8 +14,38 @@ const unescape = (s: string) =>
   s.replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
 const escape = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
+// Outer HTML of the first element with exactly this class (balanced <div> count).
+function node(html: string, cls: string): string {
+  const start = html.indexOf(`<div class="${cls}"`);
+  if (start < 0) return "";
+  const re = /<(\/?)div\b/g;
+  re.lastIndex = start;
+  let depth = 0;
+  for (let m; (m = re.exec(html)); ) {
+    depth += m[1] ? -1 : 1;
+    if (depth === 0) return html.slice(start, html.indexOf(">", m.index) + 1);
+  }
+  return "";
+}
+
+// G1 (flag homeAboutDesktop): the home gold-ring About (bg 22-7160, ring 22-7242, text 22-7238) is
+// replaced by the About page's About section (bg 8-3069 + art/text 35-13048), same markup and
+// Figma coordinates, inside a .mx-ha box at the old section's spot. Sections below move in fixes.css.
+function homeWithAboutSection(html: string): string {
+  const about = data.about.html;
+  const box = `<div class="mx-ha">${node(about, "n-8-3069")}${node(about, "n-35-13048")}</div>`;
+  let out = html;
+  for (const cls of ["n-22-7242", "n-22-7238"]) out = out.replace(node(out, cls), "");
+  return out.replace(node(out, "n-22-7160"), box);
+}
+
+const homeHtml = (() => {
+  const h = data.home.html;
+  return motionConfig.homeAboutDesktop ? homeWithAboutSection(h) : h;
+})();
+
 export function getPage(slug: Slug, lang: Lang): PageData {
-  const p = data[slug];
+  const p = slug === "home" ? { ...data.home, html: homeHtml } : data[slug];
   if (lang === "en") return p;
   let html = p.html.replace(
     /data-i18n="([^"]*)"><span class="tx">([\s\S]*?)<\/span><\/(div|a)>/g,
