@@ -12,6 +12,9 @@ import mountRingZoom from "@/lib/fx/ring-zoom.js";
 import mountValuesLine from "@/lib/fx/values-line.js";
 import mountHeroVideo from "@/lib/fx/hero-video.js";
 import mountLogo3d from "@/lib/fx/logo-3d.js";
+import mountProgress from "@/lib/fx/progress.js";
+import mountCardLift from "@/lib/fx/card-lift.js";
+import mountWordmark from "@/lib/fx/wordmark.js";
 import { mountRefreshOnAppear } from "@/lib/fx/gsap.js";
 
 export default function SiteShell({ children, lang, slug }: { children: ReactNode; lang: Lang; slug: Slug }) {
@@ -33,6 +36,9 @@ export default function SiteShell({ children, lang, slug }: { children: ReactNod
     if (motionConfig.parallax) cleanups.push(mountParallax(root));
     if (motionConfig.ringZoom) cleanups.push(mountRingZoom(root));
     if (motionConfig.valuesLine) cleanups.push(mountValuesLine(root));
+    if (motionConfig.progressBar) cleanups.push(mountProgress());
+    if (motionConfig.cardLift) cleanups.push(mountCardLift(root));
+    if (motionConfig.wordmark) cleanups.push(mountWordmark(root));
     return () => {
       cleanups.forEach((c) => c && c());
       root.classList.remove("mx-hover", "mx-appear");
