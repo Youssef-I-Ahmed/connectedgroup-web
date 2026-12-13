@@ -117,3 +117,26 @@ html[dir="rtl"] .mx-hv-tint { scale: -1 1; } /* keep the clear window on the (un
 .mxf-homeAboutDesktop .mx-sp .cg-home > div { height: calc(2541 * var(--u)); }
 /* hero video ends on the logo over this section's beige: match the tint */
 .mxf-homeAboutDesktop .mx-hv-tint { background: rgb(176, 155, 120); }
+
+/* ===== S1 Fit scale (flag fitScale). Desktop >= 768 only. =====
+   Before: --u = viewport/1280, so at 1920 everything is 1.5x (text, nav, photos) = "zoomed in".
+   Now --u stops growing at --u-max; the 1280 design sits centered and the full-width
+   backgrounds (hero photo, colour bands, beige shapes) stretch to the screen edges (Figma STRETCH constraint). */
+@media (min-width: 768px) {
+  /* options: A 1px (fit 1280) | B 1.15px | C fit screen height (current) */
+  .mxf-fitScale { --u-max: max(0.9px, min(1.2px, 100vh / 820)); --u: min(100cqw / 1280, var(--u-max)); --g: max(0px, (100cqw - 1280 * var(--u)) / 2); }
+  .mxf-fitScale .cg-wrap { overflow-x: clip; }
+  .mxf-fitScale .cg-wrap .cg-page:not(.mx-navhost) > div { margin-inline: auto; overflow-x: visible; overflow-y: clip; }
+  .mxf-fitScale .cg-connect { background: rgb(241, 237, 228); }
+  .mxf-fitScale .mx-navhost-in { width: calc(1280 * var(--u)); margin-inline: auto; }
+  /* STRETCH nodes: grow by the gutter on both sides */
+  .mxf-fitScale :is(.n-3-840, .n-3-878, .n-22-7160, .n-3-1416, .n-8-3070, .n-8-4540, .n-5-364, .n-12-12459, .n-42-13057) {
+    margin-inline-start: calc(-1 * var(--g)); width: calc(var(--w0) * var(--u) + 2 * var(--g)) !important;
+  }
+  .mxf-fitScale .n-3-840 { --w0: 1443.56; } .mxf-fitScale :is(.n-3-878, .n-22-7160) { --w0: 1280; }
+  .mxf-fitScale :is(.n-3-1416, .n-5-364, .n-12-12459, .n-42-13057) { --w0: 1338; }
+  .mxf-fitScale .n-8-3070 { --w0: 1371; margin: 0 0 0 calc(-1 * var(--g)); } /* positioned with physical left, so physical margin in RTL too */ .mxf-fitScale .n-8-4540 { --w0: 1312; }
+  .mxf-fitScale .n-8-3069 { overflow-x: visible; overflow-y: clip; }
+  .mxf-fitScale .n-3-1480 { margin-inline-start: calc(-1 * var(--g)); width: calc(557.16 * var(--u) + var(--g)) !important; } /* connect gold panel to the screen edge */
+  .mxf-fitScale .mx-ha { clip-path: inset(0 -100vmax); box-shadow: 0 0 0 100vmax rgb(176, 155, 120); }
+}
