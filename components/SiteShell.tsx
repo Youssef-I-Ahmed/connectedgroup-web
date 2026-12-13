@@ -11,6 +11,7 @@ import mountParallax from "@/lib/fx/parallax.js";
 import mountRingZoom from "@/lib/fx/ring-zoom.js";
 import mountValuesLine from "@/lib/fx/values-line.js";
 import mountHeroVideo from "@/lib/fx/hero-video.js";
+import mountLogo3d from "@/lib/fx/logo-3d.js";
 import { mountRefreshOnAppear } from "@/lib/fx/gsap.js";
 
 export default function SiteShell({ children, lang, slug }: { children: ReactNode; lang: Lang; slug: Slug }) {
@@ -28,6 +29,7 @@ export default function SiteShell({ children, lang, slug }: { children: ReactNod
     if (motionConfig.stickyNav) cleanups.push(mountStickyNav(root));
     if (motionConfig.headingReveal) cleanups.push(mountHeadingReveal(root));
     if (motionConfig.heroVideo && slug === "home") cleanups.push(mountHeroVideo(root));
+    if (motionConfig.logo3d && motionConfig.heroVideo && motionConfig.homeAboutDesktop && slug === "home") cleanups.push(mountLogo3d(root));
     if (motionConfig.parallax) cleanups.push(mountParallax(root));
     if (motionConfig.ringZoom) cleanups.push(mountRingZoom(root));
     if (motionConfig.valuesLine) cleanups.push(mountValuesLine(root));
