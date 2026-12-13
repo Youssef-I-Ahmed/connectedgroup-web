@@ -21,6 +21,8 @@ export const motionConfig = {
   logo3d: true, // L1 home: after the hero video ends on the logo, a real 3D logo (GLB, Three.js) takes over and travels into About, replacing the static art (lib/fx/logo-3d.js, desktop)
   spacing: true, // tighter section gaps + footer band + softer justified text (app/fixes.css, .mx-sp)
   fitScale: true, // S1 desktop stops scaling past --u-max (app/fixes.css); content centered, backgrounds full width
+  grain: true, // G1 film grain over the solid colours, desktop (app/fixes.css)
+  meshBg: true, // G2 soft mesh gradient on the flat bands, slow drift, desktop (app/fixes.css)
 } as const;
 
 export type MotionConfig = typeof motionConfig;
