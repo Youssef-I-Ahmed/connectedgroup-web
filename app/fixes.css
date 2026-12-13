@@ -277,3 +277,12 @@ html[dir="rtl"] .mx-hv-tint { scale: -1 1; } /* keep the clear window on the (un
   .mxf-ctaGlow .cg-home .n-3-165::before { animation: none; }
   .mx-lift, .mx-lift:hover { transition: none; transform: none; }
 }
+
+/* ===== K1 Contrast fix (flag contrastFix). Desktop only. Small deviation from Figma for WCAG AA. =====
+   Vision/Mission titles: gold #b09b78 on cream was 2.3:1 -> #826c48 is 4.3:1.
+   Connect panel: white on #b09b78 was 2.7:1 -> panel #84704e is 4.8:1 (mesh light toned down there). */
+@media (min-width: 768px) {
+  .mxf-contrastFix :is(.n-3-2060, .n-3-2065, .n-8-6215, .n-8-6220) { color: rgb(130, 108, 72) !important; }
+  .mxf-contrastFix .n-3-1480 path { fill: rgb(132, 112, 78); }
+  .mxf-contrastFix.mxf-meshBg .n-3-1480::after { opacity: .2; }
+}
