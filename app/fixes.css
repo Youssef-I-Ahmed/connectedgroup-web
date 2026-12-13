@@ -139,7 +139,7 @@ html[dir="rtl"] .mx-hv-tint { scale: -1 1; } /* keep the clear window on the (un
   .mxf-fitScale .n-8-3069 { overflow-x: visible; overflow-y: clip; }
   .mxf-fitScale .n-3-1480 { margin-inline-start: calc(-1 * var(--g)); width: calc(557.16 * var(--u) + var(--g)) !important; } /* connect gold panel to the screen edge */
   /* Figma MIN/MAX constraints: logo + home hero text stick to the screen edge, language pill to the other edge */
-  .mxf-fitScale :is(.n-3-22, .n-22-12890, .n-22-12925, .n-42-13090, .n-22-12967, .n-22-12986, .cg-home .n-3-160) { margin-inline-start: calc(-1 * var(--g)); }
+  .mxf-fitScale :is(.n-3-22, .n-22-12890, .n-22-12925, .n-42-13090, .n-22-12967, .n-22-12986, .n-3-1017, .cg-home .n-3-160) { margin-inline-start: calc(-1 * var(--g)); }
   .mxf-fitScale .mx-lang { margin-inline-end: calc(-1 * var(--g)); }
   .mxf-fitScale .mx-ha { clip-path: inset(0 -100vmax); box-shadow: 0 0 0 100vmax rgb(176, 155, 120); }
 }
@@ -185,3 +185,55 @@ html[dir="rtl"] .mx-hv-tint { scale: -1 1; } /* keep the clear window on the (un
 }
 @keyframes mx-mesh-drift { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
 @media (prefers-reduced-motion: reduce) { .mxf-meshBg :is(.n-8-3070, .n-3-1480, .n-8-4540, .n-3-878, .n-3-1416, .n-5-364, .n-12-12459, .n-42-13057)::after { animation: none; } }
+
+/* ===== L1 Type system (flag typeScale). Desktop only. =====
+   Major Third scale on a 16 base (design units): 13 / 16 / 20 / 25 / 31 / 39 / 49 / 61.
+   Body 1.5 line-height, headings 1.15 with tighter tracking, left (start) aligned, no justify.
+   One family (Inter) for headings + body; Alexandria stays for the wordmark and all Arabic. 8pt gaps. */
+@media (min-width: 768px) {
+  .mxf-typeScale {
+    --t-xs: calc(13 * var(--u)); --t-body: calc(16 * var(--u)); --t-lead: calc(20 * var(--u)); --t-h4: calc(25 * var(--u));
+    --t-h3: calc(31 * var(--u)); --t-h2: calc(39 * var(--u)); --t-h1: calc(49 * var(--u)); --t-display: calc(61 * var(--u));
+  }
+  /* every re-set text box grows from its top instead of centering in a fixed Figma height */
+  .mxf-typeScale :is(.n-3-162, .n-3-163, .n-11-11585, .n-11-11586, .n-12-11605, .n-8-4713, .n-4-166,
+    .n-3-2060, .n-3-2061, .n-3-2065, .n-3-2066, .n-8-6215, .n-8-6216, .n-8-6220, .n-8-6221,
+    .n-12-11608, .n-12-11719, .n-12-11720, .n-12-12503, .n-12-12504, .n-42-13087, .n-3-1507) {
+    height: auto !important; justify-content: flex-start !important; text-align: start !important; hyphens: manual !important; text-wrap: pretty;
+  }
+  /* display + H1 */
+  .mxf-typeScale .n-3-162 { font-size: var(--t-display) !important; line-height: 1.08 !important; letter-spacing: -0.025em !important; }
+  .mxf-typeScale :is(.n-12-11608, .n-12-12503, .n-42-13087) { width: auto !important; white-space: nowrap !important; }
+  .mxf-typeScale :is(.n-12-13370, .n-42-13086) { overflow: visible !important; }
+  .mxf-typeScale :is(.n-12-11608, .n-12-12503, .n-42-13087, .n-3-1507) { font-size: var(--t-h1) !important; line-height: 1.1 !important; letter-spacing: -0.02em !important; font-weight: 800 !important; }
+  /* H2 section titles */
+  .mxf-typeScale :is(.n-11-11585, .n-12-11605, .n-4-166) { font-size: var(--t-h2) !important; line-height: 1.12 !important; letter-spacing: -0.02em !important; font-weight: 800 !important; white-space: normal !important; }
+  .mxf-typeScale .n-11-11585 { width: calc(404 * var(--u)) !important; } /* About block stays right of the 3D art and inside its frame */
+  .mxf-typeScale .n-12-11605 { width: calc(464 * var(--u)) !important; }
+  .mxf-typeScale .n-4-166 { width: auto !important; text-align: center !important; }
+  /* H4 card titles */
+  .mxf-typeScale :is(.n-3-2060, .n-3-2065, .n-8-6215, .n-8-6220) { font-size: var(--t-h3) !important; line-height: 1.15 !important; letter-spacing: -0.01em !important; font-family: var(--f-inter), sans-serif !important; font-weight: 800 !important; }
+  /* lead text */
+  .mxf-typeScale .n-3-163 { font-size: var(--t-lead) !important; line-height: 1.5 !important; font-weight: 500 !important; }
+  .mxf-typeScale .n-12-11719 { font-size: var(--t-body) !important; line-height: 1.5 !important; font-weight: 600 !important; letter-spacing: 0.02em !important; width: calc(736 * var(--u)) !important; }
+  .mxf-typeScale :is(.n-12-11720, .n-12-12504) { font-size: var(--t-lead) !important; line-height: 1.6 !important; font-weight: 400 !important; width: calc(736 * var(--u)) !important; }
+  .mxf-typeScale .n-3-1507 { font-size: var(--t-h2) !important; white-space: nowrap !important; width: max-content !important; }
+  /* body */
+  .mxf-typeScale :is(.n-11-11586, .n-8-4713, .n-3-2061, .n-3-2066, .n-8-6216, .n-8-6221) { font-size: var(--t-body) !important; line-height: 1.6 !important; font-weight: 500 !important; letter-spacing: 0 !important; font-family: var(--f-inter), sans-serif !important; }
+  .mxf-typeScale :is(.n-11-11586, .n-8-4713, .n-3-2061, .n-3-2066, .n-8-6216, .n-8-6221) span { font-weight: inherit !important; }
+  .mxf-typeScale .n-11-11586 { width: calc(404 * var(--u)) !important; }
+  .mxf-typeScale :is(.n-3-2061, .n-3-2066, .n-8-6216, .n-8-6221) { width: calc(440 * var(--u)) !important; font-size: calc(18 * var(--u)) !important; }
+  /* 8pt rhythm: body 24 below its title; Vision text starts on the same line as Mission */
+  .mxf-typeScale .n-11-11586 { margin-top: calc(40 * var(--u)); }
+  .mxf-typeScale .n-8-4713 { margin-top: calc(24 * var(--u)); }
+  .mxf-typeScale :is(.n-3-2066, .n-8-6221) { margin-top: calc(-37 * var(--u)); }
+  .mxf-typeScale :is(.n-12-11720, .n-12-12504) { margin-top: calc(8 * var(--u)); }
+  /* values timeline */
+  .mxf-typeScale :is(.n-4-173, .n-4-177, .n-4-181, .n-4-185, .n-4-189, .n-4-193, .n-4-198) { font-size: var(--t-lead) !important; font-family: var(--f-inter), sans-serif !important; font-weight: 700 !important; letter-spacing: -0.01em !important; }
+  .mxf-typeScale :is(.n-4-174, .n-4-178, .n-4-182, .n-4-186, .n-4-190, .n-4-195, .n-4-199) { font-size: var(--t-body) !important; line-height: 1.5 !important; font-family: var(--f-inter), sans-serif !important; }
+  .mxf-typeScale :is(.n-4-204, .n-4-207, .n-4-210, .n-4-213, .n-4-216, .n-4-219, .n-4-222) { font-size: calc(20 * var(--u)) !important; font-family: var(--f-inter), sans-serif !important; font-weight: 600 !important; }
+  /* footer: 13 links, 16 headings */
+  .mxf-typeScale :is(.n-11-11410, .n-11-11421, .n-11-11224, .n-11-11235, .n-11-11038, .n-11-11049, .n-12-12490, .n-12-12501, .n-42-13073, .n-42-13084, .n-10-10852, .n-10-10863) { font-size: var(--t-body) !important; }
+  /* Arabic keeps Alexandria everywhere */
+  html[lang="ar"].mxf-typeScale .cg-page [lang="ar"] { font-family: var(--f-alexandria), sans-serif !important; letter-spacing: 0 !important; }
+}
