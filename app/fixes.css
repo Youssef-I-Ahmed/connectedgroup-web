@@ -84,3 +84,22 @@ html.mx-appear.mxf-headingReveal :is(.cg-news .n-12-12503, .cg-connect .n-3-1507
 .mx-vtrack::before { opacity: .25; }
 .m-num.mx-vn { z-index: 1; transition: background-color .45s ease, color .45s ease; }
 .m-num.mx-vn.mx-on { background: #b09b78; color: #fff; }
+
+/* ===== F1 Hero scroll video (flag heroVideo, lib/fx/hero-video.js). Desktop home only. =====
+   Poster = frame 1 (dusk) from first paint; canvas takes over once frames load.
+   AR: the hero box is mirrored (building left of the text); the canvas un-mirrors itself during the morph so the logo reads right. */
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .mxf-heroVideo .cg-home .n-3-840 { background-image: url(/hero-seq/d/001.webp); }
+  .mxf-heroVideo .cg-home .n-3-162, .mxf-heroVideo .cg-home .n-3-163 { transition: color .6s ease; }
+  .mxf-heroVideo .cg-home .n-3-162 { color: #f4efe6; }
+  .mxf-heroVideo .cg-home .n-3-163 { color: rgba(244, 239, 230, .78); }
+  .mx-hv-on .cg-home:not(.mx-hv-dark) .n-3-162 { color: rgb(42, 45, 52); }
+  .mx-hv-on .cg-home:not(.mx-hv-dark) .n-3-163 { color: rgba(0, 0, 0, .55); }
+}
+.mx-hv { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.mx-hv canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .3s ease; }
+.mx-hv.is-live canvas { opacity: 1; }
+.mx-hv-tint { position: absolute; inset: 0; opacity: 0; background: rgb(173, 156, 124);
+  -webkit-mask: radial-gradient(ellipse 36% 46% at 57% 52%, transparent 62%, #000 100%);
+  mask: radial-gradient(ellipse 36% 46% at 57% 52%, transparent 62%, #000 100%); }
+html[dir="rtl"] .mx-hv-tint { scale: -1 1; } /* keep the clear window on the (un-mirrored) logo */

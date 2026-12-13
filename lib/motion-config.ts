@@ -15,6 +15,7 @@ export const motionConfig = {
   parallax: true, // B1 hero photo + about 3D art drift slower than the page (lib/fx/parallax.js)
   ringZoom: true, // B2 home About: scrolling past zooms into the gold ring (lib/fx/ring-zoom.js)
   valuesLine: true, // D1 About values: line fills on scroll, numbers turn gold when reached (lib/fx/values-line.js)
+  heroVideo: true, // F1 home hero: scroll scrubs a frame sequence dusk -> morning -> logo while the page is pinned (lib/fx/hero-video.js, desktop)
   spacing: true, // tighter section gaps + footer band + softer justified text (app/fixes.css, .mx-sp)
 } as const;
 
