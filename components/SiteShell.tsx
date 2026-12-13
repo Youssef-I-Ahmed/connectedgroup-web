@@ -17,6 +17,7 @@ import mountCardLift from "@/lib/fx/card-lift.js";
 import mountWordmark from "@/lib/fx/wordmark.js";
 import mountPageTransition from "@/lib/fx/page-transition.js";
 import mountCursor from "@/lib/fx/cursor.js";
+import mountDeck from "@/lib/fx/deck.js";
 import { mountRefreshOnAppear } from "@/lib/fx/gsap.js";
 
 export default function SiteShell({ children, lang, slug }: { children: ReactNode; lang: Lang; slug: Slug }) {
@@ -43,6 +44,7 @@ export default function SiteShell({ children, lang, slug }: { children: ReactNod
     if (motionConfig.wordmark) cleanups.push(mountWordmark(root));
     if (motionConfig.pageTransition && motionConfig.preloader) cleanups.push(mountPageTransition());
     if (motionConfig.cursor) cleanups.push(mountCursor());
+    if (motionConfig.subsDeck && slug === "subsidiaries") cleanups.push(mountDeck(root));
     return () => {
       cleanups.forEach((c) => c && c());
       root.classList.remove("mx-hover", "mx-appear");
