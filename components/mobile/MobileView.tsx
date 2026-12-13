@@ -5,6 +5,7 @@ import { tr, href } from "@/lib/i18n";
 import Part from "./Part";
 import MobileMenu from "./MobileMenu";
 import ContactForm from "../ContactForm";
+import { motionConfig } from "@/lib/motion-config";
 
 const IMG = {
   hero: "/figma/1e882f60669f1ac3b7694c81ce8918a09a23d9a2.jpg",
@@ -101,15 +102,26 @@ export default function MobileView({ slug, lang }: { slug: Slug; lang: Lang }) {
                 <a className="m-btn" href={h("/subsidiaries")}>{t("Subsidiaries")}</a>
               </div>
             </section>
-            <section className="m-about">
-              <div className="m-about-art">
-                <Part name="homeArt" w="calc(640 * var(--m))" />
-              </div>
-              <div className="m-about-text" data-appear="view">
-                <h2>{t("ABOUT CONNECTED GROUP")}</h2>
-                <p>{t(ABOUT)}</p>
-              </div>
-            </section>
+            {motionConfig.homeAboutMobile ? (
+              // G1: same About section as the About page (h2 here: the hero owns the h1)
+              <section className="m-about2 m-about2--home">
+                <img src={IMG.art3d} alt="" className="m-about2-art" />
+                <div className="m-about2-text" data-appear="view">
+                  <h2>{t("ABOUT CONNECTED GROUP")}</h2>
+                  <p>{t(ABOUT)}</p>
+                </div>
+              </section>
+            ) : (
+              <section className="m-about">
+                <div className="m-about-art">
+                  <Part name="homeArt" w="calc(640 * var(--m))" />
+                </div>
+                <div className="m-about-text" data-appear="view">
+                  <h2>{t("ABOUT CONNECTED GROUP")}</h2>
+                  <p>{t(ABOUT)}</p>
+                </div>
+              </section>
+            )}
             <Cards />
           </>
         )}
