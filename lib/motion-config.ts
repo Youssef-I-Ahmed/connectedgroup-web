@@ -24,6 +24,7 @@ export const motionConfig = {
   fitScale: true, // S1 desktop stops scaling past --u-max (app/fixes.css); content centered, backgrounds full width
   grain: true, // G1 film grain over the solid colours, desktop (app/fixes.css)
   meshBg: true, // G2 soft mesh gradient on the flat bands, slow drift, desktop (app/fixes.css)
+  typeScale: true, // L1 Major Third type scale (16 base), start-aligned body, one family, 8pt gaps, desktop (app/fixes.css)
 } as const;
 
 export type MotionConfig = typeof motionConfig;
