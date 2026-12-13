@@ -32,6 +32,7 @@ export const motionConfig = {
   typeScale: true, // L1 Major Third type scale (16 base), start-aligned body, one family, 8pt gaps, desktop (app/fixes.css)
   contrastFix: true, // K1 darker gold for Vision/Mission titles + Connect panel so text passes WCAG AA, desktop (app/fixes.css)
   preloader: true, // A2 logo fills with real load progress, then splits on the diagonal (first visit), desktop (components/Preloader.tsx)
+  pageTransition: true, // E4 halves close over the page on link click, open on arrival, desktop, needs preloader (lib/fx/page-transition.js)
 } as const;
 
 export type MotionConfig = typeof motionConfig;
