@@ -123,8 +123,8 @@ html[dir="rtl"] .mx-hv-tint { scale: -1 1; } /* keep the clear window on the (un
    Now --u stops growing at --u-max; the 1280 design sits centered and the full-width
    backgrounds (hero photo, colour bands, beige shapes) stretch to the screen edges (Figma STRETCH constraint). */
 @media (min-width: 768px) {
-  /* options: A 1px (fit 1280) | B 1.15px | C fit screen height (current) */
-  .mxf-fitScale { --u-max: max(0.9px, min(1.2px, 100vh / 820)); --u: min(100cqw / 1280, var(--u-max)); --g: max(0px, (100cqw - 1280 * var(--u)) / 2); }
+  /* options: A 1px (fit 1280) | B 1.15px | C fit screen height (current: hero 812 = 100vh) */
+  .mxf-fitScale { --u-max: max(0.9px, min(1.2px, 100vh / 812)); --u: min(100cqw / 1280, var(--u-max)); --g: max(0px, (100cqw - 1280 * var(--u)) / 2); }
   .mxf-fitScale .cg-wrap { overflow-x: clip; }
   .mxf-fitScale .cg-wrap .cg-page:not(.mx-navhost) > div { margin-inline: auto; overflow-x: visible; overflow-y: clip; }
   .mxf-fitScale .cg-connect { background: rgb(241, 237, 228); }
@@ -138,5 +138,8 @@ html[dir="rtl"] .mx-hv-tint { scale: -1 1; } /* keep the clear window on the (un
   .mxf-fitScale .n-8-3070 { --w0: 1371; margin: 0 0 0 calc(-1 * var(--g)); } /* positioned with physical left, so physical margin in RTL too */ .mxf-fitScale .n-8-4540 { --w0: 1312; }
   .mxf-fitScale .n-8-3069 { overflow-x: visible; overflow-y: clip; }
   .mxf-fitScale .n-3-1480 { margin-inline-start: calc(-1 * var(--g)); width: calc(557.16 * var(--u) + var(--g)) !important; } /* connect gold panel to the screen edge */
+  /* Figma MIN/MAX constraints: logo + home hero text stick to the screen edge, language pill to the other edge */
+  .mxf-fitScale :is(.n-3-22, .n-22-12890, .n-22-12925, .n-42-13090, .n-22-12967, .n-22-12986, .cg-home .n-3-160) { margin-inline-start: calc(-1 * var(--g)); }
+  .mxf-fitScale .mx-lang { margin-inline-end: calc(-1 * var(--g)); }
   .mxf-fitScale .mx-ha { clip-path: inset(0 -100vmax); box-shadow: 0 0 0 100vmax rgb(176, 155, 120); }
 }
