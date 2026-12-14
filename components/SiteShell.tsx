@@ -19,6 +19,7 @@ import mountPageTransition from "@/lib/fx/page-transition.js";
 import mountCursor from "@/lib/fx/cursor.js";
 import mountDeck from "@/lib/fx/deck.js";
 import mountValuesOrbit from "@/lib/fx/values-orbit.js";
+import mountTextFx from "@/lib/fx/text-fx.js";
 import { mountRefreshOnAppear } from "@/lib/fx/gsap.js";
 
 export default function SiteShell({ children, lang, slug }: { children: ReactNode; lang: Lang; slug: Slug }) {
@@ -30,11 +31,12 @@ export default function SiteShell({ children, lang, slug }: { children: ReactNod
       root.classList.add("mx-appear");
       cleanups.push(mountAppear(root));
     }
+    if (motionConfig.textFx !== "off") cleanups.push(mountTextFx(root, motionConfig.textFx));
     if (motionConfig.typewriter) cleanups.push(mountTypewriter(root));
     cleanups.push(mountRefreshOnAppear(root));
     if (motionConfig.smoothScroll) cleanups.push(mountLenis());
     if (motionConfig.stickyNav) cleanups.push(mountStickyNav(root));
-    if (motionConfig.headingReveal) cleanups.push(mountHeadingReveal(root));
+    if (motionConfig.headingReveal && motionConfig.textFx === "off") cleanups.push(mountHeadingReveal(root));
     if (motionConfig.heroVideo && slug === "home") cleanups.push(mountHeroVideo(root));
     if (motionConfig.logo3d && motionConfig.heroVideo && motionConfig.homeAboutDesktop && slug === "home") cleanups.push(mountLogo3d(root));
     if (motionConfig.parallax) cleanups.push(mountParallax(root));

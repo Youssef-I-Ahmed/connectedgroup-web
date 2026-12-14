@@ -377,3 +377,21 @@ html.mx-ps-off .mx-ps { display: none !important; }
 @media (min-width: 768px) and (prefers-reduced-motion: reduce) {
   .mx-orbit__hand, .mx-orbit__panel, .mx-orbit__dot { transition: none; }
 }
+
+/* ===== T heading face (flag typeFace) + M heading entrance (flag textFx). Desktop, EN only (AR keeps Alexandria). ===== */
+@media (min-width: 768px) {
+  html.mxt-montserrat:not([lang="ar"]) .view-desktop :is(.n-3-162, .n-12-11608, .n-12-12503, .n-42-13087, .n-3-1507, .n-11-11585, .n-12-11605, .n-4-166, .n-3-2060, .n-3-2065, .n-8-6215, .n-8-6220),
+  html.mxt-montserrat:not([lang="ar"]) .mx-orbit__title { font-family: var(--f-montserrat), sans-serif !important; font-weight: 800 !important; letter-spacing: -0.01em !important; }
+  html.mxt-archivo:not([lang="ar"]) .view-desktop :is(.n-3-162, .n-12-11608, .n-12-12503, .n-42-13087, .n-3-1507, .n-11-11585, .n-12-11605, .n-4-166, .n-3-2060, .n-3-2065, .n-8-6215, .n-8-6220),
+  html.mxt-archivo:not([lang="ar"]) .mx-orbit__title { font-family: var(--f-archivo), sans-serif !important; font-stretch: 125% !important; font-weight: 800 !important; letter-spacing: -0.01em !important; }
+  /* wider faces: same role scale, scaled by --tk so lines keep their Figma breaks */
+  html.mxt-montserrat:not([lang="ar"]) { --tk: .9; }
+  html.mxt-archivo:not([lang="ar"]) { --tk: .76; }
+  html:is(.mxt-montserrat, .mxt-archivo):not([lang="ar"]) .view-desktop .n-3-162 { font-size: calc(var(--t-display) * var(--tk)) !important; }
+  html:is(.mxt-montserrat, .mxt-archivo):not([lang="ar"]) .view-desktop :is(.n-12-11608, .n-12-12503, .n-42-13087) { font-size: calc(var(--t-h1) * var(--tk)) !important; }
+  html:is(.mxt-montserrat, .mxt-archivo):not([lang="ar"]) .view-desktop :is(.n-3-1507, .n-11-11585, .n-12-11605, .n-4-166) { font-size: calc(var(--t-h2) * var(--tk)) !important; }
+  html:is(.mxt-montserrat, .mxt-archivo):not([lang="ar"]) .view-desktop :is(.n-3-2060, .n-3-2065, .n-8-6215, .n-8-6220),
+  html:is(.mxt-montserrat, .mxt-archivo):not([lang="ar"]) .mx-orbit__title { font-size: calc(var(--t-h3) * var(--tk)) !important; }
+  .mx-tfx-w { will-change: filter, transform; }
+  [data-mx-tfx="stretch"] .tx { white-space: nowrap; }
+}
