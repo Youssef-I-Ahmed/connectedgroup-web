@@ -537,3 +537,16 @@ html.mx-ps-off .mx-ps { display: none !important; }
   .mx-flogo svg { width: 100%; height: 100%; display: block; }
   .mx-fbrand { margin-inline-start: calc(138 * var(--u)) !important; }
 }
+
+/* ===== A1 About hero art edge (flag aboutArtEdge -> html.mxa-*). Desktop only. =====
+   The art box (n-35-13046) ends ~86u below the hero background (n-8-3069, bottom 818u), so the art
+   showed a hard straight cut inside the next section. */
+@media (min-width: 768px) {
+  /* clip: cut the art exactly at the hero's bottom edge (next band n-8-4540 starts at 809u frame = 819u inside n-35-13046) */
+  .mxa-clip .view-desktop .cg-about .n-35-13046 { clip-path: inset(0 0 calc(94.97 * var(--u)) 0); }
+  /* top: let the whole art sit above the next section */
+  .mxa-top .view-desktop .cg-about .n-35-13046 { overflow: visible; }
+  .mxa-top .view-desktop .cg-about .n-35-13048 { z-index: 2; }
+  /* the art node crops its own PNG at 711.92u; show the rest of the tip */
+  .mxa-top .view-desktop .cg-about .n-8-3073 { height: calc(900 * var(--u)); }
+}
