@@ -45,6 +45,8 @@ export const motionConfig = {
   footerPreview: true, // F4 hover a company in the footer: its row turns gold and a one-line note (PLACEHOLDER) shows under the list, desktop
   footerAsk: true, // F2 "Ready to connect?" + link to Connect under the footer social icons, desktop
   footerNews: true, // F5 newsletter email field under the tagline; sends through /api/contact (same inbox, marked Newsletter), desktop
+  footerFlow: true, // T1 upper footer: its top line draws across, then its blocks rise in one after another, desktop (lib/fx/footer-flow.js)
+  footerCurtain: true, // T2 lower footer (copyright + big wordmark) sits still under the page and the page slides up off it, desktop
   wordmarkReveal: true, // F3 the big CONNECTED GROUP rises out from under the footer as you reach the end, desktop (lib/fx/wordmark.js)
   wordmarkSpot: "dark" as "gold" | "dark", // F3 pointer light on the big wordmark: "gold" = H2 as before, "dark" = letters darken under the pointer
   // T: heading face (desktop, EN). "inter" = current L1 look. "montserrat" = the face of the official

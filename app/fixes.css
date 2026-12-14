@@ -513,3 +513,16 @@ html.mx-ps-off .mx-ps { display: none !important; }
   .mxf-heroBackdropVideo .cg-home .mx-ha .n-8-3070 { background: transparent !important; }
   .mxf-heroBackdropVideo .cg-home .mx-ha .n-8-3070::after { opacity: .5; }
 }
+
+/* ===== T1/T2 footer transitions (lib/fx/footer-flow.js). Desktop only. ===== */
+@media (min-width: 768px) {
+  /* T1: the footer's top hairline (was an inset box-shadow) draws across from the start edge */
+  .mx-fl-line { box-shadow: none !important; }
+  .mx-fl-line::before { content: ""; position: absolute; inset-inline: 0; top: 0; height: calc(1.02 * var(--u)); background: rgba(0, 0, 0, .1);
+    transform: scaleX(var(--mx-fl, 1)); transform-origin: left center; }
+  html[dir="rtl"] .mx-fl-line::before { transform-origin: right center; }
+  /* T2: the page rides over the lower footer, which stays at the bottom of the screen */
+  .mx-curtain .view-desktop.cg-wrap > :is(.cg-page, .pin-spacer) { position: relative; z-index: 1; }
+  .mx-curtain .mx-lower { position: sticky; bottom: 0; z-index: 0; }
+  .mx-curtain .view-desktop .cg-page > div { box-shadow: 0 calc(18 * var(--u)) calc(40 * var(--u)) rgba(80, 62, 36, .12); }
+}
