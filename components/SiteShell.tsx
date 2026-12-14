@@ -18,6 +18,7 @@ import mountWordmark from "@/lib/fx/wordmark.js";
 import mountPageTransition from "@/lib/fx/page-transition.js";
 import mountCursor from "@/lib/fx/cursor.js";
 import mountDeck from "@/lib/fx/deck.js";
+import mountValuesOrbit from "@/lib/fx/values-orbit.js";
 import { mountRefreshOnAppear } from "@/lib/fx/gsap.js";
 
 export default function SiteShell({ children, lang, slug }: { children: ReactNode; lang: Lang; slug: Slug }) {
@@ -38,6 +39,7 @@ export default function SiteShell({ children, lang, slug }: { children: ReactNod
     if (motionConfig.logo3d && motionConfig.heroVideo && motionConfig.homeAboutDesktop && slug === "home") cleanups.push(mountLogo3d(root));
     if (motionConfig.parallax) cleanups.push(mountParallax(root));
     if (motionConfig.ringZoom) cleanups.push(mountRingZoom(root));
+    if (motionConfig.valuesOrbit && slug === "about") cleanups.push(mountValuesOrbit(root));
     if (motionConfig.valuesLine) cleanups.push(mountValuesLine(root));
     if (motionConfig.progressBar) cleanups.push(mountProgress());
     if (motionConfig.cardLift) cleanups.push(mountCardLift(root));

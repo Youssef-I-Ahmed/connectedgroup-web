@@ -332,19 +332,48 @@ html.mx-ps-off .mx-ps { display: none !important; }
 @media (min-width: 768px) {
   .mx-deck { display: block; position: absolute; inset-inline-start: calc(61 * var(--u) + var(--g, 0px)); top: calc(330 * var(--u)); width: calc(1158 * var(--u)); z-index: 2; }
   .mx-deck__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(24 * var(--u)); }
-  .mx-deck__card { --ud: var(--u); position: relative; height: calc(176 * var(--u)); padding: calc(24 * var(--u)); border-radius: calc(8 * var(--u)); overflow: hidden;
-    background: rgb(42, 45, 52); color: rgb(241, 237, 228); display: flex; flex-direction: column; justify-content: space-between; }
+  .mx-deck__card { position: relative; height: calc(176 * var(--u)); padding: calc(28 * var(--u)) calc(24 * var(--u)); border-radius: calc(8 * var(--u));
+    background: rgb(252, 250, 246); border: 1px solid rgba(176, 155, 120, .28); display: flex; align-items: center; justify-content: center; }
   .mx-deck__card.mx-lift::after { border-radius: calc(8 * var(--u)); }
-  .mx-deck__mark { display: block; }
-  .mx-deck__mark .n-3-25 path { fill: rgba(214, 190, 140, .55); } /* the shared gradient id resolves to a hidden copy, so the A stroke gets a flat tint here */
-  :is(.mx-deck__mark, .mx-ps__logo) > div { margin: 0 !important; } /* the logo node is also pinned by S1 fitScale; not inside these copies */
-  .mx-deck__name { font-family: var(--f-inter), sans-serif; font-weight: 600; font-size: calc(20 * var(--u)); line-height: 1.25; letter-spacing: -0.01em; }
-  html[lang="ar"] .mx-deck__name { font-family: var(--f-alexandria), sans-serif; }
-  .mx-deck__card::before { content: ""; position: absolute; inset-inline-end: calc(-40 * var(--u)); top: calc(-40 * var(--u)); width: calc(160 * var(--u)); height: calc(160 * var(--u));
-    border-radius: 50%; border: 1px solid rgba(176, 155, 120, .35); pointer-events: none; }
+  .mx-deck__logo { display: block; width: 100%; height: 100%; object-fit: contain; }
   .mx-appear .mx-deck.is-stacked .mx-deck__card { opacity: 0; }
   .mx-deck.is-dealing .mx-deck__card { transition: none; }
 }
 
 /* S1 follow-up: the contact form overlay sits in .cg-wrap, so on screens wider than the frame it needs the same gutter as the page content (it was off by --g). */
 @media (min-width: 768px) { .mxf-fitScale .cf--desktop { margin-inline-start: var(--g); } }
+
+/* ===== V2 Values orbit (flag valuesOrbit, lib/fx/values-orbit.js). About, desktop only.
+   The 7-value timeline (845.77u tall) becomes a 380u block: numbers on a ring, active value beside it.
+   Everything under it in the frame (footer n-11-11209, shape n-8-5710) moves up by the saved 465.77u. ===== */
+@media (min-width: 768px) {
+  .mx-orbit-on .cg-about .n-3-381 { height: calc(3402.23 * var(--u)) !important; }
+  .mx-orbit-on .cg-about :is(.n-11-11209, .n-8-5710) { translate: 0 calc(-465.77 * var(--u)); }
+  .mx-orbit-box { height: calc(380 * var(--u)) !important; overflow: visible !important; }
+  .mx-orbit-box > :not(.mx-orbit) { display: none !important; }
+  .mx-orbit { position: absolute; inset: 0; }
+  .mx-orbit__ring { position: absolute; inset-inline-start: calc(56 * var(--u)); top: calc(40 * var(--u)); width: calc(340 * var(--u)); height: calc(340 * var(--u)); }
+  .mx-orbit__track { position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(168, 145, 107, .45); }
+  .mx-orbit__hand { position: absolute; left: 50%; top: 50%; width: 2px; height: 50%; margin-left: -1px; transform-origin: 50% 0;
+    rotate: calc(180deg + var(--a, 0deg)); background: linear-gradient(rgba(168, 145, 107, 0) 38%, rgb(168, 145, 107)); transition: rotate .7s cubic-bezier(.65, 0, .35, 1); }
+  .mx-orbit__num { position: absolute; left: 50%; top: 50%; translate: -50% -50%; font-family: var(--f-inter), sans-serif; font-weight: 800;
+    font-size: calc(76 * var(--u)); line-height: 1; letter-spacing: -0.03em; color: rgb(168, 145, 107); font-variant-numeric: tabular-nums; }
+  .mx-orbit__dot { position: absolute; translate: -50% -50%; width: calc(56 * var(--u)); height: calc(56 * var(--u)); border-radius: 50%; padding: 0; cursor: pointer;
+    display: grid; place-items: center; font: 700 calc(18 * var(--u)) / 1 var(--f-inter), sans-serif; color: rgb(42, 45, 52);
+    background: rgb(244, 241, 234); border: 1px solid rgba(168, 145, 107, .55); box-shadow: 0 calc(6 * var(--u)) calc(16 * var(--u)) rgba(110, 88, 54, .12);
+    transition: background .3s ease, color .3s ease, scale .3s cubic-bezier(.2, .8, .2, 1), border-color .3s ease; }
+  .mx-orbit__dot:hover { scale: 1.08; border-color: rgb(168, 145, 107); }
+  .mx-orbit__dot.is-on { background: rgb(168, 145, 107); color: rgb(255, 255, 255); border-color: rgb(168, 145, 107); scale: 1.12; }
+  .mx-orbit__dot:focus-visible { outline: 2px solid rgb(42, 45, 52); outline-offset: 3px; }
+  .mx-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .mx-orbit__panel { position: absolute; inset-inline-start: calc(500 * var(--u)); top: calc(118 * var(--u)); width: calc(500 * var(--u));
+    opacity: 0; translate: 0 calc(12 * var(--u)); transition: opacity .45s ease, translate .45s cubic-bezier(.2, .8, .2, 1); }
+  .mx-orbit__panel.is-in { opacity: 1; translate: 0 0; }
+  .mx-orbit__title { margin: 0 0 calc(16 * var(--u)); font-family: var(--f-inter), sans-serif; font-weight: 700; font-size: calc(31 * var(--u));
+    line-height: 1.15; letter-spacing: -0.01em; text-transform: uppercase; color: rgb(42, 45, 52); }
+  .mx-orbit__text { margin: 0; font-family: var(--f-inter), sans-serif; font-size: calc(20 * var(--u)); line-height: 1.5; color: rgb(110, 96, 74); max-width: 34em; }
+  html[lang="ar"] :is(.mx-orbit__title, .mx-orbit__text, .mx-orbit__dot, .mx-orbit__num) { font-family: var(--f-alexandria), sans-serif; }
+}
+@media (min-width: 768px) and (prefers-reduced-motion: reduce) {
+  .mx-orbit__hand, .mx-orbit__panel, .mx-orbit__dot { transition: none; }
+}
