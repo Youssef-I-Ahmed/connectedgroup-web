@@ -526,3 +526,14 @@ html.mx-ps-off .mx-ps { display: none !important; }
   .mx-curtain .mx-lower { position: sticky; bottom: 0; z-index: 0; }
   .mx-curtain .view-desktop .cg-page > div { box-shadow: 0 calc(18 * var(--u)) calc(40 * var(--u)) rgba(80, 62, 36, .12); }
 }
+
+/* ===== F6 footer logo (flag footerLogo). Desktop only. The nav's A+O mark (A at 50%) before the brand block. ===== */
+.mx-flogo { display: none; }
+@media (min-width: 768px) {
+  .mx-flogo { display: block; position: absolute; inset-inline-start: 0; top: calc(2 * var(--u)); width: calc(116 * var(--u)); height: calc(62 * var(--u)); }
+  .mx-flogo > div { position: absolute; top: 0; height: 100%; }
+  .mx-flogo__a { left: 3.2%; width: 29.6%; opacity: .5; } /* same proportions as the nav mark (Figma n-3-25 / n-3-26) */
+  .mx-flogo__o { left: 32.7%; width: 67.3%; }
+  .mx-flogo svg { width: 100%; height: 100%; display: block; }
+  .mx-fbrand { margin-inline-start: calc(138 * var(--u)) !important; }
+}

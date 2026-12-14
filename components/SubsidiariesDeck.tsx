@@ -4,10 +4,11 @@ import type { Lang } from "@/lib/pages";
 // so the eight companies from the footer list sit there as a 4 + 4 grid. lib/fx/deck.js deals them out
 // from one stack when the page is ready. Each card shows the company's official lockup (public/subsidiaries/*.svg,
 // cropped from Yousef's card-*.svg files). No company links yet, so cards are not links.
-const SLUGS = ["group", "capital", "ventures", "conversions", "knowledge", "systems", "identity", "potential"];
+// The page is Connected Group's own, so the group itself is not a card: Connected Flow takes its place (Yousef).
+const SLUGS = ["flow", "capital", "ventures", "conversions", "knowledge", "systems", "identity", "potential"];
 const COMPANIES: Record<Lang, string[]> = {
-  en: ["Connected Group", "Connected Capital", "Connected Ventures", "Connected Conversions", "Connected Knowledge", "Connected Systems", "Connected Identity", "Connected Potential"],
-  ar: ["كونكتد جروب", "كونكتد كابيتال", "كونكتد فنتشرز", "كونكتد كونفرجنز", "كونكتد نولدج", "كونكتد سيستمز", "كونكتد آيدنتيتي", "كونكتد بوتنشال"],
+  en: ["Connected Flow", "Connected Capital", "Connected Ventures", "Connected Conversions", "Connected Knowledge", "Connected Systems", "Connected Identity", "Connected Potential"],
+  ar: ["كونكتد فلو", "كونكتد كابيتال", "كونكتد فنتشرز", "كونكتد كونفرجنز", "كونكتد نولدج", "كونكتد سيستمز", "كونكتد آيدنتيتي", "كونكتد بوتنشال"],
 };
 
 export default function SubsidiariesDeck({ lang }: { lang: Lang }) {

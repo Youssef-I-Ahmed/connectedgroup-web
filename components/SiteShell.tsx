@@ -50,7 +50,7 @@ export default function SiteShell({ children, lang, slug }: { children: ReactNod
     if (motionConfig.progressBar) cleanups.push(mountProgress());
     if (motionConfig.cardLift) cleanups.push(mountCardLift(root));
     if (motionConfig.wordmark) cleanups.push(mountWordmark(root, { reveal: motionConfig.wordmarkReveal, spot: motionConfig.wordmarkSpot }));
-    cleanups.push(mountFooterFx(root, { cta: motionConfig.footerCta, extras: motionConfig.footerExtras, grid: motionConfig.footerGrid, preview: motionConfig.footerPreview, ask: motionConfig.footerAsk, news: motionConfig.footerNews, slug }));
+    cleanups.push(mountFooterFx(root, { cta: motionConfig.footerCta, extras: motionConfig.footerExtras, grid: motionConfig.footerGrid, preview: motionConfig.footerPreview, ask: motionConfig.footerAsk, news: motionConfig.footerNews, logo: motionConfig.footerLogo, slug }));
     if (motionConfig.footerFlow || motionConfig.footerCurtain) cleanups.push(mountFooterFlow(root, { stagger: motionConfig.footerFlow, curtain: motionConfig.footerCurtain }));
     if (motionConfig.pageTransition && motionConfig.preloader) cleanups.push(mountPageTransition());
     if (motionConfig.cursor) cleanups.push(mountCursor());
