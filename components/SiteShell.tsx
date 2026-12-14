@@ -18,6 +18,7 @@ import mountWordmark from "@/lib/fx/wordmark.js";
 import mountPageTransition from "@/lib/fx/page-transition.js";
 import mountCursor from "@/lib/fx/cursor.js";
 import mountDeck from "@/lib/fx/deck.js";
+import mountSubsInfinity from "@/lib/fx/subs-infinity.js";
 import mountValuesOrbit from "@/lib/fx/values-orbit.js";
 import mountTextFx from "@/lib/fx/text-fx.js";
 import mountVmSplit from "@/lib/fx/vm-split.js";
@@ -50,6 +51,7 @@ export default function SiteShell({ children, lang, slug }: { children: ReactNod
       cleanups.push(mountConnectFx(root, { threads: motionConfig.connectThreads, light: motionConfig.connectLight, fields: motionConfig.connectFields, send: motionConfig.connectSend }));
     if (slug === "about" && (motionConfig.aboutSheen || motionConfig.aboutPortrait || motionConfig.aboutHighlight))
       cleanups.push(mountAboutFx(root, { sheen: motionConfig.aboutSheen, portrait: motionConfig.aboutPortrait, highlight: motionConfig.aboutHighlight }));
+    if (motionConfig.subsDeck && motionConfig.subsInfinity && slug === "subsidiaries") cleanups.push(mountSubsInfinity(root));
     if (motionConfig.valuesOrbit && slug === "about") cleanups.push(mountValuesOrbit(root, { scroll: motionConfig.valuesOrbitScroll }));
     if (motionConfig.valuesLine) cleanups.push(mountValuesLine(root));
     if (motionConfig.vmSplit && (slug === "about" || slug === "home")) cleanups.push(mountVmSplit(root));
@@ -60,7 +62,7 @@ export default function SiteShell({ children, lang, slug }: { children: ReactNod
     if (motionConfig.footerFlow || motionConfig.footerCurtain) cleanups.push(mountFooterFlow(root, { stagger: motionConfig.footerFlow, curtain: motionConfig.footerCurtain }));
     if (motionConfig.pageTransition && motionConfig.preloader) cleanups.push(mountPageTransition());
     if (motionConfig.cursor) cleanups.push(mountCursor());
-    if (motionConfig.subsDeck && slug === "subsidiaries") cleanups.push(mountDeck(root));
+    if (motionConfig.subsDeck && !motionConfig.subsInfinity && slug === "subsidiaries") cleanups.push(mountDeck(root));
     return () => {
       cleanups.forEach((c) => c && c());
       root.classList.remove("mx-hover", "mx-appear");
