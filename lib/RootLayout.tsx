@@ -11,7 +11,11 @@ import "../app/fixes.css";
 const preAppear = `try{if(${motionConfig.appear}&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('mx-appear')}catch(e){}`;
 
 // Every true flag becomes a class on <html> (mxf-<flag>) so CSS-only effects render without JS.
-const flagClasses = Object.entries(motionConfig).filter(([, v]) => v).map(([k]) => `mxf-${k}`).join(" ");
+const flagClasses = [
+  ...Object.entries(motionConfig).filter(([, v]) => v === true).map(([k]) => `mxf-${k}`),
+  `mxt-${motionConfig.typeFace}`,
+  `mxm-${motionConfig.textFx}`,
+].join(" ");
 
 export default function RootLayout({ children, lang }: { children: ReactNode; lang: "en" | "ar" }) {
   return (

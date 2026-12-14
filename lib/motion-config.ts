@@ -36,6 +36,12 @@ export const motionConfig = {
   cursor: true, // E5 small gold arrow follows the pointer, grows on links, hides in text fields, desktop pointer only (lib/fx/cursor.js)
   subsDeck: true, // I1 Subsidiaries: 8 company cards deal out from one stack into a 4 + 4 grid, desktop (components/SubsidiariesDeck.tsx + lib/fx/deck.js)
   valuesOrbit: true, // V2 About values: numbers on a ring, the active value fades in beside it; ~half the height of the timeline, desktop (lib/fx/values-orbit.js). false = D1 timeline
+  // T: heading face (desktop, EN). "inter" = current L1 look. "montserrat" = the face of the official
+  // subsidiary lockups + footer wordmark. "archivo" = Archivo Expanded, wide architectural grotesk.
+  typeFace: "montserrat" as "inter" | "montserrat" | "archivo",
+  // M: heading entrance (desktop, replaces typewriter + C1 mask on big headings). "off" = typewriter + C1 as before.
+  // "blur" = words come into focus one after another. "stretch" = letters start wide apart and draw together.
+  textFx: "blur" as "off" | "blur" | "stretch",
 } as const;
 
 export type MotionConfig = typeof motionConfig;
