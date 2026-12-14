@@ -604,3 +604,73 @@ html.mx-ps-off .mx-ps { display: none !important; }
 @media (prefers-reduced-motion: reduce) {
   .mxk-fields .cf--desktop .cf-field::after, .mxk-send .view-desktop .cg-connect .n-3-1533::before { transition: none; }
 }
+
+/* ===== P1 Curtain preloader + page transition (preloaderStyle "curtain" -> html.mxp-curtain). Desktop. ===== */
+@property --mx-pi { syntax: "<integer>"; inherits: true; initial-value: 0; }
+.mx-ps__curtain, .mx-ps__name, .mx-ps__pct { display: none; }
+@media (min-width: 768px) {
+  html.mxp-curtain .mx-ps__half { display: none; }
+  html.mxp-curtain .mx-ps__curtain { display: block; position: absolute; inset: 0 0 auto 0; height: 100vh; background: rgb(241, 237, 228);
+    transition: transform 1.05s cubic-bezier(.77, 0, .18, 1); }
+  /* the soft curved lower edge that trails the curtain */
+  html.mxp-curtain .mx-ps__curtain::after { content: ""; position: absolute; left: -10%; right: -10%; top: calc(100% - 1px); height: 14vh; background: inherit;
+    border-radius: 0 0 50% 50% / 0 0 100% 100%; transition: height 1.05s cubic-bezier(.77, 0, .18, 1); }
+  html.mxp-curtain .mx-ps__logo--base { opacity: .14; filter: grayscale(1); }
+  html.mxp-curtain .mx-ps__mark { transition: opacity .3s ease, translate .6s cubic-bezier(.77, 0, .18, 1); }
+  html.mxp-curtain .mx-ps__pct { display: block; position: absolute; left: 50%; top: calc(50% + 90px); translate: -50% 0; --mx-pi: calc(var(--p, 0) * 100);
+    counter-reset: mxp var(--mx-pi); font: 500 13px/1 var(--f-inter), sans-serif; letter-spacing: .08em; color: rgb(150, 126, 88); transition: opacity .3s ease, --mx-pi .25s linear; }
+  html.mxp-curtain .mx-ps__pct::after { content: counter(mxp) "%"; }
+  html.mxp-curtain .mx-ps__name { display: block; position: absolute; left: 0; right: 0; top: 50%; translate: 0 -50%; text-align: center;
+    font: 800 clamp(40px, 6vw, 96px)/1 var(--f-montserrat, var(--f-inter)), sans-serif; text-transform: uppercase; letter-spacing: -.01em; color: rgb(42, 45, 52);
+    opacity: 0; transition: opacity .35s ease, translate .6s cubic-bezier(.2, .8, .2, 1); }
+  html.mxp-curtain .mx-ps__name::after { content: var(--mx-ptn, ""); }
+  html[lang="ar"].mxp-curtain .mx-ps__name { font-family: var(--f-alexandria), sans-serif; letter-spacing: 0; }
+  html.mxp-curtain.mx-ps-via .mx-ps__name, html.mxp-curtain.mx-ps-closing .mx-ps__name { opacity: 1; }
+  html.mxp-curtain.mx-ps-via .mx-ps__pct, html.mxp-curtain.mx-ps-closing .mx-ps__pct { opacity: 0; }
+  /* open: the curtain lifts, the curve flattens as it goes, the mark/name rise and fade */
+  html.mxp-curtain.mx-ps-open .mx-ps__curtain { transform: translateY(calc(-100% - 15vh)); }
+  html.mxp-curtain.mx-ps-open .mx-ps__curtain::after { height: 0; }
+  html.mxp-curtain.mx-ps-open :is(.mx-ps__mark, .mx-ps__pct, .mx-ps__name) { opacity: 0; }
+  html.mxp-curtain.mx-ps-open .mx-ps__name { translate: 0 calc(-50% - 40px); }
+  html.mxp-curtain.mx-ps-via .mx-ps__curtain { transition-duration: .8s; }
+  /* page change: the curtain drops from the top with its curve leading */
+  html.mxp-curtain.mx-ps-closing .mx-ps__curtain { animation: mxp-drop .6s cubic-bezier(.77, 0, .18, 1) both; }
+  html.mxp-curtain.mx-ps-closing .mx-ps__name { animation: mxp-name .6s .15s cubic-bezier(.2, .8, .2, 1) both; }
+}
+@keyframes mxp-drop { from { transform: translateY(calc(-100% - 15vh)); } to { transform: none; } }
+@keyframes mxp-name { from { opacity: 0; translate: 0 calc(-50% + 30px); } to { opacity: 1; translate: 0 -50%; } }
+
+/* ===== P2 O portal preloader + page transition (preloaderStyle "portal" -> html.mxp-portal). Desktop. =====
+   The Part logo draws 92px left of its 220px box: the mark is shifted back so the logo is centred, and the hole
+   sits on the O ring centre (66.5px across, 58px down the box = 30.2% / 51%). */
+@property --mx-r { syntax: "<length>"; inherits: true; initial-value: 0px; }
+@media (min-width: 768px) {
+  html.mxp-portal .mx-ps__half { display: none; }
+  html.mxp-portal .mx-ps { --ox: calc(50% + 48.5px); --oy: calc(50% + 1px); }
+  html.mxp-portal .mx-ps__curtain { display: block; position: absolute; inset: 0; background: rgb(42, 45, 52);
+    -webkit-mask: radial-gradient(circle var(--mx-r) at var(--ox) var(--oy), transparent calc(var(--mx-r) - .5px), #000 var(--mx-r));
+            mask: radial-gradient(circle var(--mx-r) at var(--ox) var(--oy), transparent calc(var(--mx-r) - .5px), #000 var(--mx-r));
+    transition: --mx-r 1.2s cubic-bezier(.76, 0, .24, 1); }
+  html.mxp-portal .mx-ps__mark { translate: calc(-50% + 92px) -50%; transform-origin: 30.2% 51%; transition: scale 1.2s cubic-bezier(.76, 0, .24, 1), opacity .8s ease .15s; }
+  html.mxp-portal .mx-ps__pct { display: block; position: absolute; left: 50%; top: calc(50% + 90px); translate: -50% 0; --mx-pi: calc(var(--p, 0) * 100);
+    counter-reset: mxp var(--mx-pi); font: 500 13px/1 var(--f-inter), sans-serif; letter-spacing: .08em; color: rgb(176, 155, 120); transition: opacity .3s ease, --mx-pi .25s linear; }
+  html.mxp-portal .mx-ps__pct::after { content: counter(mxp) "%"; }
+  /* open: the hole grows out of the O, the mark grows with it and fades */
+  html.mxp-portal.mx-ps-open .mx-ps__curtain { --mx-r: 150vmax; }
+  html.mxp-portal.mx-ps-open .mx-ps__mark { scale: 9; opacity: 0; }
+  html.mxp-portal.mx-ps-open .mx-ps__pct { opacity: 0; }
+  /* arriving from a page change: the mark shows (no %), then opens faster */
+  html.mxp-portal.mx-ps-via .mx-ps__mark { opacity: 1; }
+  html.mxp-portal.mx-ps-via .mx-ps__logo--fill { clip-path: none; }
+  html.mxp-portal.mx-ps-via .mx-ps__pct { opacity: 0; }
+  html.mxp-portal.mx-ps-via .mx-ps__curtain { transition-duration: .85s; }
+  html.mxp-portal.mx-ps-via .mx-ps__mark { transition-duration: .85s, .6s; }
+  html.mxp-portal.mx-ps-via.mx-ps-open .mx-ps__mark { opacity: 0; }
+  /* page change: the hole closes back onto the O, the mark fades in at the end */
+  html.mxp-portal.mx-ps-closing .mx-ps__curtain { animation: mxo-close .6s cubic-bezier(.76, 0, .24, 1) both; }
+  html.mxp-portal.mx-ps-closing .mx-ps__mark { animation: mxo-mark .6s cubic-bezier(.76, 0, .24, 1) both; }
+  html.mxp-portal.mx-ps-closing .mx-ps__logo--fill { clip-path: none; }
+  html.mxp-portal.mx-ps-closing .mx-ps__pct { opacity: 0; }
+}
+@keyframes mxo-close { from { --mx-r: 150vmax; } to { --mx-r: 0px; } }
+@keyframes mxo-mark { from { scale: 9; opacity: 0; } to { scale: 1; opacity: 1; } }
