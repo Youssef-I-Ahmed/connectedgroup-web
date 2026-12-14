@@ -352,6 +352,7 @@ html.mx-ps-off .mx-ps { display: none !important; }
   .mx-orbit-box { height: calc(380 * var(--u)) !important; overflow: visible !important; }
   .mx-orbit-box > :not(.mx-orbit) { display: none !important; }
   .mx-orbit { position: absolute; inset: 0; }
+  .mx-orbit-box--scroll > .mx-orbit { bottom: auto; height: calc(380 * var(--u)); will-change: transform; }
   .mx-orbit__ring { position: absolute; inset-inline-start: calc(56 * var(--u)); top: calc(40 * var(--u)); width: calc(340 * var(--u)); height: calc(340 * var(--u)); }
   .mx-orbit__track { position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(168, 145, 107, .45); }
   .mx-orbit__hand { position: absolute; left: 50%; top: 50%; width: 2px; height: 50%; margin-left: -1px; transform-origin: 50% 0;
