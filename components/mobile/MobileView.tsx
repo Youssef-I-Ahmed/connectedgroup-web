@@ -5,6 +5,8 @@ import { tr, href } from "@/lib/i18n";
 import Part from "./Part";
 import MobileMenu from "./MobileMenu";
 import ContactForm from "../ContactForm";
+import FooterExtras from "./FooterExtras";
+import { SUB_SLUGS, COMPANIES as SUB_NAMES, NOTES as SUB_NOTES } from "../SubsidiariesDeck";
 import { motionConfig } from "@/lib/motion-config";
 
 const IMG = {
@@ -92,6 +94,8 @@ export default function MobileView({ slug, lang }: { slug: Slug; lang: Lang }) {
       <main>
         {slug === "home" && (
           <>
+            {/* m-hero-run = scroll runway: lib/fx/m-hero.js makes it tall and the hero sticks while the frames play */}
+            <div className="m-hero-run">
             <section className="m-hero">
               <img src={IMG.hero} alt="" className="m-hero-img" fetchPriority="high" />
               <div className="m-hero-text" data-appear="load">
@@ -102,6 +106,7 @@ export default function MobileView({ slug, lang }: { slug: Slug; lang: Lang }) {
                 <a className="m-btn" href={h("/subsidiaries")}>{t("Subsidiaries")}</a>
               </div>
             </section>
+            </div>
             {motionConfig.homeAboutMobile ? (
               // G1: same About section as the About page (h2 here: the hero owns the h1)
               <section className="m-about2 m-about2--home">
@@ -173,6 +178,20 @@ export default function MobileView({ slug, lang }: { slug: Slug; lang: Lang }) {
           </section>
         )}
 
+        {slug === "subsidiaries" && (
+          // the eight companies (same as the desktop deck); lib/fx/m-subs.js turns the grid into the infinity path
+          <section className="m-subs" aria-label={lang === "ar" ? "الشركات" : "Companies"}>
+            <ul className="m-subs__grid">
+              {SUB_NAMES[lang].map((name, i) => (
+                <li key={name} className="m-subs__card" data-name={name} data-note={SUB_NOTES[lang][i]} data-appear="view">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`/subsidiaries/${SUB_SLUGS[i]}.svg`} alt={name} width={290} height={116} decoding="async" />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         {slug === "connect" && (
           <>
             <section className="m-contact">
@@ -191,6 +210,7 @@ export default function MobileView({ slug, lang }: { slug: Slug; lang: Lang }) {
       </main>
 
       <footer className="m-footer">
+        <div className="m-flogo"><Part name="logo" w="calc(58 * var(--m))" /></div>
         <p className="m-brand">{t("CONNECTED GROUP")}</p>
         <p className="m-tag">{t("EVERYTHING CONNECTS, EVERYTHING EVOLVES!")}</p>
         <div className="m-social">
@@ -207,7 +227,9 @@ export default function MobileView({ slug, lang }: { slug: Slug; lang: Lang }) {
             <ul><li><a href={h("/connect")}>{t("Connect")}</a></li></ul>
           </div>
         </div>
+        <FooterExtras lang={lang} />
       </footer>
+      <div className="m-wordmark" aria-hidden="true"><span>CONNECTED GROUP</span></div>
     </div>
   );
 }

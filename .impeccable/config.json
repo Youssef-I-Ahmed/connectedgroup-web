@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "app/fixes.css"
+        ],
+        "createdAt": "2026-12-14T13:14:53.794Z",
+        "reason": "Claude: H2/F3 wordmark pointer spotlight (motion-config wordmark/wordmarkSpot), an existing project effect, not decorative gradient text"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "app/mobile-fx.css"
+        ],
+        "createdAt": "2026-12-14T13:14:53.986Z",
+        "reason": "Claude: mobile twin of the H2/F3 wordmark spotlight (scroll-driven light over CONNECTED GROUP), mirrors the existing desktop effect"
+      }
+    ]
+  }
+}

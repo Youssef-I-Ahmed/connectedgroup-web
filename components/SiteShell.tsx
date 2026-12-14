@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { motionConfig } from "@/lib/motion-config";
 import type { Lang, Slug } from "@/lib/pages";
 import mountAppear from "@/lib/fx/appear.js";
@@ -27,10 +27,28 @@ import mountConnectFx from "@/lib/fx/connect-fx.js";
 import mountFooterFx from "@/lib/fx/footer-fx.js";
 import mountFooterFlow from "@/lib/fx/footer-flow.js";
 import mountHomeLink from "@/lib/fx/home-link.js";
-import { mountRefreshOnAppear } from "@/lib/fx/gsap.js";
+import mountMHeader from "@/lib/fx/m-header.js";
+import mountMHero from "@/lib/fx/m-hero.js";
+import mountMVm from "@/lib/fx/m-vm.js";
+import mountMOrbit from "@/lib/fx/m-orbit.js";
+import mountMSubs from "@/lib/fx/m-subs.js";
+import mountMPolish from "@/lib/fx/m-polish.js";
+import { mountRefreshOnAppear, DESKTOP_MQ } from "@/lib/fx/gsap.js";
 
 export default function SiteShell({ children, lang, slug }: { children: ReactNode; lang: Lang; slug: Slug }) {
+  // Which view is showing (desktop frame vs portrait mobile). Turning the phone switches views, so every
+  // effect is torn down and mounted again for the view that is now on screen.
+  const [desk, setDesk] = useState<boolean | null>(null);
   useEffect(() => {
+    const mq = window.matchMedia(DESKTOP_MQ);
+    const on = () => setDesk(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+
+  useEffect(() => {
+    if (desk === null) return;
     const root = document.documentElement;
     const cleanups: Array<() => void> = [];
     if (motionConfig.hover) root.classList.add("mx-hover");
@@ -42,20 +60,24 @@ export default function SiteShell({ children, lang, slug }: { children: ReactNod
     if (motionConfig.typewriter) cleanups.push(mountTypewriter(root));
     cleanups.push(mountRefreshOnAppear(root));
     if (motionConfig.smoothScroll) cleanups.push(mountLenis());
-    if (motionConfig.stickyNav) cleanups.push(mountStickyNav(root));
+    if (motionConfig.stickyNav) cleanups.push(mountStickyNav(root), mountMHeader(root));
     if (motionConfig.headingReveal && motionConfig.textFx === "off") cleanups.push(mountHeadingReveal(root));
     if (motionConfig.heroVideo && slug === "home") cleanups.push(mountHeroVideo(root));
-    if (motionConfig.logo3d && motionConfig.heroVideo && motionConfig.homeAboutDesktop && slug === "home") cleanups.push(mountLogo3d(root));
+    // portrait phones: the same hero video + 3D logo hand-off in the mobile view (each m-* module is a no-op on desktop and vice versa)
+    const l3m = motionConfig.logo3d && motionConfig.homeAboutMobile;
+    if (motionConfig.heroVideo && slug === "home") cleanups.push(mountMHero(root, { logo3d: l3m }));
+    if (motionConfig.logo3d && motionConfig.heroVideo && (desk ? motionConfig.homeAboutDesktop : l3m) && slug === "home") cleanups.push(mountLogo3d(root));
     if (motionConfig.parallax) cleanups.push(mountParallax(root));
     if (motionConfig.ringZoom) cleanups.push(mountRingZoom(root));
     if (slug === "connect")
       cleanups.push(mountConnectFx(root, { threads: motionConfig.connectThreads, light: motionConfig.connectLight, fields: motionConfig.connectFields, send: motionConfig.connectSend }));
     if (slug === "about" && (motionConfig.aboutSheen || motionConfig.aboutPortrait || motionConfig.aboutHighlight))
       cleanups.push(mountAboutFx(root, { sheen: motionConfig.aboutSheen, portrait: motionConfig.aboutPortrait, highlight: motionConfig.aboutHighlight }));
-    if (motionConfig.subsDeck && motionConfig.subsInfinity && slug === "subsidiaries") cleanups.push(mountSubsInfinity(root));
-    if (motionConfig.valuesOrbit && slug === "about") cleanups.push(mountValuesOrbit(root, { scroll: motionConfig.valuesOrbitScroll }));
+    if (motionConfig.subsDeck && motionConfig.subsInfinity && slug === "subsidiaries") cleanups.push(mountSubsInfinity(root), mountMSubs(root));
+    if (motionConfig.valuesOrbit && slug === "about") cleanups.push(mountValuesOrbit(root, { scroll: motionConfig.valuesOrbitScroll }), mountMOrbit(root));
     if (motionConfig.valuesLine) cleanups.push(mountValuesLine(root));
-    if (motionConfig.vmSplit && (slug === "about" || slug === "home")) cleanups.push(mountVmSplit(root));
+    if (motionConfig.vmSplit && (slug === "about" || slug === "home")) cleanups.push(mountVmSplit(root), mountMVm(root));
+    cleanups.push(mountMPolish(root, { parallax: motionConfig.parallax, threads: slug === "connect" && motionConfig.connectThreads, light: slug === "connect" && motionConfig.connectLight, footer: motionConfig.footerFlow, wordmark: motionConfig.wordmark && motionConfig.wordmarkReveal }));
     if (motionConfig.progressBar) cleanups.push(mountProgress());
     if (motionConfig.cardLift) cleanups.push(mountCardLift(root));
     if (motionConfig.wordmark) cleanups.push(mountWordmark(root, { reveal: motionConfig.wordmarkReveal, spot: motionConfig.wordmarkSpot }));
@@ -69,7 +91,7 @@ export default function SiteShell({ children, lang, slug }: { children: ReactNod
       cleanups.forEach((c) => c && c());
       root.classList.remove("mx-hover", "mx-appear");
     };
-  }, [slug, lang]);
+  }, [slug, lang, desk]);
 
   const other = lang === "en" ? "ar" : "en";
   const path = slug === "home" ? "" : `/${slug}`;

@@ -1,6 +1,6 @@
 /* ===== Desktop vs mobile views (both in DOM) ===== */
 .view-mobile { display: none; }
-@media (max-width: 767px) {
+@media (max-width: 767px) and (orientation: portrait), (max-width: 519px) {
   .view-desktop, .mx-lang { display: none !important; }
   .view-mobile { display: block; }
 }
