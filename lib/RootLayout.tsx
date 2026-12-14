@@ -15,6 +15,7 @@ const flagClasses = [
   ...Object.entries(motionConfig).filter(([, v]) => v === true).map(([k]) => `mxf-${k}`),
   `mxt-${motionConfig.typeFace}`,
   `mxm-${motionConfig.textFx}`,
+  `mxa-${motionConfig.aboutArtEdge}`,
 ].join(" ");
 
 export default function RootLayout({ children, lang }: { children: ReactNode; lang: "en" | "ar" }) {

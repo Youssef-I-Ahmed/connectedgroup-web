@@ -1,6 +1,7 @@
 import pages from "./generated/pages.json";
 import ar from "../i18n/ar.json";
 import { motionConfig } from "./motion-config";
+import { EN_COPY } from "./copy";
 
 export type Lang = "en" | "ar";
 export const SLUGS = ["home", "about", "subsidiaries", "careers", "news", "connect"] as const;
@@ -46,7 +47,13 @@ const homeHtml = (() => {
 
 export function getPage(slug: Slug, lang: Lang): PageData {
   const p = slug === "home" ? { ...data.home, html: homeHtml } : data[slug];
-  if (lang === "en") return p;
+  if (lang === "en") {
+    const html = p.html.replace(
+      /data-i18n="([^"]*)"><span class="tx">([\s\S]*?)<\/span>/g,
+      (m, key: string) => { const t = EN_COPY[unescape(key)]; return t ? `data-i18n="${key}"><span class="tx">${escape(t)}</span>` : m; },
+    );
+    return { ...p, html };
+  }
   let html = p.html.replace(
     /data-i18n="([^"]*)"><span class="tx">([\s\S]*?)<\/span><\/(div|a)>/g,
     (m, key: string, inner: string, tag: string) => {
