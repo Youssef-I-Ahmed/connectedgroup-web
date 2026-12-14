@@ -42,7 +42,7 @@ export default function SiteShell({ children, lang, slug }: { children: ReactNod
     if (motionConfig.logo3d && motionConfig.heroVideo && motionConfig.homeAboutDesktop && slug === "home") cleanups.push(mountLogo3d(root));
     if (motionConfig.parallax) cleanups.push(mountParallax(root));
     if (motionConfig.ringZoom) cleanups.push(mountRingZoom(root));
-    if (motionConfig.valuesOrbit && slug === "about") cleanups.push(mountValuesOrbit(root));
+    if (motionConfig.valuesOrbit && slug === "about") cleanups.push(mountValuesOrbit(root, { scroll: motionConfig.valuesOrbitScroll }));
     if (motionConfig.valuesLine) cleanups.push(mountValuesLine(root));
     if (motionConfig.vmSplit && (slug === "about" || slug === "home")) cleanups.push(mountVmSplit(root));
     if (motionConfig.progressBar) cleanups.push(mountProgress());

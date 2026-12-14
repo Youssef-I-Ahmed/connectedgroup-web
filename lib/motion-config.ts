@@ -36,6 +36,7 @@ export const motionConfig = {
   cursor: true, // E5 small gold arrow follows the pointer, grows on links, hides in text fields, desktop pointer only (lib/fx/cursor.js)
   subsDeck: true, // I1 Subsidiaries: 8 company cards deal out from one stack into a 4 + 4 grid, desktop (components/SubsidiariesDeck.tsx + lib/fx/deck.js)
   valuesOrbit: true, // V2 About values: numbers on a ring, the active value fades in beside it; ~half the height of the timeline, desktop (lib/fx/values-orbit.js). false = D1 timeline
+  valuesOrbitScroll: true, // V2b About values: the orbit holds still while scrolling steps through the values; hover previews, click jumps the scroll to a value (lib/fx/values-orbit.js). false = V2 autoplay orbit
   vmSplit: true, // V3 Home + About: Vision / Mission as one section that holds still while rings gather and VISION gives way to MISSION, desktop (lib/fx/vm-split.js)
   // T: heading face (desktop, EN). "inter" = current L1 look. "montserrat" = the face of the official
   // subsidiary lockups + footer wordmark. "archivo" = Archivo Expanded, wide architectural grotesk.
