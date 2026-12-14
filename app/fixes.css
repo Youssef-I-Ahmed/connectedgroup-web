@@ -447,3 +447,51 @@ html.mx-ps-off .mx-ps { display: none !important; }
   .mx-foot svg path { transition: fill .25s ease; }
   .mx-foot .mx-social:hover path { fill: rgb(168, 145, 107); }
 }
+
+/* ===== Footer round 2 (lib/fx/footer-fx.js, lib/fx/wordmark.js). Desktop only. =====
+   F1 footerGrid: Companies in 2 x 4; the column shifts toward the start by one sub-column so Support keeps its place.
+   F4 footerPreview: hovered company turns gold, a one-line note fades in under the list.
+   F2 footerAsk / F5 footerNews: under the social icons in the left column.
+   F3 wordmarkSpot "dark" / wordmarkReveal. */
+.mx-fask, .mx-fco__cap { display: none; }
+@media (min-width: 768px) {
+  .mx-fco--grid { inset-inline-start: calc(-190 * var(--u)) !important; width: calc(380 * var(--u)) !important; }
+  .mx-fco--grid > .mx-fco__row { width: calc(180 * var(--u)) !important; }
+  .mx-fco__row { cursor: default; transition: color .25s ease; }
+  .mx-fco__row .tx { transition: color .25s ease, translate .25s ease; }
+  .mx-fco__row.is-on .tx { color: rgb(130, 108, 72); translate: calc(3 * var(--u)) 0; }
+  html[dir="rtl"] .mx-fco__row.is-on .tx { translate: calc(-3 * var(--u)) 0; }
+  .mx-fco__cap { display: block; position: absolute; inset-inline-start: 0; top: calc(150 * var(--u)); margin: 0; min-height: calc(18 * var(--u));
+    font: 500 calc(12 * var(--u)) / 1.45 var(--f-inter), sans-serif; color: rgb(130, 108, 72); opacity: 0; translate: 0 calc(4 * var(--u)); transition: opacity .25s ease, translate .25s ease; }
+  .mx-fco:not(.mx-fco--grid) .mx-fco__cap { top: calc(250 * var(--u)); }
+  .mx-fco__cap.is-in { opacity: 1; translate: 0 0; }
+
+  .mx-fask { display: block; position: absolute; inset-inline-start: 0; top: calc(186 * var(--u)); width: calc(420 * var(--u)); }
+  .mx-fnews { margin: 0 0 calc(20 * var(--u)); }
+  .mx-fnews__l { display: block; margin-bottom: calc(8 * var(--u)); font: 600 calc(13 * var(--u)) / 1.4 var(--f-inter), sans-serif; color: rgb(42, 45, 52); }
+  .mx-fnews__row { display: flex; align-items: center; gap: calc(12 * var(--u)); border-bottom: 1px solid rgba(42, 45, 52, .35); transition: border-color .25s ease; }
+  .mx-fnews__row:focus-within { border-color: rgb(130, 108, 72); }
+  .mx-fnews input { flex: 1; min-width: 0; border: 0; background: transparent; padding: calc(10 * var(--u)) 0; font: 400 calc(14 * var(--u)) / 1.4 var(--f-inter), sans-serif; color: rgb(42, 45, 52); outline: none; }
+  .mx-fnews input::placeholder { color: rgba(42, 45, 52, .5); }
+  .mx-fnews button { border: 0; background: none; padding: calc(10 * var(--u)) 0; cursor: pointer; font: 600 calc(13 * var(--u)) / 1.4 var(--f-inter), sans-serif; color: rgb(130, 108, 72); }
+  .mx-fnews button:hover { color: rgb(42, 45, 52); }
+  .mx-fnews button:focus-visible, .mx-fask__a:focus-visible { outline: 2px solid rgb(130, 108, 72); outline-offset: 3px; }
+  .mx-fnews.is-busy button { opacity: .5; pointer-events: none; }
+  .mx-fnews__s { margin: calc(6 * var(--u)) 0 0; min-height: calc(17 * var(--u)); font: 400 calc(12 * var(--u)) / 1.4 var(--f-inter), sans-serif; color: rgb(110, 96, 74); }
+  .mx-fnews__s[data-s="err"] { color: rgb(160, 60, 40); }
+  .mx-fnews__s a { color: inherit; }
+  .mx-fask__q { margin: 0 0 calc(4 * var(--u)); font: 600 calc(15 * var(--u)) / 1.4 var(--f-inter), sans-serif; color: rgb(42, 45, 52); }
+  .mx-fask__a { display: inline-flex; align-items: center; gap: calc(6 * var(--u)); font: 500 calc(13 * var(--u)) / 1.4 var(--f-inter), sans-serif; color: rgb(130, 108, 72); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 1px; }
+  .mx-fask__a:hover { color: rgb(42, 45, 52); }
+  .mx-fask__a svg { transition: translate .25s ease; }
+  .mx-fask__a:hover svg { translate: calc(3 * var(--u)) 0; }
+  html[dir="rtl"] .mx-fask__a svg { scale: -1 1; }
+  html[dir="rtl"] .mx-fask__a:hover svg { translate: calc(-3 * var(--u)) 0; }
+  html[lang="ar"] :is(.mx-fco__cap, .mx-fnews__l, .mx-fnews input, .mx-fnews button, .mx-fnews__s, .mx-fask__q, .mx-fask__a) { font-family: var(--f-alexandria), sans-serif; }
+
+  .mx-wordmark--dark .mx-wordmark__t {
+    background-image: radial-gradient(calc(240 * var(--u)) circle at var(--mx, -999px) var(--my, -999px), rgb(42, 45, 52), rgba(42, 45, 52, 0) 75%), linear-gradient(rgb(212, 202, 186), rgb(212, 202, 186)); }
+}
+@media (min-width: 768px) and (prefers-reduced-motion: reduce) {
+  .mx-fco__row .tx, .mx-fco__cap, .mx-fask__a svg { transition: none; }
+}

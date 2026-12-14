@@ -40,6 +40,12 @@ export const motionConfig = {
   vmSplit: true, // V3 Home + About: Vision / Mission as one section that holds still while rings gather and VISION gives way to MISSION, desktop (lib/fx/vm-split.js)
   footerCta: false, // H4 "Let's connect" band before the footer (not on Connect), PLACEHOLDER copy in lib/fx/footer-fx.js, desktop
   footerExtras: true, // H5 copyright + Back to top bar under the footer, gold social icons on hover, desktop (lib/fx/footer-fx.js)
+  footerGrid: true, // F1 footer Companies in two columns of four, desktop (lib/fx/footer-fx.js)
+  footerPreview: true, // F4 hover a company in the footer: its row turns gold and a one-line note (PLACEHOLDER) shows under the list, desktop
+  footerAsk: true, // F2 "Ready to connect?" + link to Connect under the footer social icons, desktop
+  footerNews: true, // F5 newsletter email field under the tagline; sends through /api/contact (same inbox, marked Newsletter), desktop
+  wordmarkReveal: true, // F3 the big CONNECTED GROUP rises out from under the footer as you reach the end, desktop (lib/fx/wordmark.js)
+  wordmarkSpot: "dark" as "gold" | "dark", // F3 pointer light on the big wordmark: "gold" = H2 as before, "dark" = letters darken under the pointer
   // T: heading face (desktop, EN). "inter" = current L1 look. "montserrat" = the face of the official
   // subsidiary lockups + footer wordmark. "archivo" = Archivo Expanded, wide architectural grotesk.
   typeFace: "montserrat" as "inter" | "montserrat" | "archivo",
