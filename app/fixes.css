@@ -495,3 +495,21 @@ html.mx-ps-off .mx-ps { display: none !important; }
 @media (min-width: 768px) and (prefers-reduced-motion: reduce) {
   .mx-fco__row .tx, .mx-fco__cap, .mx-fask__a svg { transition: none; }
 }
+
+/* ===== C1 Hero backdrop = video's last frame (flag heroBackdropVideo). Home, desktop only.
+   Colours sampled from public/hero-seq/d/181.webp: top rgb(180,152,116) -> middle rgb(197,172,140) -> bottom rgb(206,185,156),
+   edges a touch darker. Used by the tint that takes over from the video and by the About band the 3D logo lands on,
+   so the hand-off has no colour jump. ===== */
+@media (min-width: 768px) {
+  .mxf-heroBackdropVideo { --mx-vbg:
+      radial-gradient(120% 90% at 50% 60%, rgba(214, 194, 166, .35), transparent 70%),
+      linear-gradient(90deg, rgba(120, 95, 60, .08), transparent 18%, transparent 82%, rgba(120, 95, 60, .08)),
+      linear-gradient(180deg, rgb(178, 148, 111) 0%, rgb(185, 159, 125) 20%, rgb(197, 171, 139) 50%, rgb(205, 183, 154) 80%, rgb(207, 186, 157) 100%); }
+  .mxf-heroBackdropVideo.mxf-homeAboutDesktop .mx-hv-tint { background: var(--mx-vbg); }
+  /* About band under it: continues from the hero's bottom cream (no seam), easing back to the video's mid tone */
+  .mxf-heroBackdropVideo { --mx-vbg2: linear-gradient(180deg, rgb(200, 178, 149) 0%, rgb(196, 172, 141) 45%, rgb(188, 162, 128) 100%); }
+  .mxf-heroBackdropVideo .cg-home .mx-ha { background: var(--mx-vbg2); box-shadow: none; }
+  .mxf-heroBackdropVideo .cg-home .mx-ha::before { content: ""; position: absolute; inset: 0 -100vmax; background: var(--mx-vbg2); }
+  .mxf-heroBackdropVideo .cg-home .mx-ha .n-8-3070 { background: transparent !important; }
+  .mxf-heroBackdropVideo .cg-home .mx-ha .n-8-3070::after { opacity: .5; }
+}
