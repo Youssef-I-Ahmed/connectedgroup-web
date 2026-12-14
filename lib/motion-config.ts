@@ -42,7 +42,7 @@ export const motionConfig = {
   footerCta: false, // H4 "Let's connect" band before the footer (not on Connect), PLACEHOLDER copy in lib/fx/footer-fx.js, desktop
   footerExtras: true, // H5 copyright + Back to top bar under the footer, gold social icons on hover, desktop (lib/fx/footer-fx.js)
   footerGrid: true, // F1 footer Companies in two columns of four, desktop (lib/fx/footer-fx.js)
-  footerPreview: true, // F4 hover a company in the footer: its row turns gold and a one-line note (PLACEHOLDER) shows under the list, desktop
+  footerPreview: true, // F4 hover a company in the footer: its row turns gold and a one-line note shows under the list, desktop
   footerAsk: true, // F2 "Ready to connect?" + link to Connect under the footer social icons, desktop
   footerNews: true, // F5 newsletter email field under the tagline; sends through /api/contact (same inbox, marked Newsletter), desktop
   footerFlow: true, // T1 upper footer: its top line draws across, then its blocks rise in one after another, desktop (lib/fx/footer-flow.js)
