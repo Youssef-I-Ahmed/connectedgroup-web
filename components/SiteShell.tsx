@@ -20,6 +20,7 @@ import mountCursor from "@/lib/fx/cursor.js";
 import mountDeck from "@/lib/fx/deck.js";
 import mountValuesOrbit from "@/lib/fx/values-orbit.js";
 import mountTextFx from "@/lib/fx/text-fx.js";
+import mountVmSplit from "@/lib/fx/vm-split.js";
 import { mountRefreshOnAppear } from "@/lib/fx/gsap.js";
 
 export default function SiteShell({ children, lang, slug }: { children: ReactNode; lang: Lang; slug: Slug }) {
@@ -43,6 +44,7 @@ export default function SiteShell({ children, lang, slug }: { children: ReactNod
     if (motionConfig.ringZoom) cleanups.push(mountRingZoom(root));
     if (motionConfig.valuesOrbit && slug === "about") cleanups.push(mountValuesOrbit(root));
     if (motionConfig.valuesLine) cleanups.push(mountValuesLine(root));
+    if (motionConfig.vmSplit && (slug === "about" || slug === "home")) cleanups.push(mountVmSplit(root));
     if (motionConfig.progressBar) cleanups.push(mountProgress());
     if (motionConfig.cardLift) cleanups.push(mountCardLift(root));
     if (motionConfig.wordmark) cleanups.push(mountWordmark(root));
