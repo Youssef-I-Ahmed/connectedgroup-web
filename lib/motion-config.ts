@@ -17,6 +17,7 @@ export const motionConfig = {
   valuesLine: true, // D1 About values: line fills on scroll, numbers turn gold when reached (lib/fx/values-line.js)
   heroVideo: true, // F1 home hero: scroll scrubs a frame sequence dusk -> morning -> logo while the page is pinned (lib/fx/hero-video.js, desktop)
   homeAboutDesktop: true, // G1 home About = the About page's About section (3D A+O art + text), desktop (lib/pages.ts, app/fixes.css .mx-ha). Off = Figma gold-ring About
+  heroBackdropVideo: true, // C1 home: behind the 3D logo hand-off, the flat tan becomes the video's last-frame gradient (darker top, lighter cream bottom), desktop (app/fixes.css). false = flat rgb(176,155,120)
   homeAboutMobile: true, // G1 same swap on mobile (components/mobile/MobileView.tsx). Off = ring art About
   logo3d: true, // L1 home: after the hero video ends on the logo, a real 3D logo (GLB, Three.js) takes over and travels into About, replacing the static art (lib/fx/logo-3d.js, desktop)
   logo3dHQ: true, // L2: 3D logo built in code (rounded bevels, deep grooves like the video) + soft studio light + perspective camera. false = L1 (GLB, room light, flat look)
