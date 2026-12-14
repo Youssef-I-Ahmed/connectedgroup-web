@@ -742,3 +742,8 @@ html.mx-ps-off .mx-ps { display: none !important; }
 @keyframes mxl-t { from { transform: translateY(-101%); } to { transform: none; } }
 @keyframes mxl-b { from { transform: translateY(101%); } to { transform: none; } }
 @keyframes mxl-line { from { transform: scaleX(0); opacity: 1; } to { transform: scaleX(1); opacity: 1; } }
+
+/* N1 nav logo -> home (desktop, lib/fx/home-link.js): transparent link over the Figma logo, kept above overlapping art */
+.mx-homelogo { z-index: 40; }
+.mx-homelink { position: absolute; inset: calc(-8 * var(--u)); z-index: 1; cursor: pointer; border-radius: calc(8 * var(--u)); }
+.mx-homelink:focus-visible { outline: 2px solid rgb(176, 155, 120); outline-offset: 2px; }
