@@ -11,12 +11,18 @@ const COMPANIES: Record<Lang, string[]> = {
   ar: ["كونكتد فلو", "كونكتد كابيتال", "كونكتد فنتشرز", "كونكتد كونفرجنز", "كونكتد نولدج", "كونكتد سيستمز", "كونكتد آيدنتيتي", "كونكتد بوتنشال"],
 };
 
+// one-line notes (Yousef), same order as SLUGS; used by the I2 infinity path (lib/fx/subs-infinity.js)
+const NOTES: Record<Lang, string[]> = {
+  en: ["Business Automation & Integration", "Funding Access & Financial Solutions", "Business Building & Development", "Customer Acquisition & Conversion", "Personal Learning & Professional Growth", "Technology & Digital Innovation", "Brand Strategy & Communication", "Organisational Learning & Capability Advancement"],
+  ar: ["أتمتة الأعمال والتكامل", "الوصول للتمويل والحلول المالية", "بناء الأعمال وتطويرها", "استقطاب العملاء والتحويل", "التعلم الشخصي والنمو المهني", "التقنية والابتكار الرقمي", "استراتيجية العلامة والتواصل", "التعلم المؤسسي وتطوير القدرات"],
+};
+
 export default function SubsidiariesDeck({ lang }: { lang: Lang }) {
   return (
     <section className="mx-deck is-stacked" aria-label={lang === "ar" ? "الشركات" : "Companies"}>
       <ul className="mx-deck__grid">
         {COMPANIES[lang].map((name, i) => (
-          <li key={name} className="mx-deck__card">
+          <li key={name} className="mx-deck__card" data-name={name} data-note={NOTES[lang][i]}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="mx-deck__logo" src={`/subsidiaries/${SLUGS[i]}.svg`} alt={name} width={290} height={116} decoding="async" />
           </li>

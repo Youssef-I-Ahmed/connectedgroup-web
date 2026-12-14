@@ -674,3 +674,22 @@ html.mx-ps-off .mx-ps { display: none !important; }
 }
 @keyframes mxo-close { from { --mx-r: 150vmax; } to { --mx-r: 0px; } }
 @keyframes mxo-mark { from { scale: 9; opacity: 0; } to { scale: 1; opacity: 1; } }
+
+/* ===== I2 Infinity path (flag subsInfinity, lib/fx/subs-infinity.js). Desktop Subsidiaries. ===== */
+@media (min-width: 768px) {
+  .mx-deck--inf .mx-deck__grid { display: none; }
+  .mx-inf { position: absolute; left: 0; top: 0; width: 100%; height: calc(600 * var(--u)); will-change: transform; }
+  .mx-inf__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .mx-inf__line { fill: none; stroke: rgb(176, 155, 120); stroke-opacity: .55; stroke-width: 1.2; vector-effect: non-scaling-stroke; stroke-dasharray: 1; }
+  .mx-inf__text { position: absolute; left: 0; right: 0; top: 0; text-align: center; pointer-events: none; }
+  .mx-inf__name { margin: 0; font: 800 calc(46 * var(--u)) / 1.1 var(--f-montserrat, var(--f-inter)), sans-serif; text-transform: uppercase; letter-spacing: -.01em; color: rgb(42, 45, 52); }
+  html[lang="ar"] .mx-inf__name { font-family: var(--f-alexandria), sans-serif; letter-spacing: 0; }
+  .mx-inf__note { margin: calc(12 * var(--u)) 0 0; font: 500 calc(17 * var(--u)) / 1.4 var(--f-inter), sans-serif; color: rgb(150, 126, 88); }
+  html[lang="ar"] .mx-inf__note { font-family: var(--f-alexandria), sans-serif; }
+  .mx-inf__count { position: absolute; left: 0; right: 0; bottom: calc(6 * var(--u)); margin: 0; text-align: center; font: 500 calc(13 * var(--u)) / 1 var(--f-inter), sans-serif; letter-spacing: .12em; color: rgb(150, 126, 88); direction: ltr; }
+  .mx-inf__item { position: absolute; width: calc(150 * var(--u)); height: calc(60 * var(--u)); padding: calc(6 * var(--u)) calc(10 * var(--u)); border: 0; border-radius: calc(12 * var(--u));
+    background: rgb(241, 237, 228); cursor: pointer; transform: translate(-50%, -50%) scale(var(--s, 1)); transition: box-shadow .4s ease; }
+  .mx-inf__item img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .mx-inf__item.is-active { box-shadow: 0 calc(18 * var(--u)) calc(40 * var(--u)) rgba(110, 88, 54, .14); }
+  .mx-inf__item:focus-visible { outline: 2px solid rgb(176, 155, 120); outline-offset: 3px; }
+}
