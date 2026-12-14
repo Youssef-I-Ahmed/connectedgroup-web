@@ -52,6 +52,10 @@ export const motionConfig = {
   aboutSheen: true, // A2 About hero: a soft light runs across the gold 3D art, then follows the pointer (lib/fx/about-fx.js)
   aboutPortrait: true, // A3 About founder photo opens from a circle (the logo's O) to full as the section scrolls in
   aboutHighlight: true, // A4 About founder paragraph reads in word by word on scroll (faded -> full)
+  connectThreads: true, // K1 Connect: a thin line links the phone, mail and pin icons on the gold panel, a small light travels along it (lib/fx/connect-fx.js)
+  connectLight: true, // K2 Connect: soft warm light on the gold panel follows the pointer, drifts when idle
+  connectFields: true, // K3 Connect: form lines draw in; the focused field's line and label turn gold
+  connectSend: true, // K4 Connect: Send Message fills with gold from the reading side on hover
   aboutArtEdge: "top" as "figma" | "clip" | "top", // A1 About hero 3D art at the section edge: "figma" = as before (hard cut a bit inside the next section), "clip" = cut exactly where the hero ends, "top" = whole art floats over the next section
   wordmarkSpot: "dark" as "gold" | "dark", // F3 pointer light on the big wordmark: "gold" = H2 as before, "dark" = letters darken under the pointer
   // T: heading face (desktop, EN). "inter" = current L1 look. "montserrat" = the face of the official

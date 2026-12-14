@@ -561,3 +561,46 @@ html.mx-ps-off .mx-ps { display: none !important; }
   }
   .mx-preveal { clip-path: circle(var(--mx-pr, 86%) at 50% 30%); will-change: clip-path; }
 }
+
+/* ===== K0 Connect clean-up (desktop) ===== */
+@media (min-width: 768px) {
+  /* two nav marks stacked (the old Figma slice mark + the nav one) read as a ghost "O": keep the nav one */
+  .view-desktop .cg-connect .n-3-1017 { display: none; }
+  /* the page has no full-width shapes, so the T2 frame shadow showed as two grey stripes down the sides */
+  .mx-curtain .view-desktop .cg-connect > div { box-shadow: none; }
+}
+
+/* ===== K Connect motion (lib/fx/connect-fx.js, html.mxk-*) + K0 layout. Desktop. ===== */
+@media (min-width: 768px) {
+  /* K0 the gold panel runs down to the footer line (no strip of beige under it) */
+  .view-desktop .cg-connect .n-3-1480 { height: calc(894 * var(--u)) !important; }
+  .view-desktop .cg-connect .n-3-1480 > svg { height: 100%; }
+  /* K1 threads */
+  .mx-kthread { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; z-index: 1; }
+  .mx-kthread path { fill: none; stroke: rgba(242, 236, 224, .38); stroke-width: 1; stroke-linecap: round; }
+  .mx-kthread circle { fill: rgb(255, 246, 226); filter: drop-shadow(0 0 6px rgba(255, 240, 205, .9)); }
+  /* K2 light */
+  .mx-klight { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light;
+    background: radial-gradient(circle calc(340 * var(--u)) at var(--mx-lx, 30%) var(--mx-ly, 35%), rgba(255, 238, 200, .55), rgba(255, 238, 200, 0) 70%); }
+  /* K3 fields: gold line under the focused field, its Figma label turns gold */
+  .mxk-fields .cf--desktop .cf-field::after { content: ""; position: absolute; inset-inline: 0; bottom: -1px; height: 2px; background: rgb(176, 155, 120);
+    transform: scaleX(0); transform-origin: left; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+  html[dir="rtl"].mxk-fields .cf--desktop .cf-field::after { transform-origin: right; }
+  .mxk-fields .cf--desktop .cf-field:focus-within::after { transform: scaleX(1); }
+  .mxk-fields .cf--desktop :is(input, textarea):focus-visible { outline: 0; } /* the gold line + gold label mark focus */
+  .mxk-fields .view-desktop :is(.n-3-1522, .n-3-1526, .n-3-1524, .n-3-1532, .n-3-1529, .n-3-1530) { transition: color .35s ease, translate .35s ease; }
+  .mxk-fields .cg-wrap:has(.cf-name:focus-within) .n-3-1522, .mxk-fields .cg-wrap:has(.cf-phone:focus-within) .n-3-1526,
+  .mxk-fields .cg-wrap:has(.cf-email:focus-within) .n-3-1524, .mxk-fields .cg-wrap:has(.cf-company:focus-within) .n-3-1532,
+  .mxk-fields .cg-wrap:has(.cf-interest:focus-within) .n-3-1529, .mxk-fields .cg-wrap:has(.cf-message:focus-within) .n-3-1530 { color: rgb(150, 126, 88); translate: 0 calc(-3 * var(--u)); }
+  /* K4 send: gold fill sweeps in under the label */
+  .mxk-send .view-desktop .cg-connect .n-3-1533 { overflow: hidden; isolation: isolate; }
+  .mxk-send .view-desktop .cg-connect .n-3-1533::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgb(176, 155, 120);
+    transform: scaleX(0); transform-origin: left; transition: transform .55s cubic-bezier(.2, .8, .2, 1); }
+  html[dir="rtl"].mxk-send .view-desktop .cg-connect .n-3-1533::before { transform-origin: right; }
+  .mxk-send .cg-wrap:has(.cf-send:hover, .cf-send:focus-visible) .cg-connect .n-3-1533::before { transform: scaleX(1); }
+  .mxk-send .view-desktop .cg-connect .n-3-1534 { position: relative; z-index: 1; transition: color .35s ease; }
+  .mxk-send .cg-wrap:has(.cf-send:hover, .cf-send:focus-visible) .cg-connect .n-3-1534 { color: rgb(37, 39, 41); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mxk-fields .cf--desktop .cf-field::after, .mxk-send .view-desktop .cg-connect .n-3-1533::before { transition: none; }
+}
