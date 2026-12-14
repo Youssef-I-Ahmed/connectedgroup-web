@@ -21,6 +21,7 @@ import mountDeck from "@/lib/fx/deck.js";
 import mountValuesOrbit from "@/lib/fx/values-orbit.js";
 import mountTextFx from "@/lib/fx/text-fx.js";
 import mountVmSplit from "@/lib/fx/vm-split.js";
+import mountAboutFx from "@/lib/fx/about-fx.js";
 import mountFooterFx from "@/lib/fx/footer-fx.js";
 import mountFooterFlow from "@/lib/fx/footer-flow.js";
 import { mountRefreshOnAppear } from "@/lib/fx/gsap.js";
@@ -44,6 +45,8 @@ export default function SiteShell({ children, lang, slug }: { children: ReactNod
     if (motionConfig.logo3d && motionConfig.heroVideo && motionConfig.homeAboutDesktop && slug === "home") cleanups.push(mountLogo3d(root));
     if (motionConfig.parallax) cleanups.push(mountParallax(root));
     if (motionConfig.ringZoom) cleanups.push(mountRingZoom(root));
+    if (slug === "about" && (motionConfig.aboutSheen || motionConfig.aboutPortrait || motionConfig.aboutHighlight))
+      cleanups.push(mountAboutFx(root, { sheen: motionConfig.aboutSheen, portrait: motionConfig.aboutPortrait, highlight: motionConfig.aboutHighlight }));
     if (motionConfig.valuesOrbit && slug === "about") cleanups.push(mountValuesOrbit(root, { scroll: motionConfig.valuesOrbitScroll }));
     if (motionConfig.valuesLine) cleanups.push(mountValuesLine(root));
     if (motionConfig.vmSplit && (slug === "about" || slug === "home")) cleanups.push(mountVmSplit(root));

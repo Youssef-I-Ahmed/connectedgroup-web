@@ -550,3 +550,14 @@ html.mx-ps-off .mx-ps { display: none !important; }
   /* the art node crops its own PNG at 711.92u; show the rest of the tip */
   .mxa-top .view-desktop .cg-about .n-8-3073 { height: calc(900 * var(--u)); }
 }
+
+/* ===== A2 sheen / A3 portrait reveal (lib/fx/about-fx.js). Desktop About. ===== */
+@media (min-width: 768px) {
+  .mx-sheen::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen;
+    -webkit-mask: url(/figma/5bad1e10b21feefd0eb260856a8549069a8b0c96.png) no-repeat calc(-212.4 * var(--u)) calc(-658.82 * var(--u)) / calc(1451.34 * var(--u)) calc(2052.72 * var(--u));
+            mask: url(/figma/5bad1e10b21feefd0eb260856a8549069a8b0c96.png) no-repeat calc(-212.4 * var(--u)) calc(-658.82 * var(--u)) / calc(1451.34 * var(--u)) calc(2052.72 * var(--u));
+    background: linear-gradient(105deg, transparent calc(var(--mx-sx, -0.4) * 100% - 20%), rgba(255, 246, 226, .38) calc(var(--mx-sx, -0.4) * 100% - 4%), rgba(255, 246, 226, .38) calc(var(--mx-sx, -0.4) * 100% + 4%), transparent calc(var(--mx-sx, -0.4) * 100% + 20%));
+  }
+  .mx-preveal { clip-path: circle(var(--mx-pr, 86%) at 50% 30%); will-change: clip-path; }
+}

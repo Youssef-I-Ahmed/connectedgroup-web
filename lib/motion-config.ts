@@ -49,6 +49,9 @@ export const motionConfig = {
   footerFlow: true, // T1 upper footer: its top line draws across, then its blocks rise in one after another, desktop (lib/fx/footer-flow.js)
   footerCurtain: true, // T2 lower footer (copyright + big wordmark) sits still under the page and the page slides up off it, desktop
   wordmarkReveal: true, // F3 the big CONNECTED GROUP rises out from under the footer as you reach the end, desktop (lib/fx/wordmark.js)
+  aboutSheen: true, // A2 About hero: a soft light runs across the gold 3D art, then follows the pointer (lib/fx/about-fx.js)
+  aboutPortrait: true, // A3 About founder photo opens from a circle (the logo's O) to full as the section scrolls in
+  aboutHighlight: true, // A4 About founder paragraph reads in word by word on scroll (faded -> full)
   aboutArtEdge: "top" as "figma" | "clip" | "top", // A1 About hero 3D art at the section edge: "figma" = as before (hard cut a bit inside the next section), "clip" = cut exactly where the hero ends, "top" = whole art floats over the next section
   wordmarkSpot: "dark" as "gold" | "dark", // F3 pointer light on the big wordmark: "gold" = H2 as before, "dark" = letters darken under the pointer
   // T: heading face (desktop, EN). "inter" = current L1 look. "montserrat" = the face of the official
