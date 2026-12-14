@@ -35,6 +35,7 @@ export const motionConfig = {
   pageTransition: true, // E4 halves close over the page on link click, open on arrival, desktop, needs preloader (lib/fx/page-transition.js)
   cursor: true, // E5 small gold arrow follows the pointer, grows on links, hides in text fields, desktop pointer only (lib/fx/cursor.js)
   subsDeck: true, // I1 Subsidiaries: 8 company cards deal out from one stack into a 4 + 4 grid, desktop (components/SubsidiariesDeck.tsx + lib/fx/deck.js)
+  valuesOrbit: true, // V2 About values: numbers on a ring, the active value fades in beside it; ~half the height of the timeline, desktop (lib/fx/values-orbit.js). false = D1 timeline
 } as const;
 
 export type MotionConfig = typeof motionConfig;
