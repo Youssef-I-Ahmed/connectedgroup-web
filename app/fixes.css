@@ -445,7 +445,7 @@ html.mx-ps-off .mx-ps { display: none !important; }
   .mx-fbar__top:hover svg { translate: 0 -3px; }
   .mx-fbar__top:focus-visible { outline: 2px solid rgb(42, 45, 52); outline-offset: 3px; }
   .mx-foot svg path { transition: fill .25s ease; }
-  .mx-foot .mx-social:hover path { fill: rgb(168, 145, 107); }
+  .mx-foot .mx-social:hover path:not([fill="rgb(255,255,255)"]) { fill: rgb(168, 145, 107); } /* keep the white "in" cut-out of LinkedIn */
 }
 
 /* ===== Footer round 2 (lib/fx/footer-fx.js, lib/fx/wordmark.js). Desktop only. =====
