@@ -45,6 +45,7 @@ export const motionConfig = {
   footerPreview: true, // F4 hover a company in the footer: its row turns gold and a one-line note shows under the list, desktop
   footerAsk: true, // F2 "Ready to connect?" + link to Connect under the footer social icons, desktop
   footerNews: true, // F5 newsletter email field under the tagline; sends through /api/contact (same inbox, marked Newsletter), desktop
+  footerLogo: true, // F6 the A+O mark from the nav before CONNECTED GROUP + tagline in the footer, desktop (lib/fx/footer-fx.js)
   footerFlow: true, // T1 upper footer: its top line draws across, then its blocks rise in one after another, desktop (lib/fx/footer-flow.js)
   footerCurtain: true, // T2 lower footer (copyright + big wordmark) sits still under the page and the page slides up off it, desktop
   wordmarkReveal: true, // F3 the big CONNECTED GROUP rises out from under the footer as you reach the end, desktop (lib/fx/wordmark.js)
