@@ -10,6 +10,7 @@ export const motionConfig = {
   // polish layer (not in Figma)
   smoothScroll: true, // E1 Lenis inertial wheel scroll (lib/fx/lenis.js)
   stickyNav: true, // E2 nav pill stays on screen, hides on scroll down (lib/fx/sticky-nav.js)
+  navLogoHome: true, // N1 desktop nav logo is a link to the home page (/ or /ar) (lib/fx/home-link.js); mobile logo already links home
   heroIntro: true, // A1 home hero: photo settles from 1.12 zoom, subtitle + button rise from a mask (CSS, app/fixes.css)
   headingReveal: true, // C1 big headings rise line by line from a mask (lib/fx/heading-reveal.js)
   parallax: true, // B1 hero photo + about 3D art drift slower than the page (lib/fx/parallax.js)
