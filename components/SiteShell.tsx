@@ -21,6 +21,7 @@ import mountDeck from "@/lib/fx/deck.js";
 import mountValuesOrbit from "@/lib/fx/values-orbit.js";
 import mountTextFx from "@/lib/fx/text-fx.js";
 import mountVmSplit from "@/lib/fx/vm-split.js";
+import mountFooterFx from "@/lib/fx/footer-fx.js";
 import { mountRefreshOnAppear } from "@/lib/fx/gsap.js";
 
 export default function SiteShell({ children, lang, slug }: { children: ReactNode; lang: Lang; slug: Slug }) {
@@ -48,6 +49,7 @@ export default function SiteShell({ children, lang, slug }: { children: ReactNod
     if (motionConfig.progressBar) cleanups.push(mountProgress());
     if (motionConfig.cardLift) cleanups.push(mountCardLift(root));
     if (motionConfig.wordmark) cleanups.push(mountWordmark(root));
+    if (motionConfig.footerCta || motionConfig.footerExtras) cleanups.push(mountFooterFx(root, { cta: motionConfig.footerCta, extras: motionConfig.footerExtras, slug }));
     if (motionConfig.pageTransition && motionConfig.preloader) cleanups.push(mountPageTransition());
     if (motionConfig.cursor) cleanups.push(mountCursor());
     if (motionConfig.subsDeck && slug === "subsidiaries") cleanups.push(mountDeck(root));

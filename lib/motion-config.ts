@@ -38,6 +38,8 @@ export const motionConfig = {
   valuesOrbit: true, // V2 About values: numbers on a ring, the active value fades in beside it; ~half the height of the timeline, desktop (lib/fx/values-orbit.js). false = D1 timeline
   valuesOrbitScroll: true, // V2b About values: the orbit holds still while scrolling steps through the values; hover previews, click jumps the scroll to a value (lib/fx/values-orbit.js). false = V2 autoplay orbit
   vmSplit: true, // V3 Home + About: Vision / Mission as one section that holds still while rings gather and VISION gives way to MISSION, desktop (lib/fx/vm-split.js)
+  footerCta: true, // H4 "Let's connect" band before the footer (not on Connect), PLACEHOLDER copy in lib/fx/footer-fx.js, desktop
+  footerExtras: true, // H5 copyright + Back to top bar under the footer, gold social icons on hover, desktop (lib/fx/footer-fx.js)
   // T: heading face (desktop, EN). "inter" = current L1 look. "montserrat" = the face of the official
   // subsidiary lockups + footer wordmark. "archivo" = Archivo Expanded, wide architectural grotesk.
   typeFace: "montserrat" as "inter" | "montserrat" | "archivo",
