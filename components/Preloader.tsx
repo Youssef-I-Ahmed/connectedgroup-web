@@ -17,7 +17,7 @@ const ONCE = motionConfig.preloaderOnce;
 const boot = `(function(){try{
 var LINE=${LINE ? 1 : 0},ONCE=${ONCE ? 1 : 0};
 var d=document.documentElement,s=sessionStorage;
-if(!matchMedia('(min-width:768px)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('mx-ps-off');return;}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('mx-ps-off');return;}
 var via=s.getItem('cg-pt')==='1';s.removeItem('cg-pt');
 if(via){d.classList.add('mx-ps-via');var nm=s.getItem('cg-ptn')||'';s.removeItem('cg-ptn');d.style.setProperty('--mx-ptn',JSON.stringify(nm));}else if(ONCE&&s.getItem('cg-seen')==='1'){d.classList.add('mx-ps-off');return;}
 s.setItem('cg-seen','1');d.classList.add('mx-ps-on');
@@ -34,7 +34,8 @@ document.readyState==='loading'?document.addEventListener('DOMContentLoaded',tic
 export default function Preloader() {
   return (
     <>
-      <div className="mx-ps" aria-hidden="true">
+      {/* the boot script below writes --p onto this node before React hydrates */}
+      <div className="mx-ps" aria-hidden="true" suppressHydrationWarning>
         <div className="mx-ps__half mx-ps__half--a" />
         <div className="mx-ps__half mx-ps__half--b" />
         <div className="mx-ps__curtain" />

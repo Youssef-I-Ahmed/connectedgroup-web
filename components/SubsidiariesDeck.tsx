@@ -5,14 +5,14 @@ import type { Lang } from "@/lib/pages";
 // from one stack when the page is ready. Each card shows the company's official lockup (public/subsidiaries/*.svg,
 // cropped from Yousef's card-*.svg files). No company links yet, so cards are not links.
 // The page is Connected Group's own, so the group itself is not a card: Connected Flow takes its place (Yousef).
-const SLUGS = ["flow", "capital", "ventures", "conversions", "knowledge", "systems", "identity", "potential"];
-const COMPANIES: Record<Lang, string[]> = {
+export const SUB_SLUGS = ["flow", "capital", "ventures", "conversions", "knowledge", "systems", "identity", "potential"];
+export const COMPANIES: Record<Lang, string[]> = {
   en: ["Connected Flow", "Connected Capital", "Connected Ventures", "Connected Conversions", "Connected Knowledge", "Connected Systems", "Connected Identity", "Connected Potential"],
   ar: ["كونكتد فلو", "كونكتد كابيتال", "كونكتد فنتشرز", "كونكتد كونفرجنز", "كونكتد نولدج", "كونكتد سيستمز", "كونكتد آيدنتيتي", "كونكتد بوتنشال"],
 };
 
 // one-line notes (Yousef), same order as SLUGS; used by the I2 infinity path (lib/fx/subs-infinity.js)
-const NOTES: Record<Lang, string[]> = {
+export const NOTES: Record<Lang, string[]> = {
   en: ["Business Automation & Integration", "Funding Access & Financial Solutions", "Business Building & Development", "Customer Acquisition & Conversion", "Personal Learning & Professional Growth", "Technology & Digital Innovation", "Brand Strategy & Communication", "Organisational Learning & Capability Advancement"],
   ar: ["أتمتة الأعمال والتكامل", "الوصول للتمويل والحلول المالية", "بناء الأعمال وتطويرها", "استقطاب العملاء والتحويل", "التعلم الشخصي والنمو المهني", "التقنية والابتكار الرقمي", "استراتيجية العلامة والتواصل", "التعلم المؤسسي وتطوير القدرات"],
 };
@@ -24,7 +24,7 @@ export default function SubsidiariesDeck({ lang }: { lang: Lang }) {
         {COMPANIES[lang].map((name, i) => (
           <li key={name} className="mx-deck__card" data-name={name} data-note={NOTES[lang][i]}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="mx-deck__logo" src={`/subsidiaries/${SLUGS[i]}.svg`} alt={name} width={290} height={116} decoding="async" />
+            <img className="mx-deck__logo" src={`/subsidiaries/${SUB_SLUGS[i]}.svg`} alt={name} width={290} height={116} decoding="async" />
           </li>
         ))}
       </ul>

@@ -6,6 +6,7 @@ import "../app/globals.css";
 import "../app/generated.css";
 import "../app/mobile.css";
 import "../app/fixes.css";
+import "../app/mobile-fx.css";
 
 // Hide "appear" elements before first paint so they don't flash (skipped for reduced motion).
 const preAppear = `try{if(${motionConfig.appear}&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('mx-appear')}catch(e){}`;
