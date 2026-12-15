@@ -59,6 +59,7 @@ export const motionConfig = {
   connectFields: true, // K3 Connect: form lines draw in; the focused field's line and label turn gold
   connectSend: true, // K4 Connect: Send Message fills with gold from the reading side on hover
   subsInfinity: true, // I2 Subsidiaries: the 8 companies travel along one big infinity line while the block holds still on scroll; the one at the crossing shows its name + note (lib/fx/subs-infinity.js). false = I1 deck grid
+  heroFrames: "restored" as "old" | "restored", // F1 hero scroll frames: "restored" = Yousef's sharper d-restored set at 1920x1080 (public/hero-seq/r, 8.8 MB), "old" = public/hero-seq/d 1600x900 (5.6 MB). Desktop + mobile
   cursorStyle: "logo" as "arrow" | "logo", // C6 custom cursor shape: "logo" = left half of the AO mark (Λ, gold, tip is the click point), "arrow" = E5 small dark arrow
   subsLineColor: true, // I3 Subsidiaries infinity line: thicker (3px), takes the brand colour of the company at the crossing (SUB_COLORS in components/SubsidiariesDeck.tsx), desktop. false = thin gold line
   preloaderStyle: "line" as "split" | "curtain" | "portal" | "line", // P preloader + page transition look: "split" = A2/E4 dark diagonal halves, "curtain" = P1 beige curtain, mark fills with %, curved lift, next page name on transitions, "portal" = P2 the O opens into a hole that grows over the screen, "line" = P3 the mark is drawn by a gold line, a horizon line runs across and the screen splits top/bottom; page change closes the halves onto the line (components/Preloader.tsx)
