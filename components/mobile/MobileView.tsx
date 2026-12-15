@@ -197,8 +197,8 @@ export default function MobileView({ slug, lang }: { slug: Slug; lang: Lang }) {
             <section className="m-contact">
               <h1>{t("Let’s CONNECT!")}</h1>
               <ul>
-                <li><Part name="iconPhone" w="calc(24 * var(--m))" /><span dir="ltr">+1012 3456 789</span></li>
-                <li><Part name="iconMail" w="calc(24 * var(--m))" /><span dir="ltr">demo@gmail.com</span></li>
+                <li><Part name="iconPhone" w="calc(24 * var(--m))" /><span dir="ltr">+971 3 733 3677</span></li>
+                <li><Part name="iconMail" w="calc(24 * var(--m))" /><span dir="ltr">connect@connected.group</span></li>
                 <li><Part name="iconPin" w="calc(24 * var(--m))" /><span>{t("132 Dartmouth Street Boston, Massachusetts 02156 United States")}</span></li>
               </ul>
             </section>
