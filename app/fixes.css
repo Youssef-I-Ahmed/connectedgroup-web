@@ -778,3 +778,6 @@ html.mx-ps-off .mx-ps { display: none !important; }
 
 /* Connect: the real phone + email (lib/copy.ts) are longer than the Figma placeholders; their rows clipped them */
 .cg-connect :is(.n-3-1497, .n-3-1502) { overflow: visible; }
+
+/* X3 page fill (flag pageFill): on a tall screen a short page (News, Careers) ends above the bottom; show the footer's beige there, not white */
+html.mxf-pageFill, html.mxf-pageFill body { background: rgb(241, 237, 228); }

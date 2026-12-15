@@ -24,6 +24,9 @@ export const motionConfig = {
   logo3dHQ: true, // L2: 3D logo built in code (rounded bevels, deep grooves like the video) + soft studio light + perspective camera. false = L1 (GLB, room light, flat look)
   spacing: true, // tighter section gaps + footer band + softer justified text (app/fixes.css, .mx-sp)
   safariEdges: true, // X1b Safari engine only (html.mx-wk): the centered page clips top/bottom with clip-path, because WebKit turns overflow-y: clip into clip on both sides and cut the nav logo + side backgrounds (MacBook/iPad). Chrome keeps overflow-y: clip untouched (lib/RootLayout.tsx, app/fixes.css). false = as before
+  stableVh: true, // X2 phones + tablets: hero pin length + 3D logo canvas use the height measured at load (re-measured only when the device turns), not innerHeight, which changes whenever the address bar slides; that was the sideways-phone vibration (lib/fx/gsap.js stableHeight). false = innerHeight as before
+  logo3dTouchTurn: "tilt" as "tilt" | "full", // T3 phones + tablets: "tilt" = the 3D logo turns ~55deg once as it leaves the picture and lands tilted inward (no full spin), "full" = full turn as on desktop (lib/fx/logo-3d.js)
+  pageFill: true, // X3 short pages on tall screens (iPad News/Careers): page background under the footer is the footer beige, not white (app/fixes.css). false = white
   fitScale: true, // S1 desktop stops scaling past --u-max (app/fixes.css); content centered, backgrounds full width
   grain: true, // G1 film grain over the solid colours, desktop (app/fixes.css)
   meshBg: true, // G2 soft mesh gradient on the flat bands, slow drift, desktop (app/fixes.css)
