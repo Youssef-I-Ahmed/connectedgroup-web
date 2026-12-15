@@ -3,7 +3,7 @@ import { motionConfig } from "@/lib/motion-config";
 
 // A2 Split preloader + E4 split page transition (desktop). Server-rendered so it paints before JS.
 // First visit in a tab: the AO mark fills gold with real load progress (images + fonts, 650ms min, 7s cap),
-// then a gold line cuts it on the diagonal and the two halves slide apart. Fires "cg:ready".
+// then a gold line cuts it on the diagonal and the two halves slide apart. Fires "cg:open" as it starts opening, "cg:ready" when gone.
 // After an internal link click (E4) the halves close; the next page starts closed and opens.
 // P1 curtain style (preloaderStyle "curtain", html.mxp-curtain): a beige curtain with the mark filling + %, lifts
 // with a curved edge; on page change it drops with the next page's name and lifts on arrival.
@@ -25,7 +25,7 @@ var t0=Date.now(),done=false,el=function(){return document.querySelector('.mx-ps
 var real=0,timed=LINE&&!via;function put(p){var e=el();if(e)e.style.setProperty('--p',p.toFixed(3));}
 function set(p){real=p;if(!timed)put(p);}
 if(timed)(function loop(){var k=Math.min(1,(Date.now()-t0)/2200),e=1-Math.pow(1-k,3);put(Math.min(real,e));if(k<1||real<1)requestAnimationFrame(loop);})();
-function open(){if(done)return;done=true;set(1);var w=Math.max(timed?2300-(Date.now()-t0):0,(via?250:650)-(Date.now()-t0));setTimeout(function(){d.classList.add('mx-ps-open');setTimeout(function(){d.classList.add('mx-ps-off');d.classList.remove('mx-ps-on','mx-ps-open','mx-ps-via');window.dispatchEvent(new Event('cg:ready'));},LINE?(via?1000:1750):(via?850:1250));},w);}
+function open(){if(done)return;done=true;set(1);var w=Math.max(timed?2300-(Date.now()-t0):0,(via?250:650)-(Date.now()-t0));setTimeout(function(){d.classList.add('mx-ps-open');window.dispatchEvent(new Event('cg:open'));setTimeout(function(){d.classList.add('mx-ps-off');d.classList.remove('mx-ps-on','mx-ps-open','mx-ps-via');window.dispatchEvent(new Event('cg:ready'));},LINE?(via?1000:1750):(via?850:1250));},w);}
 function tick(){if(done)return;var im=[].slice.call(document.images),n=im.length+1,k=(document.fonts&&document.fonts.status==='loaded')?1:0;im.forEach(function(i){if(i.complete)k++;});set(Math.min(.95,k/n));if(document.readyState==='complete'&&k>=n)open();else setTimeout(tick,80);}
 window.addEventListener('load',function(){setTimeout(open,120)});setTimeout(open,7000);
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',tick):tick();
