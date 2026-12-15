@@ -219,3 +219,8 @@ html[dir="rtl"] .m-footer.m-fl::before { transform-origin: right center; }
 .m-contact h1 { font-size: calc(25 * var(--m)); line-height: 1.12; } /* 15 Dec pm: still cramped at 30, Yousef: make it smaller */
 .m-contact ul { margin-top: calc(40 * var(--m)); gap: calc(28 * var(--m)); }
 .m-contact li { font-size: calc(13.5 * var(--m)); gap: calc(14 * var(--m)); }
+
+/* K5 (flag mConnectGlow): the moving glows on the phone Connect panel, easier to see */
+.m-klight--strong { mix-blend-mode: screen; background: radial-gradient(circle calc(190 * var(--m)) at var(--mx-lx, 30%) var(--mx-ly, 35%), rgba(255, 234, 192, .34), rgba(255, 234, 192, .12) 40%, rgba(255, 234, 192, 0) 72%); }
+.m-kthread--glow circle { fill: #fff; filter: drop-shadow(0 0 4px rgba(255, 244, 214, 1)) drop-shadow(0 0 10px rgba(255, 230, 180, .9)); }
+@media (prefers-reduced-motion: reduce) { .m-kthread--glow circle { display: none; } }
