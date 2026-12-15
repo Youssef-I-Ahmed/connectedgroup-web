@@ -1,6 +1,6 @@
 /* ===== Desktop vs mobile views (both in DOM) ===== */
 .view-mobile { display: none; }
-@media (max-width: 1099.98px) and (orientation: portrait), (max-width: 899.98px), (max-width: 1099.98px) and (max-height: 499.98px) {
+@media (max-width: 767px) and (orientation: portrait), (max-width: 519px) {
   .view-desktop, .mx-lang { display: none !important; }
   .view-mobile { display: block; }
 }
@@ -44,9 +44,6 @@ html[lang="ar"] .cf--desktop { font-family: var(--f-alexandria), sans-serif; }
   --gold: #b09b78; --ink: #2a2d34; --beige: #f1ede4; --muted: rgba(0,0,0,.55); --brown: #897a62;
   background: var(--beige); color: var(--ink); font-family: var(--f-inter), sans-serif; overflow: hidden;
 }
-/* V1 phone view on wider screens (upright iPad, phone held sideways): don't blow the 390 layout up 2x.
-   Scale stops at 1.5x, and on short screens stays ~1x so a sideways phone shows a readable slice. Phones upright (< 500px) unchanged. */
-@media (min-width: 500px) { .view-mobile { --m: min(100cqw / 390, max(1px, 100lvh / 700), 1.5px); } }
 html[lang="ar"] .view-mobile, html[lang="ar"] .view-mobile * { font-family: var(--f-alexandria), sans-serif !important; letter-spacing: 0 !important; }
 .view-mobile h1, .view-mobile h2, .view-mobile h3, .view-mobile h4, .view-mobile p, .view-mobile ul, .view-mobile ol { margin: 0; padding: 0; }
 .view-mobile ul, .view-mobile ol { list-style: none; }

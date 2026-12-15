@@ -23,7 +23,6 @@ export const motionConfig = {
   logo3d: true, // L1 home: after the hero video ends on the logo, a real 3D logo (GLB, Three.js) takes over and travels into About, replacing the static art (lib/fx/logo-3d.js, desktop)
   logo3dHQ: true, // L2: 3D logo built in code (rounded bevels, deep grooves like the video) + soft studio light + perspective camera. false = L1 (GLB, room light, flat look)
   spacing: true, // tighter section gaps + footer band + softer justified text (app/fixes.css, .mx-sp)
-  safariEdges: true, // X1 Safari/iPad: the centered page clips only top/bottom (clip-path) instead of overflow-y: clip, which WebKit applied to both sides and cut the nav logo + side backgrounds (app/fixes.css). false = overflow-y: clip as before
   fitScale: true, // S1 desktop stops scaling past --u-max (app/fixes.css); content centered, backgrounds full width
   grain: true, // G1 film grain over the solid colours, desktop (app/fixes.css)
   meshBg: true, // G2 soft mesh gradient on the flat bands, slow drift, desktop (app/fixes.css)
