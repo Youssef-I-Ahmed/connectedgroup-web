@@ -74,7 +74,7 @@ export default function SiteShell({ children, lang, slug }: { children: ReactNod
     if (slug === "connect")
       cleanups.push(mountConnectFx(root, { threads: motionConfig.connectThreads, light: motionConfig.connectLight, fields: motionConfig.connectFields, send: motionConfig.connectSend }));
     if (slug === "about" && (motionConfig.aboutSheen || motionConfig.aboutPortrait || motionConfig.aboutHighlight))
-      cleanups.push(mountAboutFx(root, { sheen: motionConfig.aboutSheen, portrait: motionConfig.aboutPortrait, highlight: motionConfig.aboutHighlight }));
+      cleanups.push(mountAboutFx(root, { sheen: motionConfig.aboutSheen, sheenLoop: motionConfig.aboutSheenLoop, portrait: motionConfig.aboutPortrait, highlight: motionConfig.aboutHighlight }));
     if (motionConfig.subsDeck && motionConfig.subsInfinity && slug === "subsidiaries") cleanups.push(mountSubsInfinity(root), mountMSubs(root));
     if (motionConfig.valuesOrbit && slug === "about") cleanups.push(mountValuesOrbit(root, { scroll: motionConfig.valuesOrbitScroll }), mountMOrbit(root));
     if (motionConfig.valuesLine) cleanups.push(mountValuesLine(root));

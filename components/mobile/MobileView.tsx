@@ -126,7 +126,7 @@ export default function MobileView({ slug, lang }: { slug: Slug; lang: Lang }) {
             {motionConfig.homeAboutMobile ? (
               // G1: same About section as the About page (h2 here: the hero owns the h1)
               <section className="m-about2 m-about2--home">
-                <img src={IMG.art3d} alt="" className="m-about2-art" />
+                {motionConfig.mAboutSheen ? <div className="m-about2-artbox"><img src={IMG.art3d} alt="" className="m-about2-art" /></div> : <img src={IMG.art3d} alt="" className="m-about2-art" />}
                 <div className="m-about2-text" data-appear="view">
                   <h2>{t("ABOUT CONNECTED GROUP")}</h2>
                   <p>{t(ABOUT)}</p>
@@ -150,7 +150,7 @@ export default function MobileView({ slug, lang }: { slug: Slug; lang: Lang }) {
         {slug === "about" && (
           <>
             <section className="m-about2">
-              <img src={IMG.art3d} alt="" className="m-about2-art" />
+              {motionConfig.mAboutSheen ? <div className="m-about2-artbox"><img src={IMG.art3d} alt="" className="m-about2-art" /></div> : <img src={IMG.art3d} alt="" className="m-about2-art" />}
               <div className="m-about2-text" data-appear="view">
                 <h1>{t("ABOUT CONNECTED GROUP")}</h1>
                 <p>{t(ABOUT)}</p>
