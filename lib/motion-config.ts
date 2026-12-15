@@ -57,6 +57,7 @@ export const motionConfig = {
   connectThreads: true, // K1 Connect: a thin line links the phone, mail and pin icons on the gold panel, a small light travels along it (lib/fx/connect-fx.js)
   connectLight: true, // K2 Connect: soft warm light on the gold panel follows the pointer, drifts when idle
   connectFields: true, // K3 Connect: form lines draw in; the focused field's line and label turn gold
+  mPhoneIcon: true, // N3 phone Connect: clean phone icon (components/mobile/MobileView.tsx PhoneIcon); false = the Figma part (its outer wave sits off)
   mConnectGlow: true, // K5 phone Connect: the wandering panel light is brighter and ~2x faster; the thread light runs phone -> pin in one go, hidden behind the mail icon instead of jumping over it, brighter and faster (lib/fx/m-polish.js). false = K1/K2 as before
   connectSend: true, // K4 Connect: Send Message fills with gold from the reading side on hover
   subsInfinity: true, // I2 Subsidiaries: the 8 companies travel along one big infinity line while the block holds still on scroll; the one at the crossing shows its name + note (lib/fx/subs-infinity.js). false = I1 deck grid
