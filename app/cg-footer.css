@@ -39,7 +39,7 @@ html[dir="rtl"] .cgf :is(.ao-ft__left, .ao-ft__col) { direction: rtl; }
   display: flex;
   align-items: center;
   gap: calc(18 * var(--u));
-  font: 800 calc(46 * var(--u)) / 1.1 var(--f-alexandria), sans-serif;
+  font: 800 calc(52 * var(--u)) / 1.1 var(--f-alexandria), sans-serif; /* spec: 52, same as AMMAR OMAR */
   letter-spacing: -0.03em;
   color: #000;
   white-space: nowrap;
@@ -195,7 +195,7 @@ html[dir="rtl"] .cgf .ao-ft__tag { letter-spacing: 0; }
   text-align: center;
   white-space: nowrap;
   direction: ltr;
-  font: 800 calc(112 * var(--u)) / 0.82 var(--f-alexandria), sans-serif;
+  font: 800 calc(117 * var(--u)) / 0.82 var(--f-alexandria), sans-serif; /* spec 158 is for AMMAR OMAR (10 letters); CONNECTED GROUP (15) at 117 spans the same width */
   letter-spacing: -0.035em;
   color: rgba(176, 155, 120, 0.2);
   padding: calc(10 * var(--u)) 0 calc(18 * var(--u));
