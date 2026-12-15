@@ -12,6 +12,9 @@ import "../app/cg-footer.css";
 // Hide "appear" elements before first paint so they don't flash (skipped for reduced motion).
 const preAppear = `try{if(${motionConfig.appear}&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('mx-appear')}catch(e){}`;
 
+// X1b Safari engine (Mac Safari, every iPhone/iPad browser): html.mx-wk, for WebKit-only fixes (app/fixes.css "X1b").
+const preWebkit = `try{var u=navigator.userAgent;if(${motionConfig.safariEdges}&&/AppleWebKit/.test(u)&&!/Chrome\\/|Chromium\\//.test(u))document.documentElement.classList.add('mx-wk')}catch(e){}`;
+
 // Every true flag becomes a class on <html> (mxf-<flag>) so CSS-only effects render without JS.
 const flagClasses = [
   ...Object.entries(motionConfig).filter(([, v]) => v === true).map(([k]) => `mxf-${k}`),
@@ -26,6 +29,7 @@ export default function RootLayout({ children, lang }: { children: ReactNode; la
     <html lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} className={`${fontVars} ${flagClasses}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: preAppear }} />
+        <script dangerouslySetInnerHTML={{ __html: preWebkit }} />
       </head>
       <body>
         {motionConfig.preloader && <Preloader />}

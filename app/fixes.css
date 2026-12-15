@@ -143,6 +143,16 @@ html[dir="rtl"] .mx-hv-tint { scale: -1 1; } /* keep the clear window on the (un
   .mxf-fitScale .mx-lang { margin-inline-end: calc(-1 * var(--g)); }
   .mxf-fitScale .mx-ha { clip-path: inset(0 -100vmax); box-shadow: 0 0 0 100vmax rgb(176, 155, 120); }
 }
+/* X1b Safari engine only (flag safariEdges, html.mx-wk set in lib/RootLayout.tsx). WebKit treats overflow-x: visible + overflow-y: clip
+   as clip on BOTH sides, so the centered page cut the nav logo (only the O's right edge showed) and the full-width backgrounds.
+   Fix: the full-width <main> does the clipping instead, so the side gutters are inside it; page height stays exactly as before
+   (checked: careers 1260, about 5092 in WebKit, same as main). Chrome untouched (15 Dec: the clip-path-everywhere version added
+   a white band under the footer and was reverted). */
+@media (min-width: 768px), (orientation: landscape) and (min-width: 520px) {
+  html.mx-wk.mxf-fitScale .cg-wrap > .cg-page:not(.mx-navhost) { overflow: clip; } /* full-width <main>: clips the page's bottom, gutters stay inside */
+  html.mx-wk.mxf-fitScale .cg-wrap .cg-page:not(.mx-navhost) > div { overflow: visible; }
+  html.mx-wk.mxf-fitScale .n-8-3069 { overflow: visible; clip-path: inset(0 -100vmax); } /* About hero gold band; <main> above keeps the scroll height */
+}
 /* ===== L1 3D logo hand-off (flag logo3d, lib/fx/logo-3d.js). Desktop home. =====
    Fixed WebGL layer under the nav. Once it has taken over, the video's logo is covered with flat beige
    and the static About art is hidden (the model lands in its place). */
