@@ -34,7 +34,7 @@ import mountMVm from "@/lib/fx/m-vm.js";
 import mountMOrbit from "@/lib/fx/m-orbit.js";
 import mountMSubs from "@/lib/fx/m-subs.js";
 import mountMPolish from "@/lib/fx/m-polish.js";
-import { mountRefreshOnAppear, DESKTOP_MQ } from "@/lib/fx/gsap.js";
+import { mountRefreshOnAppear, mountTouchScrollSync, DESKTOP_MQ } from "@/lib/fx/gsap.js";
 
 export default function SiteShell({ children, lang, slug }: { children: ReactNode; lang: Lang; slug: Slug }) {
   // Which view is showing (desktop frame vs portrait mobile). Turning the phone switches views, so every
@@ -62,6 +62,7 @@ export default function SiteShell({ children, lang, slug }: { children: ReactNod
     if (motionConfig.typewriter) cleanups.push(mountTypewriter(root));
     cleanups.push(mountRefreshOnAppear(root));
     if (motionConfig.smoothScroll) cleanups.push(mountLenis());
+    if (motionConfig.touchScrollSync && desk) cleanups.push(mountTouchScrollSync()); // X4: sideways phones + tablets
     if (motionConfig.stickyNav) cleanups.push(mountStickyNav(root), mountMHeader(root));
     if (motionConfig.headingReveal && motionConfig.textFx === "off") cleanups.push(mountHeadingReveal(root));
     if (motionConfig.heroVideo && slug === "home") cleanups.push(mountHeroVideo(root));

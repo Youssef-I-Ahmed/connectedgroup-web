@@ -27,6 +27,7 @@ export const motionConfig = {
   stableVh: true, // X2 phones + tablets: hero pin length + 3D logo canvas use the height measured at load (re-measured only when the device turns), not innerHeight, which changes whenever the address bar slides; that was the sideways-phone vibration (lib/fx/gsap.js stableHeight). false = innerHeight as before
   logo3dTouchTurn: "tilt" as "tilt" | "full", // T3 phones + tablets: "tilt" = the 3D logo turns ~55deg once as it leaves the picture and lands tilted inward (no full spin), "full" = full turn as on desktop (lib/fx/logo-3d.js)
   pageFill: true, // X3 short pages on tall screens (iPad News/Careers): page background under the footer is the footer beige, not white (app/fixes.css). false = white
+  touchScrollSync: true, // X4 sideways phones + tablets (touch, desktop view): ScrollTrigger.normalizeScroll, so the pinned hero / frame video / 3D logo move in the same frame as the swipe instead of one frame behind (the vibration) (lib/fx/gsap.js). false = browser scrolls on its own as before
   fitScale: true, // S1 desktop stops scaling past --u-max (app/fixes.css); content centered, backgrounds full width
   grain: true, // G1 film grain over the solid colours, desktop (app/fixes.css)
   meshBg: true, // G2 soft mesh gradient on the flat bands, slow drift, desktop (app/fixes.css)
