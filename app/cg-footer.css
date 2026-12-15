@@ -276,8 +276,8 @@ html[dir="rtl"] .cgf--m .ao-ft__brand { align-items: flex-start; }
 
 /* ---- W1 footerWmFx "sheen": the logo's light stripes sit under the pointer instead of the pattern spot ----
    Same cut as the mark: a thick band, then three stripes that get thinner and fainter. lib/fx/cg-footer.js sets
-   --sx (px) so the set glides after the pointer; touch screens get a slow pass every 6s. */
-@property --cgf-sx { syntax: "<length-percentage>"; inherits: true; initial-value: -3em; }
+   --sx (px) so the set glides after the pointer; touch screens get a slow pass every 5s. */
+@property --cgf-sx { syntax: "<length>"; inherits: true; initial-value: -3em; }
 .cgf-wm--sheen::after {
   background:
     linear-gradient(120deg, transparent 0 20%,
@@ -294,14 +294,16 @@ html[dir="rtl"] .cgf--m .ao-ft__brand { align-items: flex-start; }
   transition: opacity 0.5s;
 }
 @keyframes cgf-wm-sheen-pass {
-  0% { --cgf-sx: -3em; opacity: 0; }
+  0% { background-position: -3em 0; opacity: 0; }
   5% { opacity: 1; }
   55% { opacity: 1; }
-  60% { --cgf-sx: calc(100% + 3em); opacity: 0; }
-  100% { --cgf-sx: calc(100% + 3em); opacity: 0; }
+  60% { background-position: calc(100% + 3em) 0; opacity: 0; }
+  100% { background-position: calc(100% + 3em) 0; opacity: 0; }
 }
 @media (hover: none) {
-  .cgf-wm--sheen::after { animation: cgf-wm-sheen-pass 6s linear 1s infinite; }
+  /* one pass every --cgf-sheen-every (5s; set 3s for a faster rhythm): ~3s glide, then a short rest */
+  .cgf-wm--sheen { --cgf-sheen-every: 5s; }
+  .cgf-wm--sheen::after { animation: cgf-wm-sheen-pass var(--cgf-sheen-every) linear 1s infinite; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cgf-wm--sheen::after { animation: none; }
