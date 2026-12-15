@@ -30,7 +30,7 @@ html.m-menu-open .m-header--over { position: sticky; }
 .m-header.is-solid .m-burger { background: rgba(176, 155, 120, .16); }
 
 /* ===== F1 hero scroll video (lib/fx/m-hero.js) ===== */
-.m-hv-on .m-hero { position: sticky; top: 0; height: 100svh; }
+.m-hv-on .m-hero { position: sticky; top: 0; height: 100lvh; } /* was 100svh: left a cream band under the hero once Chrome hid its address bar (Yousef 15 Dec) */
 .m-hv-on .m-hero::before { opacity: 0; transition: opacity .6s ease; }
 .m-hv-on .m-hero-img { opacity: 0; }
 .m-hv { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; background: var(--m-vbg, rgb(176, 155, 120)); }
