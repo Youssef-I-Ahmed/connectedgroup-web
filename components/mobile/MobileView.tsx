@@ -3,11 +3,15 @@
 import type { Lang, Slug } from "@/lib/pages";
 import { tr, href } from "@/lib/i18n";
 import Part from "./Part";
+import LogoMark from "../LogoMark";
+import CgFooter from "../CgFooter";
 import MobileMenu from "./MobileMenu";
 import ContactForm from "../ContactForm";
 import FooterExtras from "./FooterExtras";
-import { SUB_SLUGS, COMPANIES as SUB_NAMES, NOTES as SUB_NOTES } from "../SubsidiariesDeck";
+import { SUB_SLUGS, COMPANIES as SUB_NAMES, NOTES as SUB_NOTES, SUB_COLORS } from "../SubsidiariesDeck";
 import { motionConfig } from "@/lib/motion-config";
+
+const AO_FOOT = motionConfig.footerStyle === "ao";
 
 const IMG = {
   hero: "/figma/1e882f60669f1ac3b7694c81ce8918a09a23d9a2.jpg",
@@ -80,7 +84,7 @@ export default function MobileView({ slug, lang }: { slug: Slug; lang: Lang }) {
     <div className={`view-mobile mp-${slug}`}>
       <header className={`m-header${slug === "home" ? " m-header--over" : ""}`}>
         <a href={h("/")} className="m-logo" aria-label="Connected Group">
-          <Part name="logo" w="calc(64 * var(--m))" />
+          {motionConfig.mLogoMark ? <LogoMark uid="mh" className="m-logo__mark" /> : <Part name="logo" w="calc(64 * var(--m))" />}
         </a>
         <MobileMenu
           items={NAV.map(([label, p, s]) => ({ href: h(p), label: t(label), active: s === slug }))}
@@ -183,7 +187,7 @@ export default function MobileView({ slug, lang }: { slug: Slug; lang: Lang }) {
           <section className="m-subs" aria-label={lang === "ar" ? "الشركات" : "Companies"}>
             <ul className="m-subs__grid">
               {SUB_NAMES[lang].map((name, i) => (
-                <li key={name} className="m-subs__card" data-name={name} data-note={SUB_NOTES[lang][i]} data-appear="view">
+                <li key={name} className="m-subs__card" data-name={name} data-note={SUB_NOTES[lang][i]} data-color={SUB_COLORS[i]} data-appear="view">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={`/subsidiaries/${SUB_SLUGS[i]}.svg`} alt={name} width={290} height={116} decoding="async" />
                 </li>
@@ -197,8 +201,8 @@ export default function MobileView({ slug, lang }: { slug: Slug; lang: Lang }) {
             <section className="m-contact">
               <h1>{t("Let’s CONNECT!")}</h1>
               <ul>
-                <li><Part name="iconPhone" w="calc(24 * var(--m))" /><span dir="ltr">+1012 3456 789</span></li>
-                <li><Part name="iconMail" w="calc(24 * var(--m))" /><span dir="ltr">demo@gmail.com</span></li>
+                <li><Part name="iconPhone" w="calc(24 * var(--m))" /><span dir="ltr">+971 3 733 3677</span></li>
+                <li><Part name="iconMail" w="calc(24 * var(--m))" /><span dir="ltr">connect@connected.group</span></li>
                 <li><Part name="iconPin" w="calc(24 * var(--m))" /><span>{t("132 Dartmouth Street Boston, Massachusetts 02156 United States")}</span></li>
               </ul>
             </section>
@@ -209,27 +213,33 @@ export default function MobileView({ slug, lang }: { slug: Slug; lang: Lang }) {
         )}
       </main>
 
-      <footer className="m-footer">
-        <div className="m-flogo"><Part name="logo" w="calc(58 * var(--m))" /></div>
-        <p className="m-brand">{t("CONNECTED GROUP")}</p>
-        <p className="m-tag">{t("EVERYTHING CONNECTS, EVERYTHING EVOLVES!")}</p>
-        <div className="m-social">
-          <Part name="social1" w="calc(25 * var(--m))" />
-          <Part name="social2" w="calc(25 * var(--m))" />
-        </div>
-        <div className="m-cols">
-          <div>
-            <h4>{t("Companies")}</h4>
-            <ul>{COMPANIES.map((c) => <li key={c}>{t(c)}</li>)}</ul>
-          </div>
-          <div>
-            <h4>{t("Support")}</h4>
-            <ul><li><a href={h("/connect")}>{t("Connect")}</a></li></ul>
-          </div>
-        </div>
-        <FooterExtras lang={lang} />
-      </footer>
-      <div className="m-wordmark" aria-hidden="true"><span>CONNECTED GROUP</span></div>
+      {AO_FOOT ? (
+        <CgFooter lang={lang} view="m" />
+      ) : (
+        <>
+          <footer className="m-footer">
+            <div className="m-flogo"><Part name="logo" w="calc(58 * var(--m))" /></div>
+            <p className="m-brand">{t("CONNECTED GROUP")}</p>
+            <p className="m-tag">{t("EVERYTHING CONNECTS, EVERYTHING EVOLVES!")}</p>
+            <div className="m-social">
+              <Part name="social1" w="calc(25 * var(--m))" />
+              <Part name="social2" w="calc(25 * var(--m))" />
+            </div>
+            <div className="m-cols">
+              <div>
+                <h4>{t("Companies")}</h4>
+                <ul>{COMPANIES.map((c) => <li key={c}>{t(c)}</li>)}</ul>
+              </div>
+              <div>
+                <h4>{t("Support")}</h4>
+                <ul><li><a href={h("/connect")}>{t("Connect")}</a></li></ul>
+              </div>
+            </div>
+            <FooterExtras lang={lang} />
+          </footer>
+          <div className="m-wordmark" aria-hidden="true"><span>CONNECTED GROUP</span></div>
+        </>
+      )}
     </div>
   );
 }

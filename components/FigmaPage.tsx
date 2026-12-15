@@ -3,6 +3,7 @@ import SiteShell from "./SiteShell";
 import MobileView from "./mobile/MobileView";
 import ContactForm from "./ContactForm";
 import SubsidiariesDeck from "./SubsidiariesDeck";
+import CgFooter from "./CgFooter";
 import { motionConfig } from "@/lib/motion-config";
 
 export default function FigmaPage({ slug, lang }: { slug: Slug; lang: Lang }) {
@@ -17,6 +18,7 @@ export default function FigmaPage({ slug, lang }: { slug: Slug; lang: Lang }) {
         />
         {slug === "connect" && <ContactForm lang={lang} variant="desktop" />}
         {slug === "subsidiaries" && motionConfig.subsDeck && <SubsidiariesDeck lang={lang} />}
+        {motionConfig.footerStyle === "ao" && <CgFooter lang={lang} view="d" />}
       </div>
       <MobileView slug={slug} lang={lang} />
     </SiteShell>

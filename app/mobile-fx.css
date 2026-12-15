@@ -30,7 +30,7 @@ html.m-menu-open .m-header--over { position: sticky; }
 .m-header.is-solid .m-burger { background: rgba(176, 155, 120, .16); }
 
 /* ===== F1 hero scroll video (lib/fx/m-hero.js) ===== */
-.m-hv-on .m-hero { position: sticky; top: 0; height: 100svh; }
+.m-hv-on .m-hero { position: sticky; top: 0; height: 100lvh; } /* was 100svh: left a cream band under the hero once Chrome hid its address bar (Yousef 15 Dec) */
 .m-hv-on .m-hero::before { opacity: 0; transition: opacity .6s ease; }
 .m-hv-on .m-hero-img { opacity: 0; }
 .m-hv { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; background: var(--m-vbg, rgb(176, 155, 120)); }
@@ -144,6 +144,9 @@ html[dir="rtl"] .m-vms__dots i::after { transform-origin: right; }
 .m-inf__item.is-active { box-shadow: 0 calc(14 * var(--m)) calc(30 * var(--m)) rgba(110, 88, 54, .16); }
 .m-inf__item:focus-visible { outline: 2px solid rgb(176, 155, 120); outline-offset: 3px; }
 html[lang="ar"] :is(.m-inf__name, .m-inf__note) { letter-spacing: 0; }
+/* I3 (mSubsLineColor): thicker line + note in the active company's colour */
+.m-inf--c .m-inf__line { stroke: var(--mx-inf-c, rgb(176, 155, 120)); stroke-opacity: .8; stroke-width: 2.5; stroke-linecap: round; transition: stroke .6s ease; }
+.m-inf--c .m-inf__note { color: var(--mx-inf-c, rgb(150, 126, 88)); transition: color .6s ease; }
 
 /* ===== K Connect: fields line + label turn gold on focus, Send fills with gold, threads between the icons ===== */
 .cf--mobile .cf-field { position: relative; }
@@ -210,3 +213,9 @@ html[dir="rtl"] .m-footer.m-fl::before { transform-origin: right center; }
 .m-contact > :not(.m-klight) { position: relative; }
 .m-klight { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light;
   background: radial-gradient(circle calc(230 * var(--m)) at var(--mx-lx, 30%) var(--mx-ly, 35%), rgba(255, 238, 200, .6), rgba(255, 238, 200, 0) 70%); }
+
+/* ===== Connect panel breathing room (Yousef 15 Dec: "CONNECT is too cramped on mobile") ===== */
+.m-contact { padding: calc(34 * var(--m)) calc(28 * var(--m)) calc(56 * var(--m)); }
+.m-contact h1 { font-size: calc(30 * var(--m)); line-height: 1.12; }
+.m-contact ul { margin-top: calc(40 * var(--m)); gap: calc(28 * var(--m)); }
+.m-contact li { font-size: calc(15 * var(--m)); }

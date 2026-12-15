@@ -92,7 +92,7 @@ html.mx-appear.mxf-headingReveal :is(.cg-news .n-12-12503, .cg-connect .n-3-1507
    Poster = frame 1 (dusk) from first paint; canvas takes over once frames load.
    AR: the hero box is mirrored (building left of the text); the canvas un-mirrors itself during the morph so the logo reads right. */
 @media (min-width: 768px) and (prefers-reduced-motion: no-preference), (orientation: landscape) and (min-width: 520px) and (prefers-reduced-motion: no-preference) {
-  .mxf-heroVideo .cg-home .n-3-840 { background-image: url(/hero-seq/d/001.webp); }
+  .mxf-heroVideo .cg-home .n-3-840 { background-image: url(/hero-seq/r/001.webp); } /* first frame of the heroFrames "restored" set */
   .mxf-heroVideo .cg-home .n-3-162, .mxf-heroVideo .cg-home .n-3-163 { transition: color .6s ease; }
   .mxf-heroVideo .cg-home .n-3-162 { color: #f4efe6; }
   .mxf-heroVideo .cg-home .n-3-163 { color: rgba(244, 239, 230, .78); }
@@ -324,6 +324,11 @@ html.mx-ps-off .mx-ps { display: none !important; }
   .mx-arrow path { fill: rgb(42, 45, 52); stroke: rgb(241, 237, 228); stroke-width: 1.4; stroke-linejoin: round; transition: stroke .2s ease; }
   .mx-arrow.is-link path { stroke: rgb(214, 190, 140); stroke-width: 1.8; }
   .mx-arrow.is-link svg { scale: 1.25; }
+  /* C6 logo cursor: tip of the Λ on the pointer; gold with a thin dark edge so it reads on cream, tan and the photo */
+  .mx-arrow--logo { margin: -1px 0 0 -16.2px; transform-origin: 16.2px 1px; }
+  .mx-arrow--logo svg { transform-origin: 16.2px 1px; overflow: visible; }
+  .mx-arrow--logo path { fill: rgb(176, 155, 120); stroke: rgb(42, 45, 52); stroke-width: 1.5; }
+  .mx-arrow--logo.is-link path { fill: rgb(214, 190, 140); stroke: rgb(42, 45, 52); stroke-width: 1.8; }
 }
 
 /* ===== I1 Subsidiaries deck (flag subsDeck, components/SubsidiariesDeck.tsx + lib/fx/deck.js). Desktop only.
@@ -681,6 +686,9 @@ html.mx-ps-off .mx-ps { display: none !important; }
   .mx-inf { position: absolute; left: 0; top: 0; width: 100%; height: calc(600 * var(--u)); will-change: transform; }
   .mx-inf__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   .mx-inf__line { fill: none; stroke: rgb(176, 155, 120); stroke-opacity: .55; stroke-width: 1.2; vector-effect: non-scaling-stroke; stroke-dasharray: 1; }
+  /* I3 (subsLineColor): thicker line in the active company's colour, eases between colours */
+  .mx-inf--c .mx-inf__line { stroke: var(--mx-inf-c, rgb(176, 155, 120)); stroke-opacity: .8; stroke-width: 3; stroke-linecap: round; transition: stroke .6s ease; }
+  .mx-inf--c .mx-inf__note { color: var(--mx-inf-c, rgb(150, 126, 88)); transition: color .6s ease; }
   .mx-inf__text { position: absolute; left: 0; right: 0; top: 0; text-align: center; pointer-events: none; }
   .mx-inf__name { margin: 0; font: 800 calc(46 * var(--u)) / 1.1 var(--f-montserrat, var(--f-inter)), sans-serif; text-transform: uppercase; letter-spacing: -.01em; color: rgb(42, 45, 52); }
   html[lang="ar"] .mx-inf__name { font-family: var(--f-alexandria), sans-serif; letter-spacing: 0; }
@@ -738,7 +746,7 @@ html.mx-ps-off .mx-ps { display: none !important; }
   html.mxp-line.mx-ps-closing .mx-ps__h--b { animation: mxl-b .6s cubic-bezier(.76, 0, .24, 1) both; }
   html.mxp-line.mx-ps-closing .mx-ps__line { animation: mxl-line .35s .3s cubic-bezier(.76, 0, .24, 1) both; }
 }
-@keyframes mxl-draw { 0% { stroke-dashoffset: 1; fill-opacity: 0; } 75% { stroke-dashoffset: 0; fill-opacity: 0; } 100% { stroke-dashoffset: 0; fill-opacity: 1; } }
+@keyframes mxl-draw { 0% { stroke-dashoffset: 1; fill-opacity: 0; } 75% { stroke-dashoffset: 0; fill-opacity: 0; stroke-opacity: 1; } 100% { stroke-dashoffset: 0; fill-opacity: 1; stroke-opacity: 0; } } /* stroke fades once filled: its dash ends left notches on the O (Yousef 15 Dec) */
 @keyframes mxl-t { from { transform: translateY(-101%); } to { transform: none; } }
 @keyframes mxl-b { from { transform: translateY(101%); } to { transform: none; } }
 @keyframes mxl-line { from { transform: scaleX(0); opacity: 1; } to { transform: scaleX(1); opacity: 1; } }
@@ -747,3 +755,6 @@ html.mx-ps-off .mx-ps { display: none !important; }
 .mx-homelogo { z-index: 40; }
 .mx-homelink { position: absolute; inset: calc(-8 * var(--u)); z-index: 1; cursor: pointer; border-radius: calc(8 * var(--u)); }
 .mx-homelink:focus-visible { outline: 2px solid rgb(176, 155, 120); outline-offset: 2px; }
+
+/* Connect: the real phone + email (lib/copy.ts) are longer than the Figma placeholders; their rows clipped them */
+.cg-connect :is(.n-3-1497, .n-3-1502) { overflow: visible; }

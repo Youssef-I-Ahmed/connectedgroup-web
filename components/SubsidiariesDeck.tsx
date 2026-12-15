@@ -17,12 +17,16 @@ export const NOTES: Record<Lang, string[]> = {
   ar: ["أتمتة الأعمال والتكامل", "الوصول للتمويل والحلول المالية", "بناء الأعمال وتطويرها", "استقطاب العملاء والتحويل", "التعلم الشخصي والنمو المهني", "التقنية والابتكار الرقمي", "استراتيجية العلامة والتواصل", "التعلم المؤسسي وتطوير القدرات"],
 };
 
+// I3 brand colour of each lockup (same order as SUB_SLUGS): flow + capital from Yousef, the rest read from the
+// lockup SVGs' main fill. The infinity line takes the colour of the company at the crossing (lib/fx/subs-infinity.js).
+export const SUB_COLORS = ["#4F585E", "#163D33", "#33201A", "#491017", "#034545", "#151E89", "#D9AB3B", "#4C3C70"];
+
 export default function SubsidiariesDeck({ lang }: { lang: Lang }) {
   return (
     <section className="mx-deck is-stacked" aria-label={lang === "ar" ? "الشركات" : "Companies"}>
       <ul className="mx-deck__grid">
         {COMPANIES[lang].map((name, i) => (
-          <li key={name} className="mx-deck__card" data-name={name} data-note={NOTES[lang][i]}>
+          <li key={name} className="mx-deck__card" data-name={name} data-note={NOTES[lang][i]} data-color={SUB_COLORS[i]}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="mx-deck__logo" src={`/subsidiaries/${SUB_SLUGS[i]}.svg`} alt={name} width={290} height={116} decoding="async" />
           </li>
