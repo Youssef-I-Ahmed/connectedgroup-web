@@ -3,6 +3,7 @@
 import type { Lang, Slug } from "@/lib/pages";
 import { tr, href } from "@/lib/i18n";
 import Part from "./Part";
+import LogoMark from "../LogoMark";
 import MobileMenu from "./MobileMenu";
 import ContactForm from "../ContactForm";
 import FooterExtras from "./FooterExtras";
@@ -80,7 +81,7 @@ export default function MobileView({ slug, lang }: { slug: Slug; lang: Lang }) {
     <div className={`view-mobile mp-${slug}`}>
       <header className={`m-header${slug === "home" ? " m-header--over" : ""}`}>
         <a href={h("/")} className="m-logo" aria-label="Connected Group">
-          <Part name="logo" w="calc(64 * var(--m))" />
+          {motionConfig.mLogoMark ? <LogoMark uid="mh" className="m-logo__mark" /> : <Part name="logo" w="calc(64 * var(--m))" />}
         </a>
         <MobileMenu
           items={NAV.map(([label, p, s]) => ({ href: h(p), label: t(label), active: s === slug }))}
