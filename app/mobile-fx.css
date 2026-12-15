@@ -224,3 +224,7 @@ html[dir="rtl"] .m-footer.m-fl::before { transform-origin: right center; }
 .m-klight--strong { mix-blend-mode: screen; background: radial-gradient(circle calc(190 * var(--m)) at var(--mx-lx, 30%) var(--mx-ly, 35%), rgba(255, 234, 192, .34), rgba(255, 234, 192, .12) 40%, rgba(255, 234, 192, 0) 72%); }
 .m-kthread--glow circle { fill: #fff; filter: drop-shadow(0 0 4px rgba(255, 244, 214, 1)) drop-shadow(0 0 10px rgba(255, 230, 180, .9)); }
 @media (prefers-reduced-motion: reduce) { .m-kthread--glow circle { display: none; } }
+
+/* N3 (flag mPhoneIcon): same 24 box as the Figma icons */
+.m-phone { display: block; flex: none; width: calc(24 * var(--m)); height: calc(24 * var(--m)); }
+.m-phone svg { display: block; }
