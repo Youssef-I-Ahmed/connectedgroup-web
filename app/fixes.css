@@ -324,6 +324,11 @@ html.mx-ps-off .mx-ps { display: none !important; }
   .mx-arrow path { fill: rgb(42, 45, 52); stroke: rgb(241, 237, 228); stroke-width: 1.4; stroke-linejoin: round; transition: stroke .2s ease; }
   .mx-arrow.is-link path { stroke: rgb(214, 190, 140); stroke-width: 1.8; }
   .mx-arrow.is-link svg { scale: 1.25; }
+  /* C6 logo cursor: tip of the Λ on the pointer; gold with a thin dark edge so it reads on cream, tan and the photo */
+  .mx-arrow--logo { margin: -1px 0 0 -13.5px; transform-origin: 13.5px 1px; }
+  .mx-arrow--logo svg { transform-origin: 13.5px 1px; overflow: visible; }
+  .mx-arrow--logo path { fill: rgb(176, 155, 120); stroke: rgb(42, 45, 52); stroke-width: 1.5; }
+  .mx-arrow--logo.is-link path { fill: rgb(214, 190, 140); stroke: rgb(42, 45, 52); stroke-width: 1.8; }
 }
 
 /* ===== I1 Subsidiaries deck (flag subsDeck, components/SubsidiariesDeck.tsx + lib/fx/deck.js). Desktop only.
