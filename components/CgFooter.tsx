@@ -1,6 +1,7 @@
 import type { Lang } from "@/lib/pages";
 import { tr, href } from "@/lib/i18n";
 import LogoMark from "./LogoMark";
+import { motionConfig } from "@/lib/motion-config";
 import { SUB_SLUGS, COMPANIES, NOTES } from "./SubsidiariesDeck";
 
 // U1 unified footer (flag footerStyle "ao"): the Ammar Omar footer (Yousef's FOOTER-SPEC.md + footer-kit, 15 Dec)
@@ -85,7 +86,7 @@ export default function CgFooter({ lang, view }: { lang: Lang; view: "d" | "m" }
           </svg>
         </button>
       </div>
-      <div className="cgf-wm" aria-hidden="true" data-text="CONNECTED GROUP">CONNECTED GROUP</div>
+      <div className={`cgf-wm${motionConfig.footerWmFx === "sheen" ? " cgf-wm--sheen" : ""}`} aria-hidden="true" data-text="CONNECTED GROUP">CONNECTED GROUP</div>
     </div>
   );
 }

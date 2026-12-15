@@ -71,6 +71,7 @@ export const motionConfig = {
   preloaderOnce: false, // P false = the preloader plays on every full page load (refresh / new visit); true = old behaviour, only the first load in a tab (components/Preloader.tsx)
   aboutArtEdge: "top" as "figma" | "clip" | "top", // A1 About hero 3D art at the section edge: "figma" = as before (hard cut a bit inside the next section), "clip" = cut exactly where the hero ends, "top" = whole art floats over the next section
   wordmarkSpot: "dark" as "gold" | "dark", // F3 pointer light on the big wordmark: "gold" = H2 as before, "dark" = letters darken under the pointer
+  footerWmFx: "sheen" as "pattern" | "sheen", // W1 big CONNECTED GROUP under the AO footer, under the pointer: "sheen" = the logo's light stripes (thick band, then thinner + fainter) sit under the pointer and glide after it (lib/fx/cg-footer.js, app/cg-footer.css .cgf-wm--sheen); phones: a slow pass every 6s. "pattern" = the Ammar Omar pattern spot as before
   // T: heading face (desktop, EN). "inter" = current L1 look. "montserrat" = the face of the official
   // subsidiary lockups + footer wordmark. "archivo" = Archivo Expanded, wide architectural grotesk.
   typeFace: "montserrat" as "inter" | "montserrat" | "archivo",

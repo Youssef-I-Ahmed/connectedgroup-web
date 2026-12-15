@@ -273,3 +273,36 @@ html[dir="rtl"] .cgf--m .ao-ft__brand { align-items: flex-start; }
   .cgf-wm::after { animation: none; transition: none; }
   .cgf .ao-ft__doodle, .cgf .ao-ft__doodle-arrow { transition: none; }
 }
+
+/* ---- W1 footerWmFx "sheen": the logo's light stripes sit under the pointer instead of the pattern spot ----
+   Same cut as the mark: a thick band, then three stripes that get thinner and fainter. lib/fx/cg-footer.js sets
+   --sx (px) so the set glides after the pointer; touch screens get a slow pass every 6s. */
+@property --cgf-sx { syntax: "<length-percentage>"; inherits: true; initial-value: -3em; }
+.cgf-wm--sheen::after {
+  background:
+    linear-gradient(120deg, transparent 0 20%,
+      rgba(176, 155, 120, 0.95) 20% 40%, transparent 40% 46%,
+      rgba(176, 155, 120, 0.8) 46% 58%, transparent 58% 63%,
+      rgba(176, 155, 120, 0.65) 63% 70%, transparent 70% 75%,
+      rgba(176, 155, 120, 0.5) 75% 78%, transparent 78%) no-repeat;
+  background-size: 2.4em 100%;
+  background-position: var(--cgf-sx) 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-mask: none;
+  mask: none;
+  transition: opacity 0.5s;
+}
+@keyframes cgf-wm-sheen-pass {
+  0% { --cgf-sx: -3em; opacity: 0; }
+  5% { opacity: 1; }
+  55% { opacity: 1; }
+  60% { --cgf-sx: calc(100% + 3em); opacity: 0; }
+  100% { --cgf-sx: calc(100% + 3em); opacity: 0; }
+}
+@media (hover: none) {
+  .cgf-wm--sheen::after { animation: cgf-wm-sheen-pass 6s linear 1s infinite; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cgf-wm--sheen::after { animation: none; }
+}
