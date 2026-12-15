@@ -143,6 +143,14 @@ html[dir="rtl"] .mx-hv-tint { scale: -1 1; } /* keep the clear window on the (un
   .mxf-fitScale .mx-lang { margin-inline-end: calc(-1 * var(--g)); }
   .mxf-fitScale .mx-ha { clip-path: inset(0 -100vmax); box-shadow: 0 0 0 100vmax rgb(176, 155, 120); }
 }
+/* X1 Safari edges (flag safariEdges). Safari/WebKit treats overflow-x: visible + overflow-y: clip as clip on BOTH axes, so the
+   page (1280 * --u wide, centered) cut off everything that reaches into the side gutters: the nav logo showed only the right edge of
+   its O and the full-width backgrounds stopped short of the screen edge (manager's MacBook + iPad, 15 Dec). clip-path with
+   negative side insets clips top/bottom only, the same in every engine. */
+@media (min-width: 768px), (orientation: landscape) and (min-width: 520px) {
+  .mxf-fitScale.mxf-safariEdges .cg-wrap .cg-page:not(.mx-navhost) > div,
+  .mxf-fitScale.mxf-safariEdges .n-8-3069 { overflow: visible; clip-path: inset(0 -100vmax); }
+}
 /* ===== L1 3D logo hand-off (flag logo3d, lib/fx/logo-3d.js). Desktop home. =====
    Fixed WebGL layer under the nav. Once it has taken over, the video's logo is covered with flat beige
    and the static About art is hidden (the model lands in its place). */
