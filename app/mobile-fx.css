@@ -228,3 +228,24 @@ html[dir="rtl"] .m-footer.m-fl::before { transform-origin: right center; }
 /* N3 (flag mPhoneIcon): same 24 box as the Figma icons */
 .m-phone { display: block; flex: none; width: calc(24 * var(--m)); height: calc(24 * var(--m)); }
 .m-phone svg { display: block; }
+
+/* ===== A2c mAboutSheen: the desktop About light on the phone art, on open and then every 5s =====
+   The box wraps the art so the light can sit on it (an <img> has no ::after); masked by the art itself. */
+@property --mx-msx { syntax: "<number>"; inherits: false; initial-value: -0.4; }
+.m-about2-artbox { position: relative; }
+html[dir="rtl"] .m-about2-artbox { scale: -1 1; }
+html[dir="rtl"] .m-about2-artbox .m-about2-art { scale: none; }
+.m-about2-artbox::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen;
+  -webkit-mask: url(/figma/5bad1e10b21feefd0eb260856a8549069a8b0c96.png) no-repeat 50% 42% / cover;
+          mask: url(/figma/5bad1e10b21feefd0eb260856a8549069a8b0c96.png) no-repeat 50% 42% / cover;
+  background: linear-gradient(105deg, transparent calc(var(--mx-msx) * 100% - 20%), rgba(255, 246, 226, .38) calc(var(--mx-msx) * 100% - 4%), rgba(255, 246, 226, .38) calc(var(--mx-msx) * 100% + 4%), transparent calc(var(--mx-msx) * 100% + 20%));
+  animation: mx-msheen 5s 0.9s infinite;
+}
+@keyframes mx-msheen {
+  0% { --mx-msx: -0.4; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  36% { --mx-msx: 1.4; }
+  100% { --mx-msx: 1.4; }
+}
+.mx-l3-ready .m-about2--home .m-about2-artbox::after { display: none; } /* the 3D logo sits there instead */
+@media (prefers-reduced-motion: reduce) { .m-about2-artbox::after { animation: none; } }

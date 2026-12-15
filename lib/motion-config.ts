@@ -52,6 +52,8 @@ export const motionConfig = {
   footerCurtain: true, // T2 lower footer (copyright + big wordmark) sits still under the page and the page slides up off it, desktop
   wordmarkReveal: true, // F3 the big CONNECTED GROUP rises out from under the footer as you reach the end, desktop (lib/fx/wordmark.js)
   aboutSheen: true, // A2 About hero: a soft light runs across the gold 3D art, then follows the pointer (lib/fx/about-fx.js)
+  aboutSheenLoop: true, // A2b desktop: besides following the pointer, the light also runs across the art on its own every 5s while the pointer is away (lib/fx/about-fx.js). false = A2 (one run, then pointer only)
+  mAboutSheen: true, // A2c phone About art: the same light runs across on open, then every 5s (components/mobile/MobileView.tsx .m-about2-artbox, app/mobile-fx.css)
   aboutPortrait: false, // A3 About founder photo opens from a circle (the logo's O) to full as the section scrolls in
   aboutHighlight: false, // A4 About founder paragraph reads in word by word on scroll (faded -> full)
   connectThreads: true, // K1 Connect: a thin line links the phone, mail and pin icons on the gold panel, a small light travels along it (lib/fx/connect-fx.js)
@@ -71,6 +73,7 @@ export const motionConfig = {
   preloaderOnce: false, // P false = the preloader plays on every full page load (refresh / new visit); true = old behaviour, only the first load in a tab (components/Preloader.tsx)
   aboutArtEdge: "top" as "figma" | "clip" | "top", // A1 About hero 3D art at the section edge: "figma" = as before (hard cut a bit inside the next section), "clip" = cut exactly where the hero ends, "top" = whole art floats over the next section
   wordmarkSpot: "dark" as "gold" | "dark", // F3 pointer light on the big wordmark: "gold" = H2 as before, "dark" = letters darken under the pointer
+  footerWmFx: "sheen" as "pattern" | "sheen", // W1 big CONNECTED GROUP under the AO footer, under the pointer: "sheen" = the logo's light stripes (thick band, then thinner + fainter) sit under the pointer and glide after it (lib/fx/cg-footer.js, app/cg-footer.css .cgf-wm--sheen); phones: a slow pass every 5s. "pattern" = the Ammar Omar pattern spot as before
   // T: heading face (desktop, EN). "inter" = current L1 look. "montserrat" = the face of the official
   // subsidiary lockups + footer wordmark. "archivo" = Archivo Expanded, wide architectural grotesk.
   typeFace: "montserrat" as "inter" | "montserrat" | "archivo",
