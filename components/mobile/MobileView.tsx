@@ -6,7 +6,7 @@ import Part from "./Part";
 import MobileMenu from "./MobileMenu";
 import ContactForm from "../ContactForm";
 import FooterExtras from "./FooterExtras";
-import { SUB_SLUGS, COMPANIES as SUB_NAMES, NOTES as SUB_NOTES } from "../SubsidiariesDeck";
+import { SUB_SLUGS, COMPANIES as SUB_NAMES, NOTES as SUB_NOTES, SUB_COLORS } from "../SubsidiariesDeck";
 import { motionConfig } from "@/lib/motion-config";
 
 const IMG = {
@@ -183,7 +183,7 @@ export default function MobileView({ slug, lang }: { slug: Slug; lang: Lang }) {
           <section className="m-subs" aria-label={lang === "ar" ? "الشركات" : "Companies"}>
             <ul className="m-subs__grid">
               {SUB_NAMES[lang].map((name, i) => (
-                <li key={name} className="m-subs__card" data-name={name} data-note={SUB_NOTES[lang][i]} data-appear="view">
+                <li key={name} className="m-subs__card" data-name={name} data-note={SUB_NOTES[lang][i]} data-color={SUB_COLORS[i]} data-appear="view">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={`/subsidiaries/${SUB_SLUGS[i]}.svg`} alt={name} width={290} height={116} decoding="async" />
                 </li>

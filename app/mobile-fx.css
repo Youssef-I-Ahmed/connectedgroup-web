@@ -144,6 +144,9 @@ html[dir="rtl"] .m-vms__dots i::after { transform-origin: right; }
 .m-inf__item.is-active { box-shadow: 0 calc(14 * var(--m)) calc(30 * var(--m)) rgba(110, 88, 54, .16); }
 .m-inf__item:focus-visible { outline: 2px solid rgb(176, 155, 120); outline-offset: 3px; }
 html[lang="ar"] :is(.m-inf__name, .m-inf__note) { letter-spacing: 0; }
+/* I3 (mSubsLineColor): thicker line + note in the active company's colour */
+.m-inf--c .m-inf__line { stroke: var(--mx-inf-c, rgb(176, 155, 120)); stroke-opacity: .8; stroke-width: 2.5; stroke-linecap: round; transition: stroke .6s ease; }
+.m-inf--c .m-inf__note { color: var(--mx-inf-c, rgb(150, 126, 88)); transition: color .6s ease; }
 
 /* ===== K Connect: fields line + label turn gold on focus, Send fills with gold, threads between the icons ===== */
 .cf--mobile .cf-field { position: relative; }
