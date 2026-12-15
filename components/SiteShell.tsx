@@ -26,6 +26,7 @@ import mountAboutFx from "@/lib/fx/about-fx.js";
 import mountConnectFx from "@/lib/fx/connect-fx.js";
 import mountFooterFx from "@/lib/fx/footer-fx.js";
 import mountFooterFlow from "@/lib/fx/footer-flow.js";
+import mountCgFooter from "@/lib/fx/cg-footer.js";
 import mountHomeLink from "@/lib/fx/home-link.js";
 import mountMHeader from "@/lib/fx/m-header.js";
 import mountMHero from "@/lib/fx/m-hero.js";
@@ -50,6 +51,7 @@ export default function SiteShell({ children, lang, slug }: { children: ReactNod
   useEffect(() => {
     if (desk === null) return;
     const root = document.documentElement;
+    const ao = motionConfig.footerStyle === "ao"; // U1: the new footer replaces the Figma one and its effects
     const cleanups: Array<() => void> = [];
     if (motionConfig.hover) root.classList.add("mx-hover");
     if (motionConfig.appear) {
@@ -77,13 +79,14 @@ export default function SiteShell({ children, lang, slug }: { children: ReactNod
     if (motionConfig.valuesOrbit && slug === "about") cleanups.push(mountValuesOrbit(root, { scroll: motionConfig.valuesOrbitScroll }), mountMOrbit(root));
     if (motionConfig.valuesLine) cleanups.push(mountValuesLine(root));
     if (motionConfig.vmSplit && (slug === "about" || slug === "home")) cleanups.push(mountVmSplit(root), mountMVm(root));
-    cleanups.push(mountMPolish(root, { parallax: motionConfig.parallax, threads: slug === "connect" && motionConfig.connectThreads, light: slug === "connect" && motionConfig.connectLight, footer: motionConfig.footerFlow, wordmark: motionConfig.wordmark && motionConfig.wordmarkReveal }));
+    cleanups.push(mountMPolish(root, { parallax: motionConfig.parallax, threads: slug === "connect" && motionConfig.connectThreads, light: slug === "connect" && motionConfig.connectLight, footer: !ao && motionConfig.footerFlow, wordmark: !ao && motionConfig.wordmark && motionConfig.wordmarkReveal }));
     if (motionConfig.progressBar) cleanups.push(mountProgress());
     if (motionConfig.cardLift) cleanups.push(mountCardLift(root));
-    if (motionConfig.wordmark) cleanups.push(mountWordmark(root, { reveal: motionConfig.wordmarkReveal, spot: motionConfig.wordmarkSpot }));
-    cleanups.push(mountFooterFx(root, { cta: motionConfig.footerCta, extras: motionConfig.footerExtras, grid: motionConfig.footerGrid, preview: motionConfig.footerPreview, ask: motionConfig.footerAsk, news: motionConfig.footerNews, logo: motionConfig.footerLogo, slug }));
+    if (motionConfig.wordmark && !ao) cleanups.push(mountWordmark(root, { reveal: motionConfig.wordmarkReveal, spot: motionConfig.wordmarkSpot }));
+    if (!ao) cleanups.push(mountFooterFx(root, { cta: motionConfig.footerCta, extras: motionConfig.footerExtras, grid: motionConfig.footerGrid, preview: motionConfig.footerPreview, ask: motionConfig.footerAsk, news: motionConfig.footerNews, logo: motionConfig.footerLogo, slug }));
     if (motionConfig.navLogoHome) cleanups.push(mountHomeLink(root, { lang }));
-    if (motionConfig.footerFlow || motionConfig.footerCurtain) cleanups.push(mountFooterFlow(root, { stagger: motionConfig.footerFlow, curtain: motionConfig.footerCurtain }));
+    if (ao) cleanups.push(mountCgFooter(root));
+    else if (motionConfig.footerFlow || motionConfig.footerCurtain) cleanups.push(mountFooterFlow(root, { stagger: motionConfig.footerFlow, curtain: motionConfig.footerCurtain }));
     if (motionConfig.pageTransition && motionConfig.preloader) cleanups.push(mountPageTransition());
     if (motionConfig.cursor) cleanups.push(mountCursor());
     if (motionConfig.subsDeck && !motionConfig.subsInfinity && slug === "subsidiaries") cleanups.push(mountDeck(root));

@@ -1,0 +1,272 @@
+/* ===== U1 Unified footer (flag footerStyle "ao", components/CgFooter.tsx, lib/fx/cg-footer.js) =====
+   Ported from Yousef's footer-kit/footer.css (ammaromar.com). Class names kept for the footer itself (.ao-ft*);
+   the wrapper, bar, button and wordmark are renamed cgf-* so they never meet the old footer's mx-* rules.
+   Sizes = calc(N * var(--u)) on the kit's own scale: desktop drawn at 1280x814, phone at 375 wide.
+   The desktop / phone choice follows the view the footer sits in (.cgf--d / .cgf--m), not a width query. */
+
+.cgf {
+  --page-bg: rgb(241, 237, 228);
+  --ease: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --ink: #252729;
+  position: relative;
+  isolation: isolate;
+  background: var(--page-bg);
+  font-family: var(--f-inter), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  color: #000;
+}
+.cgf--d { --u: max(calc(var(--vw, 100vw) / 1280 * 0.8), min(calc(var(--vw, 100vw) / 1280), calc(100vh / 814))); }
+.cgf--m { --u: min(calc(var(--vw, 100vw) / 375), 1.6px); }
+.cgf *, .cgf *::before, .cgf *::after { box-sizing: border-box; }
+.cgf :is(p, h4) { margin: 0; }
+.cgf a { color: inherit; text-decoration: none; }
+html[lang="ar"] .cgf { font-family: var(--f-alexandria), var(--f-inter), sans-serif; }
+
+/* ---- top row: brand left, links right (same in Arabic; text inside each block follows the language) ---- */
+.cgf .ao-ft__in {
+  direction: ltr;
+  max-width: calc(1177 * var(--u));
+  margin: 0 auto;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  padding: calc(55 * var(--u)) 0 calc(30 * var(--u));
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  gap: calc(40 * var(--u));
+}
+html[dir="rtl"] .cgf :is(.ao-ft__left, .ao-ft__col) { direction: rtl; }
+.cgf .ao-ft__brand {
+  display: flex;
+  align-items: center;
+  gap: calc(18 * var(--u));
+  font: 800 calc(46 * var(--u)) / 1.1 var(--f-alexandria), sans-serif;
+  letter-spacing: -0.03em;
+  color: #000;
+  white-space: nowrap;
+}
+html[lang="ar"] .cgf .ao-ft__brand { letter-spacing: 0; }
+.cgf .ao-ft__mark { flex: none; width: calc(96 * var(--u)); height: calc(50 * var(--u)); color: #b09b78; }
+.cgf .ao-ft__tag {
+  margin-top: calc(18 * var(--u));
+  font-weight: 500;
+  font-size: calc(21 * var(--u));
+  line-height: 1.45;
+  letter-spacing: 0.04em;
+  color: rgba(0, 0, 0, 0.55);
+}
+html[dir="rtl"] .cgf .ao-ft__tag { letter-spacing: 0; }
+.cgf .ao-ft__social { display: flex; gap: calc(16 * var(--u)); margin-top: calc(44 * var(--u)); }
+.cgf .ao-ft__social :is(a, .ao-ft__soc) {
+  display: block;
+  width: calc(50 * var(--u));
+  height: calc(50 * var(--u));
+  padding: calc(12 * var(--u));
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  border-radius: 50%;
+  color: rgba(0, 0, 0, 0.55);
+  transition: color 0.2s, border-color 0.2s, transform 0.2s var(--ease);
+}
+.cgf .ao-ft__social :is(a, .ao-ft__soc):hover { color: #b8925a; border-color: #b8925a; transform: translateY(-2px); }
+.cgf .ao-ft__social svg { display: block; width: 100%; height: 100%; fill: currentColor; }
+.cgf .ao-ft__nav { display: flex; gap: calc(37 * var(--u)); }
+.cgf .ao-ft__col { min-width: calc(121 * var(--u)); display: flex; flex-direction: column; gap: calc(7 * var(--u)); }
+.cgf .ao-ft__col h4 {
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: calc(14.9 * var(--u));
+  line-height: 1.45;
+  letter-spacing: -0.005em;
+  padding-bottom: calc(15 * var(--u));
+  color: #000;
+}
+.cgf .ao-ft__col a {
+  font-weight: 500;
+  font-size: calc(14.9 * var(--u));
+  line-height: 1.45;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  color: rgba(0, 0, 0, 0.55);
+  transition: color 0.2s;
+}
+.cgf .ao-ft__col a:hover { color: #000; }
+
+/* ---- company hover: bold in the company colour; width reserved by an invisible bold copy so nothing moves ---- */
+.cgf .ao-ft__co[data-co="flow"] { --c: #505a60; --tint: #d7dadc; }
+.cgf .ao-ft__co[data-co="capital"] { --c: #173f35; --tint: #c9d6d1; }
+.cgf .ao-ft__co[data-co="ventures"] { --c: #33201a; --tint: #d6ccc8; }
+.cgf .ao-ft__co[data-co="conversions"] { --c: #491017; --tint: #e6cfd1; }
+.cgf .ao-ft__co[data-co="knowledge"] { --c: #034545; --tint: #c4ece0; }
+.cgf .ao-ft__co[data-co="systems"] { --c: #151e89; --tint: #cdd0ef; }
+.cgf .ao-ft__co[data-co="identity"] { --c: #c08f22; --tint: #f3e3bb; }
+.cgf .ao-ft__co[data-co="potential"] { --c: #4c3c70; --tint: #d9d3ea; }
+.cgf .ao-ft__col a.ao-ft__co { position: relative; align-self: flex-start; font-family: var(--f-inter), sans-serif; }
+.cgf .ao-ft__co-name { display: inline-flex; flex-direction: column; transition: color 0.2s; }
+.cgf .ao-ft__co-name::after {
+  content: attr(data-text);
+  height: 0; overflow: hidden; visibility: hidden;
+  font-weight: 800; pointer-events: none; user-select: none;
+}
+.cgf .ao-ft__co:is(:hover, :focus-visible, .is-open) .ao-ft__co-name { font-weight: 800; color: var(--c); }
+
+/* ---- doodle badge with the one-line note ---- */
+.cgf .ao-ft__doodle {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 40 * var(--u));
+  z-index: 2;
+  width: max-content;
+  max-width: calc(190 * var(--u));
+  padding: calc(7 * var(--u)) calc(13 * var(--u)) calc(8 * var(--u));
+  font-family: var(--f-inter), sans-serif;
+  font-weight: 500;
+  font-size: max(12px, calc(12.5 * var(--u)));
+  line-height: 1.35;
+  letter-spacing: 0;
+  white-space: normal;
+  text-align: left;
+  color: var(--c);
+  -webkit-text-fill-color: currentColor;
+  background: #fbf8f2;
+  border: 1.8px solid var(--c);
+  border-radius: 255px 18px 225px 18px / 18px 225px 18px 255px;
+  box-shadow: calc(4 * var(--u)) calc(4 * var(--u)) 0 var(--tint);
+  opacity: 0;
+  transform: translateY(-50%) rotate(-2.5deg) scale(0.86);
+  transform-origin: 100% 50%;
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.cgf .ao-ft__doodle-arrow {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 3 * var(--u));
+  width: calc(36 * var(--u));
+  height: calc(22 * var(--u));
+  margin-top: calc(-10 * var(--u));
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+  transition: stroke-dashoffset 0.5s 0.12s ease-out;
+}
+.cgf .ao-ft__co:is(:hover, :focus-visible, .is-open) .ao-ft__doodle { opacity: 1; transform: translateY(-50%) rotate(-2.5deg) scale(1); }
+.cgf .ao-ft__co:is(:hover, :focus-visible, .is-open) .ao-ft__doodle-arrow { stroke-dashoffset: 0; }
+
+/* ---- copyright + Back to top ---- */
+.cgf-bar {
+  max-width: calc(1177 * var(--u));
+  margin: 0 auto;
+  padding: calc(18 * var(--u)) 0 calc(22 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  font-size: max(12px, calc(13.5 * var(--u)));
+  color: rgba(0, 0, 0, 0.5);
+}
+.cgf-top {
+  flex: none;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.5em 0.9em;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  color: rgba(0, 0, 0, 0.7);
+  cursor: pointer;
+  transition: color 0.25s, border-color 0.25s, background 0.25s;
+}
+.cgf-top svg { width: 1.1em; height: 1.1em; transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.cgf-top:is(:hover, :focus-visible) { color: #fff; background: #252729; border-color: #252729; }
+.cgf-top:is(:hover, :focus-visible) svg { transform: translateY(-3px); }
+
+/* ---- big CONNECTED GROUP: plain letters; the geometric pattern shows only under the pointer ---- */
+@property --wx { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
+.cgf-wm {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  white-space: nowrap;
+  direction: ltr;
+  font: 800 calc(112 * var(--u)) / 0.82 var(--f-alexandria), sans-serif;
+  letter-spacing: -0.035em;
+  color: rgba(176, 155, 120, 0.2);
+  padding: calc(10 * var(--u)) 0 calc(18 * var(--u));
+  user-select: none;
+}
+.cgf-wm::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: calc(10 * var(--u)) 0 calc(18 * var(--u));
+  background: url(/footer/pattern.webp) repeat 0 0 / calc(404 * var(--u)) calc(172 * var(--u)), rgba(176, 155, 120, 0.45);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-mask: radial-gradient(calc(260 * var(--u)) circle at var(--wx, 50%) var(--wy, 50%), #000 0%, #000 35%, transparent 70%);
+  mask: radial-gradient(calc(260 * var(--u)) circle at var(--wx, 50%) var(--wy, 50%), #000 0%, #000 35%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.cgf-wm.is-lit::after { opacity: 1; }
+
+/* ---- reveal: the page rides up off the footer waiting underneath (screens 560px tall or more) ---- */
+@media (min-height: 560px) {
+  .cg-wrap:has(> .cgf--reveal) > :is(main, .pin-spacer),
+  .view-mobile:has(> .cgf--reveal) > main {
+    position: relative;
+    z-index: 1;
+    background: rgb(241, 237, 228);
+    box-shadow: 0 30px 50px -20px rgba(60, 45, 25, 0.22);
+    border-radius: 0 0 28px 28px;
+  }
+  .cg-wrap:has(> .cgf--reveal) > main > div { border-radius: inherit; }
+  .cgf--reveal { position: sticky; bottom: 0; z-index: 0; }
+}
+
+/* ---- phone view ---- */
+.cgf--m .ao-ft__in { max-width: none; margin: 0 calc(19 * var(--u)); border-top: 0; padding: calc(20 * var(--u)) 0 calc(40 * var(--u)); gap: calc(20 * var(--u)); }
+.cgf--m .ao-ft__left { width: calc(130 * var(--u)); flex: none; }
+.cgf--m .ao-ft__brand { flex-direction: column; align-items: flex-start; gap: calc(8 * var(--u)); font-size: calc(17 * var(--u)); white-space: normal; }
+html[dir="rtl"] .cgf--m .ao-ft__brand { align-items: flex-start; }
+.cgf--m .ao-ft__mark { width: calc(40 * var(--u)); height: calc(21 * var(--u)); }
+.cgf--m .ao-ft__tag { font-size: max(10px, calc(9.5 * var(--u))); margin-top: calc(6 * var(--u)); letter-spacing: 0; }
+.cgf--m .ao-ft__social { margin-top: calc(14 * var(--u)); gap: calc(8 * var(--u)); }
+.cgf--m .ao-ft__social :is(a, .ao-ft__soc) { width: calc(26 * var(--u)); height: calc(26 * var(--u)); padding: calc(6 * var(--u)); }
+.cgf--m .ao-ft__nav { gap: calc(10 * var(--u)); flex: 1; justify-content: flex-end; }
+.cgf--m .ao-ft__col { flex: 0 1 calc(96 * var(--u)); min-width: 0; gap: calc(4 * var(--u)); }
+.cgf--m .ao-ft__col h4 { white-space: normal; font-size: max(10px, calc(8.3 * var(--u))); padding-bottom: calc(6 * var(--u)); }
+.cgf--m .ao-ft__col a { font-size: max(10px, calc(8.3 * var(--u))); }
+.cgf--m .ao-ft__doodle {
+  top: auto; right: auto; bottom: calc(100% + 5px); inset-inline-end: 0;
+  max-width: calc(200 * var(--u)); padding: 5px 10px 6px; font-size: 11px;
+  transform: rotate(-2deg) scale(0.86); transform-origin: 50% 100%;
+}
+.cgf--m .ao-ft__co:is(:hover, :focus-visible, .is-open) .ao-ft__doodle { transform: rotate(-2deg) scale(1); }
+.cgf--m .ao-ft__doodle-arrow { display: none; }
+.cgf--m .cgf-bar { margin: 0 calc(19 * var(--u)); font-size: 11px; }
+.cgf--m .cgf-wm, .cgf--m .cgf-wm::after { font-size: calc(30 * var(--u)); }
+.cgf--m .cgf-wm::after { background-size: calc(202 * var(--u)) calc(86 * var(--u)), auto; }
+
+/* touch screens have no hover: the pattern spot sweeps across the whole wordmark every 5 seconds */
+@keyframes cgf-wm-sweep {
+  0% { --wx: -25%; opacity: 0; }
+  6% { opacity: 1; }
+  40% { opacity: 1; }
+  46% { --wx: 125%; opacity: 0; }
+  100% { --wx: 125%; opacity: 0; }
+}
+@media (hover: none) {
+  .cgf-wm::after { --wy: 50%; animation: cgf-wm-sweep 5s ease-in-out 1s infinite; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cgf-wm::after { animation: none; transition: none; }
+  .cgf .ao-ft__doodle, .cgf .ao-ft__doodle-arrow { transition: none; }
+}

@@ -59,6 +59,7 @@ export const motionConfig = {
   connectFields: true, // K3 Connect: form lines draw in; the focused field's line and label turn gold
   connectSend: true, // K4 Connect: Send Message fills with gold from the reading side on hover
   subsInfinity: true, // I2 Subsidiaries: the 8 companies travel along one big infinity line while the block holds still on scroll; the one at the crossing shows its name + note (lib/fx/subs-infinity.js). false = I1 deck grid
+  footerStyle: "ao" as "figma" | "ao", // U1 footer: "ao" = the Ammar Omar footer (FOOTER-SPEC.md / footer-kit) with Connected Group content, desktop + phone (components/CgFooter.tsx, app/cg-footer.css, lib/fx/cg-footer.js); turns off the old footer effects below. "figma" = the Figma footer + H5/F1-F6/T1/T2/H2/F3
   heroFrames: "restored" as "old" | "restored", // F1 hero scroll frames: "restored" = Yousef's sharper d-restored set at 1920x1080 (public/hero-seq/r, 8.8 MB), "old" = public/hero-seq/d 1600x900 (5.6 MB). Desktop + mobile
   cursorStyle: "logo" as "arrow" | "logo", // C6 custom cursor shape: "logo" = left half of the AO mark (Λ, gold, tip is the click point), "arrow" = E5 small dark arrow
   subsLineColor: true, // I3 Subsidiaries infinity line: thicker (3px), line + the one-line note take the brand colour of the company at the crossing (SUB_COLORS in components/SubsidiariesDeck.tsx), desktop. false = thin gold line, gold note
