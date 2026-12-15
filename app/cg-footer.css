@@ -39,7 +39,7 @@ html[dir="rtl"] .cgf :is(.ao-ft__left, .ao-ft__col) { direction: rtl; }
   display: flex;
   align-items: center;
   gap: calc(18 * var(--u));
-  font: 800 calc(46 * var(--u)) / 1.1 var(--f-alexandria), sans-serif;
+  font: 800 calc(52 * var(--u)) / 1.1 var(--f-alexandria), sans-serif; /* spec: 52, same as AMMAR OMAR */
   letter-spacing: -0.03em;
   color: #000;
   white-space: nowrap;
@@ -195,7 +195,7 @@ html[dir="rtl"] .cgf .ao-ft__tag { letter-spacing: 0; }
   text-align: center;
   white-space: nowrap;
   direction: ltr;
-  font: 800 calc(112 * var(--u)) / 0.82 var(--f-alexandria), sans-serif;
+  font: 800 calc(117 * var(--u)) / 0.82 var(--f-alexandria), sans-serif; /* spec 158 is for AMMAR OMAR (10 letters); CONNECTED GROUP (15) at 117 spans the same width */
   letter-spacing: -0.035em;
   color: rgba(176, 155, 120, 0.2);
   padding: calc(10 * var(--u)) 0 calc(18 * var(--u));
@@ -234,7 +234,7 @@ html[dir="rtl"] .cgf .ao-ft__tag { letter-spacing: 0; }
 /* ---- phone view ---- */
 .cgf--m .ao-ft__in { max-width: none; margin: 0 calc(19 * var(--u)); border-top: 0; padding: calc(20 * var(--u)) 0 calc(40 * var(--u)); gap: calc(20 * var(--u)); }
 .cgf--m .ao-ft__left { width: calc(130 * var(--u)); flex: none; }
-.cgf--m .ao-ft__brand { flex-direction: column; align-items: flex-start; gap: calc(8 * var(--u)); font-size: calc(17 * var(--u)); white-space: normal; }
+.cgf--m .ao-ft__brand { flex-direction: column; align-items: flex-start; gap: calc(8 * var(--u)); font-size: calc(12.4 * var(--u)); white-space: nowrap; } /* one line like AMMAR OMAR on ammaromar.com, same width (15 letters vs 10) */
 html[dir="rtl"] .cgf--m .ao-ft__brand { align-items: flex-start; }
 .cgf--m .ao-ft__mark { width: calc(40 * var(--u)); height: calc(21 * var(--u)); }
 .cgf--m .ao-ft__tag { font-size: max(10px, calc(9.5 * var(--u))); margin-top: calc(6 * var(--u)); letter-spacing: 0; }
@@ -242,8 +242,11 @@ html[dir="rtl"] .cgf--m .ao-ft__brand { align-items: flex-start; }
 .cgf--m .ao-ft__social :is(a, .ao-ft__soc) { width: calc(26 * var(--u)); height: calc(26 * var(--u)); padding: calc(6 * var(--u)); }
 .cgf--m .ao-ft__nav { gap: calc(10 * var(--u)); flex: 1; justify-content: flex-end; }
 .cgf--m .ao-ft__col { flex: 0 1 calc(96 * var(--u)); min-width: 0; gap: calc(4 * var(--u)); }
-.cgf--m .ao-ft__col h4 { white-space: normal; font-size: max(10px, calc(8.3 * var(--u))); padding-bottom: calc(6 * var(--u)); }
-.cgf--m .ao-ft__col a { font-size: max(10px, calc(8.3 * var(--u))); }
+/* phone columns where ammaromar.com puts them: Companies 121 wide, Support right after it */
+.cgf--m .ao-ft__col:first-child { flex: 0 0 calc(121 * var(--u)); }
+.cgf--m .ao-ft__col + .ao-ft__col { flex: 1 1 0; }
+.cgf--m .ao-ft__col h4 { white-space: normal; font-size: calc(8.3 * var(--u)); padding-bottom: calc(6 * var(--u)); }
+.cgf--m .ao-ft__col a { font-size: calc(8.3 * var(--u)); } /* ammaromar.com phone: 8.3u with no 10px floor */
 .cgf--m .ao-ft__doodle {
   top: auto; right: auto; bottom: calc(100% + 5px); inset-inline-end: 0;
   max-width: calc(200 * var(--u)); padding: 5px 10px 6px; font-size: 11px;
@@ -251,8 +254,8 @@ html[dir="rtl"] .cgf--m .ao-ft__brand { align-items: flex-start; }
 }
 .cgf--m .ao-ft__co:is(:hover, :focus-visible, .is-open) .ao-ft__doodle { transform: rotate(-2deg) scale(1); }
 .cgf--m .ao-ft__doodle-arrow { display: none; }
-.cgf--m .cgf-bar { margin: 0 calc(19 * var(--u)); font-size: 11px; }
-.cgf--m .cgf-wm, .cgf--m .cgf-wm::after { font-size: calc(30 * var(--u)); }
+.cgf--m .cgf-bar { margin: 0 calc(19 * var(--u)); font-size: calc(8.3 * var(--u)); }
+.cgf--m .cgf-wm, .cgf--m .cgf-wm::after { font-size: calc(30.3 * var(--u)); } /* spans the same width as AMMAR OMAR on the phone */
 .cgf--m .cgf-wm::after { background-size: calc(202 * var(--u)) calc(86 * var(--u)), auto; }
 
 /* touch screens have no hover: the pattern spot sweeps across the whole wordmark every 5 seconds */

@@ -688,6 +688,8 @@ html.mx-ps-off .mx-ps { display: none !important; }
   .mx-inf__line { fill: none; stroke: rgb(176, 155, 120); stroke-opacity: .55; stroke-width: 1.2; vector-effect: non-scaling-stroke; stroke-dasharray: 1; }
   /* I3 (subsLineColor): thicker line in the active company's colour, eases between colours */
   .mx-inf--c .mx-inf__line { stroke: var(--mx-inf-c, rgb(176, 155, 120)); stroke-opacity: .8; stroke-width: 3; stroke-linecap: round; transition: stroke .6s ease; }
+  /* closed line: non-scaling-stroke made the pathLength dash end short of the path (a gap on the upper-left loop); the stage scales evenly with --u, so a plain stroke is safe */
+  .mx-inf--c .mx-inf__line { vector-effect: none; stroke-width: 2.6; }
   .mx-inf--c .mx-inf__note { color: var(--mx-inf-c, rgb(150, 126, 88)); transition: color .6s ease; }
   .mx-inf__text { position: absolute; left: 0; right: 0; top: 0; text-align: center; pointer-events: none; }
   .mx-inf__name { margin: 0; font: 800 calc(46 * var(--u)) / 1.1 var(--f-montserrat, var(--f-inter)), sans-serif; text-transform: uppercase; letter-spacing: -.01em; color: rgb(42, 45, 52); }

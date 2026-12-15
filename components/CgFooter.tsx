@@ -37,7 +37,7 @@ export default function CgFooter({ lang, view }: { lang: Lang; view: "d" | "m" }
         <div className="ao-ft__in">
           <div className="ao-ft__left">
             <div className="ao-ft__brand">
-              <LogoMark uid={`cgf${view}`} className="ao-ft__mark" />
+              <LogoMark uid={`cgf${view}`} className="ao-ft__mark" tight />
               <span>{t("CONNECTED GROUP")}</span>
             </div>
             <p className="ao-ft__tag">{t("EVERYTHING CONNECTS, EVERYTHING EVOLVES!")}</p>
