@@ -79,7 +79,7 @@ export default function SiteShell({ children, lang, slug }: { children: ReactNod
     if (motionConfig.valuesOrbit && slug === "about") cleanups.push(mountValuesOrbit(root, { scroll: motionConfig.valuesOrbitScroll }), mountMOrbit(root));
     if (motionConfig.valuesLine) cleanups.push(mountValuesLine(root));
     if (motionConfig.vmSplit && (slug === "about" || slug === "home")) cleanups.push(mountVmSplit(root), mountMVm(root));
-    cleanups.push(mountMPolish(root, { parallax: motionConfig.parallax, threads: slug === "connect" && motionConfig.connectThreads, light: slug === "connect" && motionConfig.connectLight, glow: motionConfig.mConnectGlow, footer: !ao && motionConfig.footerFlow, wordmark: !ao && motionConfig.wordmark && motionConfig.wordmarkReveal }));
+    cleanups.push(mountMPolish(root, { parallax: motionConfig.parallax, founderSettle: motionConfig.mFounderSettle, threads: slug === "connect" && motionConfig.connectThreads, light: slug === "connect" && motionConfig.connectLight, glow: motionConfig.mConnectGlow, footer: !ao && motionConfig.footerFlow, wordmark: !ao && motionConfig.wordmark && motionConfig.wordmarkReveal }));
     if (motionConfig.progressBar) cleanups.push(mountProgress());
     if (motionConfig.cardLift) cleanups.push(mountCardLift(root));
     if (motionConfig.wordmark && !ao) cleanups.push(mountWordmark(root, { reveal: motionConfig.wordmarkReveal, spot: motionConfig.wordmarkSpot }));

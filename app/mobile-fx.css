@@ -249,3 +249,6 @@ html[dir="rtl"] .m-about2-artbox .m-about2-art { scale: none; }
 }
 .mx-l3-ready .m-about2--home .m-about2-artbox::after { display: none; } /* the 3D logo sits there instead */
 @media (prefers-reduced-motion: reduce) { .m-about2-artbox::after { animation: none; } }
+
+/* ===== N4 mFounderSettle: the founder photo never hangs past its band (lib/fx/m-polish.js) ===== */
+.m-founder--settle { overflow: hidden; }
