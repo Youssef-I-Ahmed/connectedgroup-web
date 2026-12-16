@@ -16,7 +16,7 @@ const L = {
     err: "حصلت مشكلة. من فضلك راسلنا مباشرة على", invalid: "من فضلك اكتب اسمك وبريد إلكتروني صحيح.",
   },
 };
-const FALLBACK = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "";
+const FALLBACK = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "connect@connected.group";
 
 // variant "desktop": transparent inputs laid over the Figma form (labels/lines come from the design).
 // variant "mobile": stacked form styled like the design.
@@ -32,6 +32,7 @@ export default function ContactForm({ lang, variant }: { lang: Lang; variant: "d
     setState("sending");
     try {
       const r = await fetch("/api/contact", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...data, lang }) });
+      if (r.status === 422) return setState("invalid");
       if (!r.ok) throw new Error(String(r.status));
       setState("ok");
       (e.target as HTMLFormElement).reset();
@@ -44,9 +45,9 @@ export default function ContactForm({ lang, variant }: { lang: Lang; variant: "d
     <label className={`cf-field cf-${name}`}>
       <span className="cf-label">{label}</span>
       {name === "message" ? (
-        <textarea name={name} rows={variant === "mobile" ? 3 : 1} aria-label={label} />
+        <textarea name={name} rows={variant === "mobile" ? 3 : 1} aria-label={label} maxLength={5000} />
       ) : (
-        <input name={name} type={type} autoComplete={auto} aria-label={label} required={name === "name" || name === "email"} />
+        <input name={name} type={type} autoComplete={auto} aria-label={label} maxLength={name === "phone" ? 60 : 200} required={name === "name" || name === "email"} />
       )}
     </label>
   );
