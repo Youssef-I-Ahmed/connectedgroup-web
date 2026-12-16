@@ -62,7 +62,7 @@ export default function SiteShell({ children, lang, slug }: { children: ReactNod
     if (motionConfig.typewriter) cleanups.push(mountTypewriter(root));
     cleanups.push(mountRefreshOnAppear(root));
     if (motionConfig.smoothScroll) cleanups.push(mountLenis());
-    if (motionConfig.touchScrollSync && desk) cleanups.push(mountTouchScrollSync()); // X4: sideways phones + tablets
+    if (motionConfig.touchScrollSync && motionConfig.heroVideo && desk && slug === "home") cleanups.push(mountTouchScrollSync());
     if (motionConfig.stickyNav) cleanups.push(mountStickyNav(root), mountMHeader(root));
     if (motionConfig.headingReveal && motionConfig.textFx === "off") cleanups.push(mountHeadingReveal(root));
     if (motionConfig.heroVideo && slug === "home") cleanups.push(mountHeroVideo(root));
@@ -92,7 +92,7 @@ export default function SiteShell({ children, lang, slug }: { children: ReactNod
     if (motionConfig.cursor) cleanups.push(mountCursor());
     if (motionConfig.subsDeck && !motionConfig.subsInfinity && slug === "subsidiaries") cleanups.push(mountDeck(root));
     return () => {
-      cleanups.forEach((c) => c && c());
+      cleanups.reverse().forEach((c) => c && c());
       root.classList.remove("mx-hover", "mx-appear");
     };
   }, [slug, lang, desk]);
