@@ -38,6 +38,7 @@ html.m-menu-open .m-header--over { position: sticky; }
 .m-hv-tint { position: absolute; inset: 0; opacity: 0; background: var(--m-vbg, rgb(176, 155, 120)); }
 .m-hv-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 22, 30, .55), rgba(20, 22, 30, .15) 55%, rgba(20, 22, 30, 0)); transition: opacity .6s ease; }
 .m-hv-on .m-hero:not(.is-dark) .m-hv-shade { opacity: 0; }
+.m-hv-on .m-hero.m-hv-reconstructed .m-hv-shade { opacity: 0; transition: none; }
 .m-hv-on .m-hero h1, .m-hv-on .m-hero p { transition: color .6s ease; }
 .m-hv-on .m-hero.is-dark h1 { color: #f4efe6; }
 .m-hv-on .m-hero.is-dark p { color: rgba(244, 239, 230, .8); }

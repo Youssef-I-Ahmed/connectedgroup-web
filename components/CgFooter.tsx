@@ -2,11 +2,11 @@ import type { Lang } from "@/lib/pages";
 import { tr, href } from "@/lib/i18n";
 import LogoMark from "./LogoMark";
 import { motionConfig } from "@/lib/motion-config";
-import { SUB_SLUGS, COMPANIES, NOTES } from "./SubsidiariesDeck";
+import { SUB_SLUGS, COMPANIES } from "./SubsidiariesDeck";
 
 // U1 unified footer (flag footerStyle "ao"): the Ammar Omar footer (Yousef's FOOTER-SPEC.md + footer-kit, 15 Dec)
 // with Connected Group content. Brand block left (A+O mark, name, tagline, round social icons), Companies + Support
-// right; hovering a company turns it bold in its colour and a hand-drawn badge shows its one-line note. Under it:
+// right; hovering or focusing a company turns it bold in its colour. Under it:
 // copyright + Back to top, then the big CONNECTED GROUP whose geometric pattern shows only under the pointer
 // (phones: it sweeps across every 5s). Styles: app/cg-footer.css; behaviour: lib/fx/cg-footer.js.
 // Company names + notes stay in English in both languages (as on ammaromar.com).
@@ -33,7 +33,7 @@ export default function CgFooter({ lang, view }: { lang: Lang; view: "d" | "m" }
   const year = 2026;
   const subs = href(lang, "/subsidiaries");
   return (
-    <div className={`cgf cgf--${view} cgf--reveal`} data-cgf="">
+    <div className={`cgf cgf--${view}`} data-cgf="">
       <footer className="ao-ft">
         <div className="ao-ft__in">
           <div className="ao-ft__left">
@@ -61,12 +61,6 @@ export default function CgFooter({ lang, view }: { lang: Lang; view: "d" | "m" }
               {COMPANIES.en.map((name, i) => (
                 <a key={name} className="ao-ft__co" data-co={SUB_SLUGS[i]} href={`${subs}#${SUB_SLUGS[i]}`}>
                   <span className="ao-ft__co-name" data-text={name}>{name}</span>
-                  <span className="ao-ft__doodle" dir="ltr">
-                    <span className="ao-ft__doodle-txt">{NOTES.en[i]}</span>
-                    <svg className="ao-ft__doodle-arrow" viewBox="0 0 40 24" aria-hidden="true">
-                      <path d="M2 18c8-1 16-5 22-11M24 7c-.5 3 0 5 .8 7M24 7c-3 .3-5 1.2-6.6 2.4" />
-                    </svg>
-                  </span>
                 </a>
               ))}
             </div>
