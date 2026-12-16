@@ -23,6 +23,11 @@ export const motionConfig = {
   logo3d: true, // L1 home: after the hero video ends on the logo, a real 3D logo (GLB, Three.js) takes over and travels into About, replacing the static art (lib/fx/logo-3d.js, desktop)
   logo3dHQ: true, // L2: 3D logo built in code (rounded bevels, deep grooves like the video) + soft studio light + perspective camera. false = L1 (GLB, room light, flat look)
   spacing: true, // tighter section gaps + footer band + softer justified text (app/fixes.css, .mx-sp)
+  safariEdges: true, // X1b Safari engine only (html.mx-wk): the centered page clips top/bottom with clip-path, because WebKit turns overflow-y: clip into clip on both sides and cut the nav logo + side backgrounds (MacBook/iPad). Chrome keeps overflow-y: clip untouched (lib/RootLayout.tsx, app/fixes.css). false = as before
+  stableVh: true, // X2 phones + tablets: hero pin length + 3D logo canvas use the height measured at load (re-measured only when the device turns), not innerHeight, which changes whenever the address bar slides; that was the sideways-phone vibration (lib/fx/gsap.js stableHeight). false = innerHeight as before
+  logo3dTouchTurn: "tilt" as "tilt" | "full", // T3 phones + tablets: "tilt" = the 3D logo turns ~55deg once as it leaves the picture and lands tilted inward (no full spin), "full" = full turn as on desktop (lib/fx/logo-3d.js)
+  pageFill: true, // X3 short pages on tall screens (iPad News/Careers): page background under the footer is the footer beige, not white (app/fixes.css). false = white
+  touchScrollSync: true, // X4 sideways phones + tablets (touch, desktop view): ScrollTrigger.normalizeScroll, so the pinned hero / frame video / 3D logo move in the same frame as the swipe instead of one frame behind (the vibration) (lib/fx/gsap.js). false = browser scrolls on its own as before
   fitScale: true, // S1 desktop stops scaling past --u-max (app/fixes.css); content centered, backgrounds full width
   grain: true, // G1 film grain over the solid colours, desktop (app/fixes.css)
   meshBg: true, // G2 soft mesh gradient on the flat bands, slow drift, desktop (app/fixes.css)
@@ -71,6 +76,7 @@ export const motionConfig = {
   mLogoMark: true, // N2 phone header logo = the full A+O mark (components/LogoMark.tsx). false = the Figma logo part, which shows only the O
   mSubsLineColor: true, // I3 same on portrait phones (lib/fx/m-subs.js, app/mobile-fx.css). false = thin gold line, gold note
   preloaderStyle: "line" as "split" | "curtain" | "portal" | "line", // P preloader + page transition look: "split" = A2/E4 dark diagonal halves, "curtain" = P1 beige curtain, mark fills with %, curved lift, next page name on transitions, "portal" = P2 the O opens into a hole that grows over the screen, "line" = P3 the mark is drawn by a gold line, a horizon line runs across and the screen splits top/bottom; page change closes the halves onto the line (components/Preloader.tsx)
+  preloaderSnappy: true, // P3b line preloader: the screen splits right as the line runs across (halves start at 0.2s, not 0.55s; line 0.45s; mark fades at once), and the heading effects wait 0.32s so they don't stall the split on slower laptops (components/Preloader.tsx, app/fixes.css). false = P3 timing ("the line stays alone a moment", Yousef 15 Dec)
   preloaderOnce: false, // P false = the preloader plays on every full page load (refresh / new visit); true = old behaviour, only the first load in a tab (components/Preloader.tsx)
   aboutArtEdge: "top" as "figma" | "clip" | "top", // A1 About hero 3D art at the section edge: "figma" = as before (hard cut a bit inside the next section), "clip" = cut exactly where the hero ends, "top" = whole art floats over the next section
   wordmarkSpot: "dark" as "gold" | "dark", // F3 pointer light on the big wordmark: "gold" = H2 as before, "dark" = letters darken under the pointer
