@@ -239,7 +239,7 @@ export default function MobileView({ slug, lang }: { slug: Slug; lang: Lang }) {
             </div>
             <div className="m-cols">
               <div>
-                <h4>{t("Companies")}</h4>
+                <h4>{t("Subsidiaries")}</h4>
                 <ul>{COMPANIES.map((c) => <li key={c}>{t(c)}</li>)}</ul>
               </div>
               <div>

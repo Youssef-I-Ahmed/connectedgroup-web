@@ -57,7 +57,7 @@ export default function CgFooter({ lang, view }: { lang: Lang; view: "d" | "m" }
           </div>
           <nav className="ao-ft__nav" aria-label={lang === "ar" ? "روابط الفوتر" : "Footer"}>
             <div className="ao-ft__col">
-              <h4>{t("Companies")}</h4>
+              <h4>{t("Subsidiaries")}</h4>
               {COMPANIES.en.map((name, i) => (
                 <a key={name} className="ao-ft__co" data-co={SUB_SLUGS[i]} href={`${subs}#${SUB_SLUGS[i]}`}>
                   <span className="ao-ft__co-name" data-text={name}>{name}</span>
