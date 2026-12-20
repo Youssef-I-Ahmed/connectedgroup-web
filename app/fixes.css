@@ -348,6 +348,11 @@ html.mx-ps-off .mx-ps { display: none !important; }
   .mx-arrow--gold img { display: block; width: 38px; height: 38px; transform-origin: 4.4px 3.7px; transition: scale .25s cubic-bezier(.2, .8, .2, 1), filter .25s ease;
     filter: drop-shadow(0 1px 1px rgba(42, 45, 52, .55)); user-select: none; }
   .mx-arrow--gold.is-link img { scale: 1.2; filter: drop-shadow(0 1px 1px rgba(42, 45, 52, .55)) brightness(1.12); }
+  /* C8 mark cursor: tip of the striped leg (3.9, 2.3 in the 40px image) is the click point; the image keeps its own glow */
+  .mx-arrow--mark { margin: -2.3px 0 0 -3.9px; transform-origin: 3.9px 2.3px; }
+  .mx-arrow--mark img { display: block; width: 40px; height: 36px; transform-origin: 3.9px 2.3px; transition: scale .25s cubic-bezier(.2, .8, .2, 1), filter .25s ease;
+    filter: drop-shadow(0 1px 1px rgba(42, 45, 52, .45)); user-select: none; }
+  .mx-arrow--mark.is-link img { scale: 1.2; filter: drop-shadow(0 1px 1px rgba(42, 45, 52, .45)) brightness(1.12); }
 }
 
 /* ===== I1 Subsidiaries deck (flag subsDeck, components/SubsidiariesDeck.tsx + lib/fx/deck.js). Desktop only.
