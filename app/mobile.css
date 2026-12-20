@@ -67,7 +67,7 @@ html[lang="ar"] .view-mobile, html[lang="ar"] .view-mobile * { font-family: var(
 .m-menu.is-open { opacity: 1; visibility: visible; }
 .m-menu li { border-bottom: 1px solid rgba(176,155,120,.35); opacity: 0; translate: 0 calc(12 * var(--m)); transition: opacity .4s, translate .4s; transition-delay: calc(var(--i) * 45ms); }
 .m-menu.is-open li { opacity: 1; translate: 0 0; }
-.m-menu li a { display: block; padding: calc(16 * var(--m)) 0; font-weight: 800; font-size: calc(26 * var(--m)); text-transform: uppercase; letter-spacing: -0.01em; }
+.m-menu li a { display: block; padding: calc(14 * var(--m)) 0; font-weight: 800; font-size: calc(22 * var(--m)); text-transform: uppercase; letter-spacing: -0.01em; }
 .m-menu li a[aria-current] { color: var(--gold); }
 .m-menu-lang { align-self: flex-start; padding: calc(10 * var(--m)) calc(20 * var(--m)); border-radius: 999px; background: var(--gold); color: #fff !important; font-weight: 500; font-size: calc(15 * var(--m)); }
 html.m-menu-open { overflow: hidden; }
@@ -144,8 +144,8 @@ html[dir="rtl"] .m-about2-art { scale: -1 1; }
 .cf--mobile .cf-field:focus-within { border-bottom-color: var(--gold); }
 .cf--mobile .cf-label { font-weight: 500; font-size: calc(13 * var(--m)); color: #000; }
 .cf--mobile input, .cf--mobile textarea { font-size: 16px; padding: calc(6 * var(--m)) 0; }
-.cf--mobile .cf-send { justify-self: end; margin-top: calc(6 * var(--m)); border: 0; cursor: pointer; padding: calc(13 * var(--m)) calc(30 * var(--m)); border-radius: calc(7 * var(--m));
-  background: var(--ink); color: #fff; font: 500 calc(16 * var(--m)) var(--f-poppins), sans-serif; }
+.cf--mobile .cf-send { justify-self: end; margin-top: calc(6 * var(--m)); border: 0; cursor: pointer; padding: calc(9 * var(--m)) calc(20 * var(--m)); border-radius: calc(6 * var(--m));
+  background: var(--ink); color: #fff; font: 500 calc(14 * var(--m)) var(--f-poppins), sans-serif; }
 
 /* footer */
 .m-footer { border-top: 1px solid rgba(0,0,0,.12); margin: 0 calc(20 * var(--m)); padding: calc(36 * var(--m)) 0 calc(48 * var(--m)); }
