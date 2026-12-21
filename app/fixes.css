@@ -886,3 +886,11 @@ html.mxf-pageFill, html.mxf-pageFill body { background: rgb(241, 237, 228); }
   .view-desktop .cg-home .n-3-165 { display: inline-grid; min-height: 40px; padding-inline: 14px; }
   .view-desktop .cg-home .n-3-166 { font-size: max(11px, calc(14.12 * var(--u))); }
 }
+
+/* ===== S3 active tab (flag navActive). Same line as ammaromar.com: 1.5px, the text's colour, 2px under the word. ===== */
+.mxf-navActive .view-desktop a[aria-current="page"] > .tx,
+.mxf-navActive .mx-navpill > a[aria-current="page"] > .tx { position: relative; width: fit-content; white-space: nowrap; } /* nowrap drops the trailing space some labels carry, so the line is as long as the word */
+.mxf-navActive .view-desktop a[aria-current="page"] > .tx::after,
+.mxf-navActive .mx-navpill > a[aria-current="page"] > .tx::after {
+  content: ""; position: absolute; inset-inline: 0; bottom: -2px; height: 1.5px; background: currentColor;
+}

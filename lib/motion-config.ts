@@ -7,6 +7,8 @@ export const motionConfig = {
   typewriter: true, // headings typed out with caret (Figma Typewriter code behavior)
   // site UI not in the design
   langSwitch: true, // small EN / عربي link in the nav
+  langFull: true, // S2 the Arabic button says "العربية" on every view, as on ammaromar.com (components/SiteShell.tsx, components/mobile/MobileView.tsx). false = "عربي"
+  navActive: true, // S3 desktop nav: the current page's tab has a 1.5px line under it, as on ammaromar.com (lib/pages.ts sets aria-current, app/fixes.css draws it). The phone menu already shows it in gold
   // polish layer (not in Figma)
   smoothScroll: true, // E1 Lenis inertial wheel scroll (lib/fx/lenis.js)
   stickyNav: true, // E2 nav pill stays on screen, hides on scroll down (lib/fx/sticky-nav.js)
