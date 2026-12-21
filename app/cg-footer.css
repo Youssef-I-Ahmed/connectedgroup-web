@@ -181,6 +181,27 @@ html[dir="rtl"] .cgf .ao-ft__tag { letter-spacing: 0; }
   .cgf--d .ao-ft__col :is(a, h4), .cgf--d .cgf-bar { font-size: max(12px, calc(14.9 * var(--u))); }
 }
 
+/* ---- U2 (flag footerTopFlow): top row at Connected Flow's sizes. Desktop view only, phones untouched.
+   CF .footer-inner: max-width 1177px; display grid; grid-template-columns minmax(0,1fr) 268px 55px (no gap).
+   CF draws it in px, so it doesn't shrink on short laptop screens the way --u does; under 1280 wide it scales with the width. ---- */
+@media (min-width: 661px) {
+  .cgf--d.cgf--flow .ao-ft { --u: min(1px, calc(var(--vw, 100vw) / 1280)); }
+  .cgf--d.cgf--flow .ao-ft__in {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) calc(268 * var(--u)) calc(55 * var(--u));
+    gap: 0;
+  }
+  .cgf--d.cgf--flow .ao-ft__nav { display: contents; }
+  /* each block hugs its column's start edge, so Arabic (text right-aligned inside) sits where English does */
+  .cgf--d.cgf--flow :is(.ao-ft__left, .ao-ft__col) { justify-self: start; }
+  .cgf--d.cgf--flow .ao-ft__col { min-width: 0; padding-top: calc(7 * var(--u)); }
+  .cgf--d.cgf--flow .ao-ft__col h4 { padding-bottom: calc(12 * var(--u)); }
+  /* vertical rhythm measured on CF at 1536 wide: brand caps 33.6px, tagline centre 83px, icons centre 164px, heading 18px, first link 58px from the top */
+  .cgf--d.cgf--flow .ao-ft__brand { font-size: calc(49 * var(--u)); }
+  .cgf--d.cgf--flow .ao-ft__tag { margin-top: calc(15 * var(--u)); }
+  .cgf--d.cgf--flow .ao-ft__social { margin-top: calc(40 * var(--u)); }
+}
+
 @media (max-width: 660px) {
   .cgf--d .ao-ft__in { flex-direction: column; }
   .cgf--d .ao-ft__brand { white-space: normal; }
