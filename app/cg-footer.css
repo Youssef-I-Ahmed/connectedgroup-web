@@ -277,3 +277,25 @@ html[dir="rtl"] .cgf--m .ao-ft__brand { align-items: flex-start; }
 @media (prefers-reduced-motion: reduce) {
   .cgf-wm--sheen::after { animation: none; }
 }
+
+/* ---- U3 footer reveal (flags footerReveal / mFooterReveal), from ammaromar.com: the footer sits still at the bottom
+   of the screen, under the page; the page slides up off it with rounded bottom corners and a soft shadow.
+   The last block is <main> in both views (on desktop home GSAP wraps it in .pin-spacer). Its overflow is clip, not
+   hidden: hidden would break the sticky sections inside. ---- */
+@media (min-height: 560px) {
+  :is(.mxf-footerReveal .view-desktop, .mxf-mFooterReveal .view-mobile):has(> .cgf:not(.cgf--tall)) > :is(main, .pin-spacer) {
+    position: relative;
+    z-index: 1;
+  }
+  :is(.mxf-footerReveal .view-desktop, .mxf-mFooterReveal .view-mobile):has(> .cgf:not(.cgf--tall)) main {
+    background-color: rgb(241, 237, 228);
+    border-radius: 0 0 28px 28px;
+    box-shadow: 0 30px 50px -20px rgba(60, 45, 25, 0.22);
+    overflow: clip;
+  }
+  :is(.mxf-footerReveal .cgf--d, .mxf-mFooterReveal .cgf--m):not(.cgf--tall) {
+    position: sticky;
+    bottom: 0;
+    z-index: 0;
+  }
+}
