@@ -33,7 +33,7 @@ export default function CgFooter({ lang, view }: { lang: Lang; view: "d" | "m" }
   const year = 2026;
   const subs = href(lang, "/subsidiaries");
   return (
-    <div className={`cgf cgf--${view}`} data-cgf="">
+    <div className={`cgf cgf--${view}${motionConfig.footerTopFlow ? " cgf--flow" : ""}`} data-cgf="">
       <footer className="ao-ft">
         <div className="ao-ft__in">
           <div className="ao-ft__left">
