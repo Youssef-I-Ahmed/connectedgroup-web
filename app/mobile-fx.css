@@ -250,8 +250,15 @@ html[dir="rtl"] .m-about2-artbox .m-about2-art { scale: none; }
   36% { --mx-msx: 1.4; }
   100% { --mx-msx: 1.4; }
 }
+/* S5 (flag mHoverLoop): the same 1.8s run, every 8s */
+.mxf-mHoverLoop .m-about2-artbox::after { animation: mx-msheen-8 8s 0.9s infinite; }
+@keyframes mx-msheen-8 {
+  0% { --mx-msx: -0.4; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  22.5% { --mx-msx: 1.4; }
+  100% { --mx-msx: 1.4; }
+}
 .mx-l3-ready .m-about2--home .m-about2-artbox::after { display: none; } /* the 3D logo sits there instead */
-@media (prefers-reduced-motion: reduce) { .m-about2-artbox::after { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .m-about2-artbox.m-about2-artbox::after, .mxf-mHoverLoop .m-about2-artbox::after { animation: none; } }
 
 /* ===== N4 mFounderSettle: the founder photo never hangs past its band (lib/fx/m-polish.js) ===== */
 .m-founder--settle { overflow: hidden; }

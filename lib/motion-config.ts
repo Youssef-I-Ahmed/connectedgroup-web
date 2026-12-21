@@ -7,6 +7,10 @@ export const motionConfig = {
   typewriter: true, // headings typed out with caret (Figma Typewriter code behavior)
   // site UI not in the design
   langSwitch: true, // small EN / عربي link in the nav
+  langFull: true, // S2 the Arabic button says "العربية" on every view, as on ammaromar.com (components/SiteShell.tsx, components/mobile/MobileView.tsx). false = "عربي"
+  navActive: true, // S3 desktop nav: the current page's tab has a 1.5px line under it, as on ammaromar.com (lib/pages.ts sets aria-current, app/fixes.css draws it). The phone menu already shows it in gold
+  navLogoUnify: true, // S4 desktop nav logo: the visible mark is 77 wide, 30 from the edge, 40 from the top on every page, and the nav pill is centered on About too; Figma had the mark 76 wide and 2.5 further in on Home, Subsidiaries, Careers and News (app/fixes.css)
+  mHoverLoop: true, // S5 phones: what hover plays on desktop plays by itself every 8s: wordmark light, footer company colours, About art light (app/cg-footer.css, app/mobile-fx.css). false = 5s, and no company colours
   // polish layer (not in Figma)
   smoothScroll: true, // E1 Lenis inertial wheel scroll (lib/fx/lenis.js)
   stickyNav: true, // E2 nav pill stays on screen, hides on scroll down (lib/fx/sticky-nav.js)

@@ -45,8 +45,16 @@ const homeHtml = (() => {
   return motionConfig.homeAboutDesktop ? homeWithAboutSection(h) : h;
 })();
 
+// S3 (flag navActive): mark the current page's link in the nav pill (the first six links of every page).
+function withCurrent(html: string, slug: Slug): string {
+  if (!motionConfig.navActive) return html;
+  const path = slug === "home" ? "/" : `/${slug}`;
+  return html.replace(new RegExp(`(<a class="[^"]*" href="${path}")( data-link data-i18n="(?:Home|About|Subsidiaries|Careers|News|Connect)")`, "i"), '$1 aria-current="page"$2');
+}
+
 export function getPage(slug: Slug, lang: Lang): PageData {
-  const p = slug === "home" ? { ...data.home, html: homeHtml } : data[slug];
+  const src = slug === "home" ? { ...data.home, html: homeHtml } : data[slug];
+  const p = { ...src, html: withCurrent(src.html, slug) };
   if (lang === "en") {
     const html = p.html.replace(
       /data-i18n="([^"]*)"><span class="tx">([\s\S]*?)<\/span>/g,

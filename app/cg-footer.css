@@ -299,3 +299,37 @@ html[dir="rtl"] .cgf--m .ao-ft__brand { align-items: flex-start; }
     z-index: 0;
   }
 }
+
+/* ---- S5 phones, every 8s (flag mHoverLoop): no hover there, so the desktop hover effects play by themselves.
+   The wordmark light takes the same ~3s as before and then rests longer; the company names then light up one after
+   another in their own colours. ---- */
+@keyframes cgf-wm-sweep-8 {
+  0% { --wx: -25%; opacity: 0; }
+  4% { opacity: 1; }
+  25% { opacity: 1; }
+  29% { --wx: 125%; opacity: 0; }
+  100% { --wx: 125%; opacity: 0; }
+}
+@keyframes cgf-wm-sheen-pass-8 {
+  0% { background-position: -3em 0; opacity: 0; }
+  3% { opacity: 1; }
+  34.5% { opacity: 1; }
+  37.5% { background-position: calc(100% + 3em) 0; opacity: 0; }
+  100% { background-position: calc(100% + 3em) 0; opacity: 0; }
+}
+@keyframes cgf-co-pass {
+  0%, 9%, 100% { color: rgba(0, 0, 0, 0.55); font-weight: 500; }
+  2%, 7% { color: var(--c); font-weight: 800; }
+}
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  .mxf-mHoverLoop .cgf-wm:not(.cgf-wm--sheen)::after { animation: cgf-wm-sweep-8 8s ease-in-out 1s infinite; }
+  .mxf-mHoverLoop .cgf-wm--sheen::after { animation: cgf-wm-sheen-pass-8 8s linear 1s infinite; }
+  .mxf-mHoverLoop .ao-ft__co-name { animation: cgf-co-pass 8s ease calc(4.2s + var(--i, 0) * 0.45s) infinite; }
+  .ao-ft__co:nth-of-type(2) { --i: 1; }
+  .ao-ft__co:nth-of-type(3) { --i: 2; }
+  .ao-ft__co:nth-of-type(4) { --i: 3; }
+  .ao-ft__co:nth-of-type(5) { --i: 4; }
+  .ao-ft__co:nth-of-type(6) { --i: 5; }
+  .ao-ft__co:nth-of-type(7) { --i: 6; }
+  .ao-ft__co:nth-of-type(8) { --i: 7; }
+}

@@ -101,7 +101,7 @@ export default function MobileView({ slug, lang }: { slug: Slug; lang: Lang }) {
         <MobileMenu
           items={NAV.map(([label, p, s]) => ({ href: h(p), label: t(label), active: s === slug }))}
           langHref={href(other, path)}
-          langLabel={other === "ar" ? "عربي" : "English"}
+          langLabel={other === "ar" ? (motionConfig.langFull ? "العربية" : "عربي") : "English"}
           langCode={other}
           menuLabel={lang === "ar" ? "القائمة" : "Menu"}
         />

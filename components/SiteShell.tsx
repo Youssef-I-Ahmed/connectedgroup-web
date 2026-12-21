@@ -105,7 +105,7 @@ export default function SiteShell({ children, lang, slug }: { children: ReactNod
       {children}
       {motionConfig.langSwitch && (
         <a className="mx-lang" href={href} hrefLang={other} lang={other}>
-          {other === "ar" ? "عربي" : "EN"}
+          {other === "ar" ? (motionConfig.langFull ? "العربية" : "عربي") : "EN"}
         </a>
       )}
     </>
