@@ -201,9 +201,9 @@ html[dir="rtl"] .cgf--m .ao-ft__brand { align-items: flex-start; }
 /* phone columns where ammaromar.com puts them: Companies 121 wide, Support right after it */
 .cgf--m .ao-ft__col:first-child { flex: 0 0 calc(121 * var(--u)); }
 .cgf--m .ao-ft__col + .ao-ft__col { flex: 1 1 0; }
-.cgf--m .ao-ft__col h4 { white-space: normal; font-size: calc(8.3 * var(--u)); padding-bottom: calc(6 * var(--u)); }
-.cgf--m .ao-ft__col a { font-size: calc(8.3 * var(--u)); } /* ammaromar.com phone: 8.3u with no 10px floor */
-.cgf--m .cgf-bar { margin: 0 calc(19 * var(--u)); font-size: calc(8.3 * var(--u)); }
+.cgf--m .ao-ft__col h4 { white-space: normal; font-size: max(10px, calc(8.3 * var(--u))); padding-bottom: calc(6 * var(--u)); }
+.cgf--m .ao-ft__col a { font-size: max(10px, calc(8.3 * var(--u))); } /* same as ammaromar.com's phone footer: 8.3u, never under 10px */
+.cgf--m .cgf-bar { margin: 0 calc(19 * var(--u)); font-size: 11px; } /* as on ammaromar.com */
 .cgf--m .cgf-wm, .cgf--m .cgf-wm::after { font-size: calc(30.3 * var(--u)); } /* spans the same width as AMMAR OMAR on the phone */
 .cgf--m .cgf-wm::after { background-size: calc(202 * var(--u)) calc(86 * var(--u)), auto; }
 
