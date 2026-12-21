@@ -166,6 +166,11 @@ html[dir="rtl"] .mx-hv-tint { scale: -1 1; } /* keep the clear window on the (un
   background: linear-gradient(transparent, rgb(200, 178, 149)); opacity: var(--l3-seam, 0);
 }
 .mx-l3-took .cg-home .mx-ha .n-8-3073 { visibility: hidden; }
+/* In a window taller than the hero (half-screen browser, upright tablet) About is already on screen while the hero is
+   pinned, so its static art showed as a second logo under the video. Once the 3D logo is loaded it is the only one;
+   if it can't load, the class never comes and the art stays. */
+.cg-home .mx-ha .n-8-3073 { transition: opacity .4s ease; }
+.mx-l3-ready .cg-home .mx-ha .n-8-3073 { opacity: 0; }
 
 /* ===== G1 Film grain (flag grain). Desktop only. Static noise over every solid colour, no motion. ===== */
 @media (min-width: 744px), (orientation: landscape) and (min-width: 520px) {
