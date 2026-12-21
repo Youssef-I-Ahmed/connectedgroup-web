@@ -22,6 +22,7 @@ const flagClasses = [
   `mxm-${motionConfig.textFx}`,
   `mxa-${motionConfig.aboutArtEdge}`,
   `mxp-${motionConfig.preloaderStyle}`,
+  `mxn-${motionConfig.navActiveStyle}`,
 ].join(" ");
 
 export default function RootLayout({ children, lang }: { children: ReactNode; lang: "en" | "ar" }) {

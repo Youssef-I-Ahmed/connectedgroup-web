@@ -895,9 +895,26 @@ html.mxf-pageFill, html.mxf-pageFill body { background: rgb(241, 237, 228); }
 /* ===== S3 active tab (flag navActive). Same line as ammaromar.com: 1.5px, the text's colour, 2px under the word. ===== */
 .mxf-navActive .view-desktop a[aria-current="page"] > .tx,
 .mxf-navActive .mx-navpill > a[aria-current="page"] > .tx { position: relative; width: fit-content; white-space: nowrap; } /* nowrap drops the trailing space some labels carry, so the line is as long as the word */
-.mxf-navActive .view-desktop a[aria-current="page"] > .tx::after,
-.mxf-navActive .mx-navpill > a[aria-current="page"] > .tx::after {
+.mxf-navActive.mxn-line .view-desktop a[aria-current="page"] > .tx::after,
+.mxf-navActive.mxn-line .mx-navpill > a[aria-current="page"] > .tx::after {
   content: ""; position: absolute; inset-inline: 0; bottom: -2px; height: 1.5px; background: currentColor;
+}
+
+/* ===== S6 active tab, "softGold" (navActiveStyle): a tinted pill behind the word, 33 high with 14 each side. It is drawn on ::before, so the
+   word and the other tabs keep their place, and it scales with the link on hover. ===== */
+.mxf-navActive.mxn-softGold .view-desktop a[aria-current="page"] > .tx,
+.mxf-navActive.mxn-softGold .mx-navpill > a[aria-current="page"] > .tx { isolation: isolate; }
+.mxf-navActive.mxn-softGold .view-desktop a[aria-current="page"] > .tx::before,
+.mxf-navActive.mxn-softGold .mx-navpill > a[aria-current="page"] > .tx::before {
+  content: ""; position: absolute; z-index: -1; inset: calc(-9 * var(--u)) calc(-14 * var(--u)); border-radius: 999px;
+  background: rgba(176, 155, 120, .38); transition: background-color .3s;
+}
+/* over the home hero and on About's gold it needs a lighter tint to show, until the pill gets its own solid backdrop */
+.mxf-navActive.mxn-softGold :is(.view-desktop, .mx-navhost:not(.is-solid)) .n-3-46 > a[aria-current="page"] > .tx::before { background: rgba(214, 190, 140, .6); }
+.mxf-navActive.mxn-softGold :is(.view-desktop, .mx-navhost:not(.is-solid)) .n-22-12807 > a[aria-current="page"] > .tx::before { background: rgba(241, 226, 194, .5); }
+@media (any-pointer: coarse) { /* the touch nav sets its tabs closer: the tint fills the tab's own padding and stops there */
+  .mxf-navActive.mxn-softGold .mx-navpill > a[aria-current="page"] > .tx::before { inset-inline: calc(-1 * clamp(5px, 1cqw, 14px)); }
+  .mxf-navActive.mxn-softGold .mx-navhost.mx-navhost .mx-navpill > a[aria-current="page"] > .tx::before { background: rgba(176, 155, 120, .38); } /* the touch pill is always light */
 }
 
 /* ===== S4 nav logo (flag navLogoUnify). About + Connect already have the mark at 77 wide, 30 from the edge, 40 from the top;
