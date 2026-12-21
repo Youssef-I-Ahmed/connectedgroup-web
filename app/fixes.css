@@ -894,3 +894,17 @@ html.mxf-pageFill, html.mxf-pageFill body { background: rgb(241, 237, 228); }
 .mxf-navActive .mx-navpill > a[aria-current="page"] > .tx::after {
   content: ""; position: absolute; inset-inline: 0; bottom: -2px; height: 1.5px; background: currentColor;
 }
+
+/* ===== S4 nav logo (flag navLogoUnify). About + Connect already have the mark at 77 wide, 30 from the edge, 40 from the top;
+   the other four pages carry it inside an 83 x 43 box, so it sat 2.5 further in (4.6 in Arabic) and a touch smaller. ===== */
+@media (min-width: 744px), (orientation: landscape) and (min-width: 520px) {
+  .mxf-navLogoUnify .view-desktop :is(.n-3-22, .n-42-13090, .n-22-12890, .n-22-12925) {
+    --ly: .2; transform-origin: 0 0; transform: translate(calc(-2.55 * var(--u)), calc(var(--ly) * var(--u))) scale(1.0145);
+  }
+  .mxf-navLogoUnify .view-desktop .n-22-12925 { --ly: 2.2; }
+  html[dir="rtl"].mxf-navLogoUnify .view-desktop :is(.n-3-22, .n-42-13090, .n-22-12890, .n-22-12925) {
+    transform-origin: 100% 0; transform: translate(calc(4.6 * var(--u)), calc(var(--ly) * var(--u))) scale(1.0145);
+  }
+}
+/* the About page drew the nav pill 7 units off; every other page centers it. :where keeps this under the touch-screen nav rule above */
+:where(.mxf-navLogoUnify) .n-22-12807 { inset-inline-start: calc(345 * var(--u)); }
