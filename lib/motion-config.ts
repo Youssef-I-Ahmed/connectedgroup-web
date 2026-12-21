@@ -10,6 +10,7 @@ export const motionConfig = {
   langFull: true, // S2 the Arabic button says "العربية" on every view, as on ammaromar.com (components/SiteShell.tsx, components/mobile/MobileView.tsx). false = "عربي"
   navActive: true, // S3 desktop nav: the current page's tab has a 1.5px line under it, as on ammaromar.com (lib/pages.ts sets aria-current, app/fixes.css draws it). The phone menu already shows it in gold
   navActiveStyle: "softGold" as "softGold" | "line", // S6 what marks the current tab on desktop: "softGold" = a soft tinted pill behind the word (Yousef's pick, the standard for all sites), "line" = the 1.5px line (app/fixes.css). Hover keeps its scale either way
+  navHideFrom: "top" as "top" | "hero", // S7 desktop nav leaves on scroll down and is back on any scroll up; "top" = from 140px, as on ammaromar.com, "hero" = only after 60% of the first screen (lib/fx/sticky-nav.js)
   navLogoUnify: true, // S4 desktop nav logo: the visible mark is 77 wide, 30 from the edge, 40 from the top on every page, and the nav pill is centered on About too; Figma had the mark 76 wide and 2.5 further in on Home, Subsidiaries, Careers and News (app/fixes.css)
   mHoverLoop: true, // S5 phones: what hover plays on desktop plays by itself every 8s: wordmark light, footer company colours, About art light (app/cg-footer.css, app/mobile-fx.css). false = 5s, and no company colours
   // polish layer (not in Figma)
