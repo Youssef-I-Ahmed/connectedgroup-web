@@ -920,13 +920,29 @@ html.mxf-pageFill, html.mxf-pageFill body { background: rgb(241, 237, 228); }
 /* ===== S4 nav logo (flag navLogoUnify). About + Connect already have the mark at 77 wide, 30 from the edge, 40 from the top;
    the other four pages carry it inside an 83 x 43 box, so it sat 2.5 further in (4.6 in Arabic) and a touch smaller. ===== */
 @media (min-width: 744px), (orientation: landscape) and (min-width: 520px) {
-  .mxf-navLogoUnify .view-desktop :is(.n-3-22, .n-42-13090, .n-22-12890, .n-22-12925) {
+  .mxf-navLogoUnify :is(.view-desktop, .mx-navhost) :is(.n-3-22, .n-42-13090, .n-22-12890, .n-22-12925) {
     --ly: .2; transform-origin: 0 0; transform: translate(calc(-2.55 * var(--u)), calc(var(--ly) * var(--u))) scale(1.0145);
   }
-  .mxf-navLogoUnify .view-desktop .n-22-12925 { --ly: 2.2; }
-  html[dir="rtl"].mxf-navLogoUnify .view-desktop :is(.n-3-22, .n-42-13090, .n-22-12890, .n-22-12925) {
+  .mxf-navLogoUnify :is(.view-desktop, .mx-navhost) .n-22-12925 { --ly: 2.2; }
+  html[dir="rtl"].mxf-navLogoUnify :is(.view-desktop, .mx-navhost) :is(.n-3-22, .n-42-13090, .n-22-12890, .n-22-12925) {
     transform-origin: 100% 0; transform: translate(calc(4.6 * var(--u)), calc(var(--ly) * var(--u))) scale(1.0145);
   }
 }
 /* the About page drew the nav pill 7 units off; every other page centers it. :where keeps this under the touch-screen nav rule above */
 :where(.mxf-navLogoUnify) .n-22-12807 { inset-inline-start: calc(345 * var(--u)); }
+
+/* ===== S8 the logo hides and comes back with the nav (flag navLogoMoves, lib/fx/home-link.js puts it in .mx-navlogo inside the
+   sticky header). Once the header is off the first screen the logo gets the same backdrop as the nav pill and the language
+   button, so it reads on any section, the gold ones too. ===== */
+.mx-navlogo { position: absolute; inset: 0 0 auto 0; height: 0; transition: transform .55s cubic-bezier(.2,.8,.2,1); }
+.mx-navhost.is-hidden .mx-navlogo { transform: translateY(calc(-130 * var(--u))); }
+.mx-navlogo::before {
+  content: ""; position: absolute; inset-inline-start: calc(14 * var(--u) - var(--g, 0px)); top: calc(36 * var(--u)); width: calc(109 * var(--u)); height: calc(47 * var(--u));
+  border-radius: 999px; background: rgba(241, 237, 228, 0); transition: background-color .35s ease, box-shadow .35s ease;
+}
+.mx-navhost.is-solid .mx-navlogo::before { background: rgba(241, 237, 228, .94); box-shadow: 0 calc(10 * var(--u)) calc(30 * var(--u)) rgba(42, 45, 52, .08); }
+/* About and Connect draw the mark in cream for their gold top; on the backdrop it takes the gold of the other pages */
+.mx-navlogo svg path { transition: fill .35s ease; }
+.mx-navhost.is-solid .mx-navlogo path[fill="rgb(241,237,228)"] { fill: rgb(176, 155, 120); }
+.mx-navhost.is-solid .mx-navlogo stop { stop-color: rgb(176, 155, 120); }
+@media (any-pointer: coarse) { .mx-navlogo { top: calc(30px - 59.5 * var(--u)); } } /* touch: level with the nav, which sits at 8px there */
