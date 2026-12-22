@@ -1,0 +1,60 @@
+@import '@fontsource-variable/alexandria';
+:root { --hu: min(calc(100vw / 1280), max(.9px, min(1.2px, 100vh / 812))); --ink: #f4ead8; --pad: clamp(20px, 3.1vw, 48px); }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; background: #1c2740; }
+body { font-family: 'Alexandria Variable', system-ui, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+#stage { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; opacity: 0; transition: opacity .6s; cursor: pointer; }
+.ready #stage { opacity: 1; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; border-radius: 6px; }
+.top { position: fixed; inset: 0 0 auto; padding: calc(var(--pad) * .8) var(--pad); display: flex; justify-content: space-between; align-items: center; pointer-events: none; z-index: 3; }
+.top::before { content: ''; position: absolute; inset: 0 0 -50px; z-index: -1; background: linear-gradient(var(--scrim), transparent); opacity: .85; }
+.top a { pointer-events: auto; }
+.brand svg { display: block; width: calc(77 * var(--hu)); fill: currentColor; }
+.tools { display: flex; align-items: center; gap: calc(12 * var(--hu)); }
+.lang { font-size: calc(12 * var(--hu)); font-weight: 500; line-height: 1; padding: calc(10 * var(--hu)) calc(16 * var(--hu)); border-radius: 999px; background: color-mix(in srgb, currentColor 20%, transparent); backdrop-filter: blur(35px); transition: scale .3s cubic-bezier(.34, 1.56, .64, 1); }
+.connect, .chapter a { display: inline-block; font-size: 14px; line-height: 1.2; font-weight: 400; padding: 12px 22px; border-radius: 999px; border: 1px solid color-mix(in srgb, currentColor 32%, transparent); transition: background .25s, scale .3s cubic-bezier(.34, 1.56, .64, 1); }
+.chapter a { justify-self: start; }
+@media (hover: hover) { .lang:hover { scale: 1.1; } .connect:hover, .chapter a:hover { scale: 1.06; background: color-mix(in srgb, currentColor 14%, transparent); } }
+.chapter { position: fixed; inset-inline-start: var(--pad); bottom: calc(var(--pad) + env(safe-area-inset-bottom)); width: min(1000px, calc(100vw - 2 * var(--pad) - 250px)); display: grid; gap: 18px; opacity: 0; visibility: hidden; z-index: 2; }
+.chapter::before { content: ''; position: absolute; z-index: -1; inset-block: -90px -120px; inset-inline: calc(-1 * var(--pad) - 60px) -120px; background: radial-gradient(closest-side, var(--scrim), transparent); opacity: .8; pointer-events: none; }
+.chapter h1, .chapter h2 { font-weight: 500; font-size: clamp(30px, 3.5vw, 58px); line-height: 1.08; letter-spacing: -.025em; text-wrap: balance; }
+.chapter p { font-size: clamp(15px, 1.15vw, 18px); font-weight: 300; line-height: 1.55; max-width: 52ch; text-wrap: pretty; }
+.map { position: fixed; inset-inline-end: var(--pad); bottom: calc(var(--pad) + env(safe-area-inset-bottom)); width: 180px; z-index: 3; }
+.map svg { display: block; width: 100%; overflow: visible; }
+.map path { fill: none; stroke: currentColor; stroke-width: 1; opacity: .35; }
+.map .run { opacity: 1; stroke-width: 3; stroke-linecap: round; }
+.map .dot { fill: currentColor; transition: r .25s; }
+.map .hit { fill: transparent; }
+.map a:hover .dot, .map a:focus-visible .dot { r: 6px; }
+.map a:focus-visible { outline: none; }
+.hint { position: fixed; inset-inline-end: var(--pad); width: 180px; text-align: center; bottom: calc(var(--pad) + 112px); font-size: 13px; font-weight: 400; pointer-events: none; transition: opacity .4s; z-index: 2; }
+.moved .hint { opacity: 0; }
+.chapter h2 { font-weight: 800; font-size: clamp(27px, 3.2vw, 52px); letter-spacing: -.01em; text-transform: uppercase; }
+.embed .top { display: none; }
+.drive #stage { touch-action: pan-y; }
+.drive .ring { display: none; }
+.drive .chapter h1 { font-weight: 800; text-transform: uppercase; letter-spacing: -.01em; }
+.drive a[hidden] { display: none; }
+.drive.host-cursor, .drive.host-cursor * { cursor: none !important; }
+.embed, .embed body { overscroll-behavior: auto; }
+@media (max-width: 760px) {
+  .brand svg { width: calc(100vw / 390 * 64); }
+  .connect, .lang { font-size: 14px; min-height: 44px; display: inline-flex; align-items: center; padding: 0 18px; }
+  .tools { gap: 8px; }
+  .chapter { width: auto; inset-inline-end: var(--pad); bottom: calc(118px + env(safe-area-inset-bottom)); }
+  .map { inset-inline: auto; right: 50%; translate: 50% 0; width: 180px; bottom: calc(16px + env(safe-area-inset-bottom)); }
+  .hint { inset-inline: auto; right: 50%; translate: 50% 0; bottom: auto; top: calc(var(--pad) * .8 + 66px); }
+}
+@media (max-height: 520px) { .chapter { gap: 8px; } .chapter h1, .chapter h2 { font-size: 26px; } .chapter p { font-size: 14px; } }
+/* No WebGL: the same words as a plain page. */
+.plain, .plain body { overflow: auto; height: auto; }
+.plain #stage, .plain .map, .plain .hint { display: none; }
+.plain main { padding: 120px var(--pad) 60px; display: grid; gap: 56px; }
+.plain .chapter { position: static; opacity: 1 !important; visibility: visible !important; width: auto; }
+[lang=ar] .chapter h1, [lang=ar] .chapter h2 { letter-spacing: 0; line-height: 1.25; }
+[lang=ar] .chapter p { line-height: 1.75; }
+/* The pointer is the O itself: an open ring, the door you are about to use. */
+.ring { position: fixed; top: -15px; left: -15px; width: 30px; height: 30px; border-radius: 50%; border: 3.5px solid var(--ink); mask: conic-gradient(from 262deg, transparent 0 34deg, #000 34deg); pointer-events: none; z-index: 9; opacity: 0; }
+@media (hover: hover) and (pointer: fine) { .ring.on { opacity: 1; } .ring.on ~ *, body:has(.ring.on), body:has(.ring.on) :is(canvas, a) { cursor: none; } }
+.plain .ring { display: none; }
