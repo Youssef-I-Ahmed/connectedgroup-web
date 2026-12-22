@@ -26,7 +26,7 @@ html.m-menu-open .m-header { transform: none; background: transparent; box-shado
 html.m-menu-open .m-header--over { position: sticky; }
 /* the open menu is painted over the header: lift the logo above it, in gold on the beige (it is white on Connect) */
 html.m-menu-open .m-logo { position: relative; z-index: 2; filter: none; }
-html:not([lang="ar"]) .m-menu-lang { font-family: Alexandria, Inter, sans-serif; } /* Inter has no Arabic letters */
+html:not([lang="ar"]) .m-menu-lang { font-family: var(--f-alexandria), Inter, sans-serif; } /* Inter has no Arabic letters */
 /* home: the hero slides up under the header */
 .mp-home main { margin-top: calc(-88 * var(--m)); }
 .m-header .m-burger { transition: background-color .35s ease; }
