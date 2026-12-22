@@ -39,7 +39,7 @@ function swarm(n, { size, blend = THREE.AdditiveBlending, wild = 2, soft = 1, po
   const u = { m: { value: 0 }, on: { value: 0 }, size: { value: size }, H: SHOW.h, clock: CLOCK, col: { value: new THREE.Color('#fff') }, wild: { value: wild }, power: { value: power } };
   const p = new THREE.Points(g, new THREE.ShaderMaterial({ uniforms: u, transparent: true, depthWrite: false, blending: blend,
     vertexShader: `attribute vec3 b; attribute float h; uniform float m, size, H, clock, wild; varying float vH; void main(){ vH = h; float q = clamp(m * 1.7 - h * .7, 0., 1.); q = q * q * (3. - 2. * q); vec3 p = mix(position, b, q); float arc = sin(q * 3.1416); p += vec3(cos(h * 44. + q * 5.), sin(h * 71. + q * 5.), sin(h * 23.)) * arc * wild; p += sin(vec3(h * 50., h * 91., h * 37.) + clock * 1.6) * .035; vec4 v = modelViewMatrix * vec4(p, 1.); gl_Position = projectionMatrix * v; gl_PointSize = max(1.6, size * H * .5 * projectionMatrix[1][1] / -v.z); }`,
-    fragmentShader: `uniform vec3 col; uniform float on, clock, power; varying float vH; void main(){ float d = length(gl_PointCoord - .5) * 2.; float k = ${soft ? 'exp(-d * d * 5.) * smoothstep(1., .7, d)' : 'smoothstep(1., .6, d)'}; if (k < .02) discard; vec3 c = ${soft ? 'mix(col, vec3(1.), .35 * smoothstep(.4, 0., d)) * power * (.8 + .2 * sin(clock * 5. + vH * 90.))' : 'col * (.45 + vH * 1.1)'}; gl_FragColor = vec4(c, k * on); }` }));
+    fragmentShader: `uniform vec3 col; uniform float on, clock, power; varying float vH; void main(){ float d = length(gl_PointCoord - .5) * 2.; float k = ${soft ? 'exp(-d * d * 5.) * smoothstep(1., .7, d)' : 'smoothstep(1., .25, d) * .9'}; if (k < .02) discard; vec3 c = ${soft ? 'mix(col, vec3(1.), .35 * smoothstep(.4, 0., d)) * power * (.8 + .2 * sin(clock * 5. + vH * 90.))' : 'col * (.5 + vH * .75)'}; gl_FragColor = vec4(c, k * on); }` }));
   p.frustumCulled = false; p.visible = false; p.renderOrder = 4;
   return { p, u, a, b, h, n, fill(at, f) { for (let i = 0; i < n; i++) { const q = f(i, h[i]); at.setXYZ(i, q[0], q[1], q[2]); } at.needsUpdate = true; } };
 }
@@ -95,11 +95,11 @@ const SHOWS = {
   },
   /* The mark falls to sand, and the sand becomes a fingerprint. */
   identity(scene, w) {
-    const n = 34000, d = swarm(n, { size: .07, blend: THREE.NormalBlending, wild: 1.6, soft: 0 }), { box, hole } = MARKS.identity, pts = samplePart('identity', n), r = rng(8); d.u.col.value.set('#6b4a20'); scene.add(d.p); const k = box[2] * S, cx = (box[0] + box[2] / 2 - hole[0]) * S, cy = -(box[1] + box[3] / 2 - hole[1]) * S;
+    const n = 90000, d = swarm(n, { size: .05, blend: THREE.NormalBlending, wild: 1.6, soft: 0 }), { box, hole } = MARKS.identity, pts = samplePart('identity', n), r = rng(8); d.u.col.value.set('#6b4a20'); scene.add(d.p); const k = box[2] * S, cx = (box[0] + box[2] / 2 - hole[0]) * S, cy = -(box[1] + box[3] / 2 - hole[1]) * S;
     d.fill(d.a, i => [cx + pts[i][0] * k, cy + pts[i][1] * k, -L + 2.75 + r() * .15]);
     // Ridges of a real print: loops above a core, arches below.
     const X = markCentre('identity') - 1.1, ridge = (x, y) => { const q = y < -.6 ? y * .55 - .27 : y, e = Math.hypot(x * (1.16 + .06 * y), q) + .16 * Math.sin(x * 1.1 + y * .8) + .05 * Math.sin(y * 3); return Math.sin(e * 8 + Math.atan2(y, x) * .5); };
-    d.fill(d.b, () => { for (;;) { const x = (r() * 2 - 1) * 4.7, y = (r() * 2 - 1) * 6; if ((x / 4.7) ** 2 + (Math.abs(y) / 6) ** 2.4 < 1 && ridge(x, y) > .1) return [X + x, y + 1.7, -L + 5 + r() * .25]; } });
+    d.fill(d.b, () => { for (;;) { const x = (r() * 2 - 1) * 4.7, y = (r() * 2 - 1) * 6; if ((x / 4.7) ** 2 + (Math.abs(y) / 6) ** 2.4 < 1 && ridge(x, y) > .3) return [X + x, y + 1.7, -L + 5 + r() * .25]; } });
     const metal = []; w.logo.traverse(o => { if (o.material?.userData.gone) metal.push(o); });
     return () => { const { k } = SHOW; d.p.visible = k > 0; d.u.m.value = k; d.u.on.value = smooth(0, .12, k); metal.forEach(o => { o.material.userData.gone.value = smooth(0, .5, k) * 1.02; o.castShadow = k < .4; }); };
   },

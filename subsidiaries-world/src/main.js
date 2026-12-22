@@ -57,9 +57,10 @@ door.position.z = -L; doorScene.add(door);
 const mirror = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType }); MIRROR.t.value = mirror.texture;
 const film = post(renderer), paint = t => { renderer.setRenderTarget(film.main); draw(t); film.finish(speed, cam); };
 
-// As sharp as the screen allows, within a number of pixels a good laptop or phone can draw; tick() lowers it on weak ones.
-const finest = () => Math.min(devicePixelRatio, 2.4, Math.sqrt(3.1e6 / (innerWidth * innerHeight)));
-let D = 16, fov = 45, dpr = finest() * .88, tall = false;
+// As sharp as the screen allows, within a number of pixels a good laptop or phone can draw. tick() lowers it only where the
+// picture would really stutter (under 30 frames a second), never far enough to show pixels, and tries again later.
+const finest = () => Math.min(Math.max(devicePixelRatio, 1.5), 2.4, Math.sqrt(3.8e6 / (innerWidth * innerHeight)));
+let D = 16, fov = 45, dpr = finest(), tall = false;
 const worlds = new Array(N);
 function world(i) {
   if (!worlds[i]) { const w = worlds[i] = BUILD[WORLDS[i].id](-(L - D), walk(WORLDS[i].id, -(L - D), tall)); reflections(w); w.dome = w.scene.children.find(o => o.renderOrder === -10); w.dome.userData.horizon?.then(c => { w.scene.fog.color.copy(c); reflections(w); }); Promise.all([w.dome.userData.horizon, arrived()]).then(() => capture(w)); w.dress = dress(WORLDS[i].id, w); }
@@ -195,7 +196,7 @@ function draw(t) {
   renderer.render(B.scene, cam2);
   stencil.setLocked(false); stencil.setTest(false); stencil.setMask(255);
 }
-let prev = 0, slow = 0, sum = 0, settled = false, raised = -1e9, ceiling = 9;
+let prev = 0, slow = 0, times = [], settled = false, raised = -1e9, lowered = -1e9, ceiling = 9;
 function tick(now) {
   requestAnimationFrame(tick); if (Math.abs(ringS - ringTo) > .002) follow();
   if (import.meta.env.DEV && window.__loop.frozen) return;
@@ -212,7 +213,10 @@ function tick(now) {
   still = atStop() && !show && !document.hidden ? still + dt : 0; if (still > 2.2) start(now / 1000);
   paint(calm.matches ? 0 : now / 1000); words();
   // Weak machines get fewer pixels instead of fewer frames.
-  if (settled && raw < .12 && !document.hidden) { sum += raw; if (++slow === 45) { const f = sum / 45, best = finest(); if (f > 1 / 50 && dpr > (hands.matches ? 1.15 : .8)) { dpr = Math.max(hands.matches ? 1.1 : .75, dpr * .85); if (now - raised < 6000) ceiling = dpr; resize(); paint(now / 1000); } else if (f < 1 / 52 && atStop() && !show && dpr < Math.min(best, ceiling) - .01) { dpr = Math.min(best, ceiling, dpr / .85); raised = now; resize(); paint(now / 1000); } slow = sum = 0; } }
+  if (settled && raw < .25 && !document.hidden) { times.push(raw); if (times.length === 60) { const f = times.sort((a, b) => a - b)[36], best = finest(), least = best * .7; times.length = 0;
+    const set = v => { dpr = v; resize(); paint(now / 1000); };
+    if (f > 1 / 31 && dpr > least + .01) { if (now - raised < 8000) ceiling = dpr * .99; set(Math.max(least, dpr * .88)); lowered = now; }
+    else if (f < 1 / 40 && atStop() && dpr < Math.min(best, ceiling) - .01 && now - lowered > 6000) { set(Math.min(best, ceiling, dpr / .88)); raised = now; } } }
 }
 world(mod(Math.round(u), N));
 // Open as soon as the first place has its photographs, and never wait longer than four seconds.

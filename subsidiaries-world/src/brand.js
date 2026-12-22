@@ -5,9 +5,10 @@ import { WORLDS, AR } from './content.js';
 import { GROUND, instanced } from './arch.js';
 const M = new THREE.Matrix4();
 export const font = () => getComputedStyle(document.body).fontFamily;
-export function sheet(w, h, draw) {
-  const c = document.createElement('canvas'); c.width = w; c.height = h; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
-  const go = () => { const x = c.getContext('2d'); x.clearRect(0, 0, w, h); x.save(); draw(x); x.restore(); t.needsUpdate = true; }; go(); document.fonts?.ready.then(go); return t;
+/* Drawn in its own units, stored twice as fine, so words stay clean when the camera is close. */
+export function sheet(w, h, draw) { const K = 2;
+  const c = document.createElement('canvas'); c.width = w * K; c.height = h * K; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  const go = () => { const x = c.getContext('2d'); x.clearRect(0, 0, c.width, c.height); x.save(); x.scale(K, K); draw(x); x.restore(); t.needsUpdate = true; }; go(); document.fonts?.ready.then(go); return t;
 }
 export function mark(x, id, cx, cy, width, ink) {
   const { box, parts } = MARKS[id], k = width / box[2]; x.save(); x.translate(cx - box[2] * k / 2, cy - box[3] * k / 2); x.scale(k, k); x.translate(-box[0], -box[1]); x.fillStyle = ink;
