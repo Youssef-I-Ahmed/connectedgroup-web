@@ -59,8 +59,8 @@ const SHOWS = {
   /* Two thousand drones lift off the square and draw in the night sky, mirrored in the water. */
   group(scene) {
     const N = 3800, d = swarm(N, { size: .19, wild: 1, power: 1.7 }), Z = -66, X = -5, Y = 12.6, r = rng(3), start = Array.from({ length: N }, () => [X + (r() - .5) * 34, GROUND + .05, -62 - r() * 9]); scene.add(d.p);
-    const shape = (pts, w) => pts.map(p => [X + p[0] * w, Y + p[1] * w, Z]), line = LAPS[0].small.split(/(?<=[,،])\s*/), ids = WORLDS.map(w => w.id).slice(1);
-    const lib = {}, make = id => lib[id + SHOW.tall] ??= id === 'text' ? shape(sampleText(line, N), SHOW.tall ? 20 : 31) : shape(samplePart(id, N), SHOW.tall ? 17 : 23); make('group'); document.fonts?.ready.then(() => make('text'));
+    const shape = (pts, w) => pts.map(p => [X + (SHOW.tall ? 1.7 : 0) + p[0] * w, Y + p[1] * w, Z]), line = LAPS[0].small.split(/(?<=[,،])\s*/), ids = WORLDS.map(w => w.id).slice(1);
+    const lib = {}, make = id => lib[id + SHOW.tall] ??= id === 'text' ? shape(sampleText(line, N), SHOW.tall ? 19 : 31) : shape(samplePart(id, N), SHOW.tall ? 17 : 23); make('group'); document.fonts?.ready.then(() => make('text'));
     const F = [[-16, 14, -72], [7, 15, -74], [-5, 18, -78], [-20, 10, -70], [12, 11, -70], [-11, 17, -76], [2, 13, -72], [-5, 16, -74], [-15, 16, -72], [8, 17, -76], [-22, 15, -76], [14, 16, -78]], fire = fireworks(F.map((f, i) => [...f, i * .55, '#ffc36a']), 150); scene.add(fire.p);
     let list = [], at = -2;
     return () => { const { k, s } = SHOW, on = k > 0; d.p.visible = on; if (!on) { at = -2; fire.p.visible = false; return; }

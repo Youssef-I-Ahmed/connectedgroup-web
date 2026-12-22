@@ -8,7 +8,7 @@ export const arrived = () => Promise.allSettled([...pending]);
 
 function picture(name, srgb = false, mips = true) {
   return cache[name] ??= (() => {
-    const t = new THREE.Texture(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = 4;
+    const t = new THREE.Texture(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = 8;
     if (!mips) { t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; t.wrapT = THREE.ClampToEdgeWrapping; }
     t.userData.ready = wait(new Promise((ok, no) => { const i = new Image(); i.decoding = 'async'; i.onload = () => { t.image = i; t.needsUpdate = true; ok(t); }; i.onerror = () => no(new Error(name)); i.src = URL + name + '.webp'; }));
     return t;

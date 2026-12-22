@@ -57,7 +57,9 @@ door.position.z = -L; doorScene.add(door);
 const mirror = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType }); MIRROR.t.value = mirror.texture;
 const film = post(renderer), paint = t => { renderer.setRenderTarget(film.main); draw(t); film.finish(speed, cam); };
 
-let D = 16, fov = 45, dpr = Math.min(devicePixelRatio, 1.3), tall = false;
+// As sharp as the screen allows, within a number of pixels a good laptop or phone can draw; tick() lowers it on weak ones.
+const finest = () => Math.min(devicePixelRatio, 2.4, Math.sqrt(3.1e6 / (innerWidth * innerHeight)));
+let D = 16, fov = 45, dpr = finest() * .88, tall = false;
 const worlds = new Array(N);
 function world(i) {
   if (!worlds[i]) { const w = worlds[i] = BUILD[WORLDS[i].id](-(L - D), walk(WORLDS[i].id, -(L - D), tall)); reflections(w); w.dome = w.scene.children.find(o => o.renderOrder === -10); w.dome.userData.horizon?.then(c => { w.scene.fog.color.copy(c); reflections(w); }); Promise.all([w.dome.userData.horizon, arrived()]).then(() => capture(w)); w.dress = dress(WORLDS[i].id, w); }
@@ -210,7 +212,7 @@ function tick(now) {
   still = atStop() && !show && !document.hidden ? still + dt : 0; if (still > 2.2) start(now / 1000);
   paint(calm.matches ? 0 : now / 1000); words();
   // Weak machines get fewer pixels instead of fewer frames.
-  if (settled && raw < .12 && !document.hidden) { sum += raw; if (++slow === 45) { const f = sum / 45, best = Math.min(devicePixelRatio, 1.3); if (f > 1 / 50 && dpr > .8) { dpr = Math.max(.75, dpr * .85); if (now - raised < 6000) ceiling = dpr; resize(); paint(now / 1000); } else if (f < 1 / 52 && atStop() && !show && dpr < Math.min(best, ceiling) - .01) { dpr = Math.min(best, ceiling, dpr / .85); raised = now; resize(); paint(now / 1000); } slow = sum = 0; } }
+  if (settled && raw < .12 && !document.hidden) { sum += raw; if (++slow === 45) { const f = sum / 45, best = finest(); if (f > 1 / 50 && dpr > (hands.matches ? 1.15 : .8)) { dpr = Math.max(hands.matches ? 1.1 : .75, dpr * .85); if (now - raised < 6000) ceiling = dpr; resize(); paint(now / 1000); } else if (f < 1 / 52 && atStop() && !show && dpr < Math.min(best, ceiling) - .01) { dpr = Math.min(best, ceiling, dpr / .85); raised = now; resize(); paint(now / 1000); } slow = sum = 0; } }
 }
 world(mod(Math.round(u), N));
 // Open as soon as the first place has its photographs, and never wait longer than four seconds.

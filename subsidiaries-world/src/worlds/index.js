@@ -106,6 +106,8 @@ function jigsaw() {
   const pts = [[0, 0], ...edge, [1, 0], ...edge.map(([a, b]) => [1 + b, a]), [1, 1], ...[...edge].reverse().map(([a, b]) => [a, 1 + b]), [0, 1], ...[...edge].reverse().map(([a, b]) => [b, a])];
   return new THREE.ExtrudeGeometry(new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(x - .5, y - .5))), { depth: .1, bevelEnabled: true, bevelThickness: .02, bevelSize: .016, bevelOffset: -.018, bevelSegments: 1 }).translate(0, 0, -.12).rotateX(-Math.PI / 2);
 }
+/* Whatever flies from the street to the mark goes round the visitor's view of it, never across. */
+const around = (v, q, low = -99) => { const e = smooth(0, .16, q) * smooth(-L + 1, -L + 9, v.z); if (e <= 0) return v; const x = v.x + 5, y = Math.max(v.y - .5, low), r = Math.hypot(x, y) || 1, R = 13.5; if (r < R) { const k = lerp(1, R / r, e); v.x = -5 + x * k; v.y = lerp(v.y, .5 + y * k, e); } return v; };
 function ventures(stop) {
   const scene = base({ fog: '#e2d0bb', near: 30, far: 125, key: '#ffdfb4', keyI: 3.8, dir: [6, 6, 5], amb: '#b9c6dd', ambI: .35, env: 1 });
   scene.add(realSky('kloppenheim_06_puresky', { ahead: .36, gain: .8, sat: 1.05 }));
@@ -127,7 +129,7 @@ function ventures(stop) {
     if (!any && !SHOW.k && !shown && Math.abs(z - last) < .002) return; last = z; shown = SHOW.k > 0;
     const done = 1 - smooth(.72, 1, a);
     tiles.forEach((c, i) => { const d = z - c.z, k = d < 0 ? 0 : (1 - out((25 + c.w * 9 - d) / 13)) * done; put(floor, i, c.x + c.a * k * 2, GROUND + .02 + k * (7 + c.w * 9) + (c.e || 0) * (.35 + c.w * .5), c.z - k * 5, k * c.a + (c.e || 0) * (c.w - .5) * .7, k * c.b, k * c.b + (c.e || 0) * (c.a * .12), size * (k > .995 ? 0 : 1)); }); floor.instanceMatrix.needsUpdate = true;
-    rooms.forEach((c, i) => { const d = z - c.z, lift = (c.y - GROUND) * .55, k = d < 0 || c.z < -L ? 0 : (1 - out((34 - lift + c.w * 6 - d) / 13)) * done; const q = SHOW.k ? turn(arc[i][4]) : 0, g = arc[i], hop = Math.sin(q * Math.PI); put(stack, i, lerp(c.x + c.side * k * 12, g[0], q) + hop * c.side, lerp(c.y + k * 12, g[1], q) + hop * 2.5, lerp(c.z - k * 3, g[2], q), k * (c.w - .5) * 3 + hop * (c.w - .5) * 1.2, k * (c.tone - .5) * 4 + hop * (c.tone - .5) * 1.6, k * (c.w - .5) * 2 + q * g[3], k > .995 ? 0 : 1 - q * .48); }); stack.instanceMatrix.needsUpdate = true;
+    rooms.forEach((c, i) => { const d = z - c.z, lift = (c.y - GROUND) * .55, k = d < 0 || c.z < -L ? 0 : (1 - out((34 - lift + c.w * 6 - d) / 13)) * done; const q = SHOW.k ? turn(arc[i][4]) : 0, g = arc[i], hop = Math.sin(q * Math.PI); V.set(lerp(c.x + c.side * k * 12, g[0], q) + hop * c.side, lerp(c.y + k * 12, g[1], q) + hop * 2.5, lerp(c.z - k * 3, g[2], q)); if (q > 0) around(V, q, 2.5); put(stack, i, V.x, V.y, V.z, k * (c.w - .5) * 3 + hop * (c.w - .5) * 1.2, k * (c.tone - .5) * 4 + hop * (c.tone - .5) * 1.6, k * (c.w - .5) * 2 + q * g[3], k > .995 ? 0 : 1 - q * .48); }); stack.instanceMatrix.needsUpdate = true;
   } };
 }
 
@@ -245,7 +247,7 @@ function potential(stop, walk) {
     list.forEach((b, i) => { const d = z - b.z, k = b.z < -L ? 0 : clamp((d - 6) / 30), touched = TOUCH.k.value > .5 && d > 2 && reach(b.x, b.y, b.z) < 3.4;
       // Point at a flight of stairs and it turns onto its next wall.
       if (touched && t > (b.rest || 0)) { b.goal = (b.goal || 0) + 1; b.rest = t + 1.8; } if (b.rest > t + 2) b.rest = 0; b.turn = lerp(b.turn || 0, b.goal || 0, .06);
-      const g = (k * k * (3 - 2 * k)) * Math.PI * b.sp + b.turn * quarter; E.set(b.rx + (b.ax === 0 ? g : 0), b.ry + (b.ax === 1 ? g : 0), b.rz + (b.ax === 2 ? g : 0)); if (SHOW.k) { const q = turn(i / n, .5), th = i * .36 + t * .1, R = 11.4; E.set(E.x * (1 - q), E.y * (1 - q), lerp(E.z, th + quarter, q)); V.set(lerp(b.x, -5 + Math.cos(th) * R, q), lerp(b.y, Math.sin(th) * R, q), lerp(b.z, -L - 3 - i * .5, q)); W.setScalar(lerp(b.s, .98, q)); } else { V.set(b.x, b.y, b.z); W.setScalar(b.s); }
+      const g = (k * k * (3 - 2 * k)) * Math.PI * b.sp + b.turn * quarter; E.set(b.rx + (b.ax === 0 ? g : 0), b.ry + (b.ax === 1 ? g : 0), b.rz + (b.ax === 2 ? g : 0)); if (SHOW.k) { const q = turn(i / n, .5), th = i * .36 + t * .1, R = 11.4; E.set(E.x * (1 - q), E.y * (1 - q), lerp(E.z, th + quarter, q)); V.set(lerp(b.x, -5 + Math.cos(th) * R, q), lerp(b.y, Math.sin(th) * R, q), lerp(b.z, -L - 3 - i * .5, q)); around(V, q); W.setScalar(lerp(b.s, .98, q)); } else { V.set(b.x, b.y, b.z); W.setScalar(b.s); }
       U.compose(V, Q.setFromEuler(E), W); m.setMatrixAt(i, U);
       for (let j = 0; j < 3; j++) { const s = (t * .045 + i * .37 + j * .31) % 1, up = j % 2, q = up ? s : 1 - s, step = Math.min(13, Math.floor(q * 14)); P.makeTranslation((q - .5) * 4.76, -1.82 + (step + 1) * .26, (j - 1) * .55); P.multiply(M.makeRotationY(up ? quarter : -quarter)); P.multiply(M.makeScale(.2, .2, .2)); folk.setMatrixAt(i * 3 + j, P.premultiply(U)); } });
     for (let i = 0; i < 26; i++) { const g = i * 2.4 + t * .04 * (i % 2 ? 1 : -1), q = 5 + (i % 5) * .9; folk.userData.put(n * 3 + i, -3.8 + Math.cos(g) * q * 1.6, GROUND, -L + 5.6 + Math.sin(g) * q * .5 + 1, -g, t * 6 + i); }

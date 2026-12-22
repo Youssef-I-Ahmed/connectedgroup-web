@@ -6,7 +6,7 @@ import { GROUND, instanced } from './arch.js';
 const M = new THREE.Matrix4();
 export const font = () => getComputedStyle(document.body).fontFamily;
 export function sheet(w, h, draw) {
-  const c = document.createElement('canvas'); c.width = w; c.height = h; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
   const go = () => { const x = c.getContext('2d'); x.clearRect(0, 0, w, h); x.save(); draw(x); x.restore(); t.needsUpdate = true; }; go(); document.fonts?.ready.then(go); return t;
 }
 export function mark(x, id, cx, cy, width, ink) {

@@ -29,7 +29,7 @@ export function post(renderer) {
   // FXAA instead of MSAA: on integrated graphics multisampling this scene cost 70 ms a frame.
   const edge = pass({ t: { value: flat.texture }, px: { value: new THREE.Vector2() } }, `uniform sampler2D t; uniform vec2 px; float y(vec3 c){ return dot(c, vec3(.299, .587, .114)); }
     void main(){ vec3 m = texture2D(t, v).rgb; float a = y(texture2D(t, v + px * vec2(-1., -1.)).rgb), b = y(texture2D(t, v + px * vec2(1., -1.)).rgb), c = y(texture2D(t, v + px * vec2(-1., 1.)).rgb), d = y(texture2D(t, v + px).rgb), k = y(m);
-      float lo = min(k, min(min(a, b), min(c, d))), hi = max(k, max(max(a, b), max(c, d))); if (hi - lo < max(.03, hi * .08)) { gl_FragColor = vec4(m, 1.); return; }
+      float lo = min(k, min(min(a, b), min(c, d))), hi = max(k, max(max(a, b), max(c, d))); if (hi - lo < max(.03, hi * .08)) { vec3 s = (texture2D(t, v + vec2(px.x, 0.)).rgb + texture2D(t, v - vec2(px.x, 0.)).rgb + texture2D(t, v + vec2(0., px.y)).rgb + texture2D(t, v - vec2(0., px.y)).rgb) * .25; gl_FragColor = vec4(clamp(m + (m - s) * .45, 0., 1.), 1.); return; }
       vec2 q = vec2(-((a + b) - (c + d)), (a + c) - (b + d)); float r = max((a + b + c + d) * .03125, .0078); q = clamp(q / (min(abs(q.x), abs(q.y)) + r), -8., 8.) * px;
       vec3 A = .5 * (texture2D(t, v - q * .1667).rgb + texture2D(t, v + q * .1667).rgb), B = A * .5 + .25 * (texture2D(t, v - q * .5).rgb + texture2D(t, v + q * .5).rgb); float l = y(B); gl_FragColor = vec4(l < lo || l > hi ? A : B, 1.); }`);
   const run = (m, to) => { quad.material = m; renderer.setRenderTarget(to); renderer.render(scene, cam); };
