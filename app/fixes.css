@@ -941,3 +941,16 @@ html.mxf-pageFill, html.mxf-pageFill body { background: rgb(241, 237, 228); }
 .mx-navlogo.is-light path[fill^="rgb("] { fill: rgb(241, 237, 228); }
 .mx-navlogo.is-light stop { stop-color: rgb(241, 237, 228); }
 @media (any-pointer: coarse) { .mx-navlogo { top: calc(30px - 59.5 * var(--u)); } } /* touch: level with the nav, which sits at 8px there */
+
+/* ===== I4 Subsidiaries world (flag subsWorld, lib/fx/subs-world.js). Both views. ===== */
+.mx-world { position: relative; z-index: 3; background: #1b1230; }
+.mx-world__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.mx-world__frame { display: block; width: 100%; height: 100%; border: 0; opacity: 0; transition: opacity .8s ease; }
+.mx-world__stage.is-open .mx-world__frame { opacity: 1; }
+.mx-world-on .mx-navhost .mx-navpill { background: rgba(241, 237, 228, .94) !important; }
+.mx-world-on .mx-navhost .mx-lang { background: rgba(241, 237, 228, .94); }
+.mx-world-on :is(.mx-deck, .m-subs) { display: none; }
+/* the page title stays for screen readers; the world shows it on screen */
+.mx-world-on .cg-subsidiaries { position: relative; }
+.mx-world-on .cg-subsidiaries > div { position: absolute; inset: 0; }
+.mx-world-on .mp-subsidiaries .m-simple { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }

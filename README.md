@@ -15,3 +15,8 @@ Next.js (App Router) clone of the Figma Site "connected group", EN + AR (`/ar`, 
 
 ## Motion
 Flags in `lib/motion-config.ts`. Design-native behaviors (hover, appear, typewriter) are on; effects in `lib/fx/*.js`.
+
+## Subsidiaries world
+`/subsidiaries` shows the group and its eight companies as real 3D places; the page scroll picks the place (flag `subsWorld`, `lib/fx/subs-world.js`).
+- Company web addresses for the "Visit site" button: `SUB_SITES` in `components/SubsidiariesDeck.tsx`. Empty = no button.
+- Source of the places: `subsidiaries-world/` (its own small Vite project). After a change: `cd subsidiaries-world && npm install && npm run build`, which rewrites `public/subsidiaries-world/`. Never edit that folder by hand.

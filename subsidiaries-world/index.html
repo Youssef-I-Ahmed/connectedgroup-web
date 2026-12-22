@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1c2740">
+<title>Connected Group: one connection opens the next</title>
+<meta name="description" content="Fly through Connected Group and its eight companies. Every logo is a door to the next one, and the last opens on the first.">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-icon.png">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+<header class="top">
+  <a class="brand" href="#group" aria-label="Connected Group, back to the start"><svg id="brand-mark" aria-hidden="true"></svg></a>
+  <div class="tools"><a class="connect" href="https://www.connected.group/connect">Connect</a><a class="lang" href="/ar/" lang="ar" hreflang="ar">العربية</a></div>
+</header>
+<main id="story"></main>
+<nav class="map" aria-label="Companies"><svg id="map" viewBox="-104 -44 208 88"></svg></nav>
+<p class="hint" id="hint" aria-hidden="true">Scroll to go through</p>
+<div class="ring" id="ring" aria-hidden="true"></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

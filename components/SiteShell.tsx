@@ -19,6 +19,7 @@ import mountPageTransition from "@/lib/fx/page-transition.js";
 import mountCursor from "@/lib/fx/cursor.js";
 import mountDeck from "@/lib/fx/deck.js";
 import mountSubsInfinity from "@/lib/fx/subs-infinity.js";
+import mountSubsWorld from "@/lib/fx/subs-world.js";
 import mountValuesOrbit from "@/lib/fx/values-orbit.js";
 import mountTextFx from "@/lib/fx/text-fx.js";
 import mountVmSplit from "@/lib/fx/vm-split.js";
@@ -76,7 +77,10 @@ export default function SiteShell({ children, lang, slug }: { children: ReactNod
       cleanups.push(mountConnectFx(root, { threads: motionConfig.connectThreads, light: motionConfig.connectLight, fields: motionConfig.connectFields, send: motionConfig.connectSend }));
     if (slug === "about" && (motionConfig.aboutSheen || motionConfig.aboutPortrait || motionConfig.aboutHighlight))
       cleanups.push(mountAboutFx(root, { sheen: motionConfig.aboutSheen, sheenLoop: motionConfig.aboutSheenLoop, portrait: motionConfig.aboutPortrait, highlight: motionConfig.aboutHighlight }));
-    if (motionConfig.subsDeck && motionConfig.subsInfinity && slug === "subsidiaries") cleanups.push(mountSubsInfinity(root), mountMSubs(root));
+    const infinity = () => { if (motionConfig.subsDeck && motionConfig.subsInfinity && slug === "subsidiaries") cleanups.push(mountSubsInfinity(root), mountMSubs(root)); };
+    let world = motionConfig.subsDeck && motionConfig.subsWorld && slug === "subsidiaries" ? mountSubsWorld(root, { lang, onFail: () => { world?.(); world = null; infinity(); } }) : null;
+    if (world) cleanups.push(() => world?.());
+    else infinity();
     if (motionConfig.valuesOrbit && slug === "about") cleanups.push(mountValuesOrbit(root, { scroll: motionConfig.valuesOrbitScroll }), mountMOrbit(root));
     if (motionConfig.valuesLine) cleanups.push(mountValuesLine(root));
     if (motionConfig.vmSplit && (slug === "about" || slug === "home")) cleanups.push(mountVmSplit(root), mountMVm(root));
@@ -90,7 +94,7 @@ export default function SiteShell({ children, lang, slug }: { children: ReactNod
     else if (motionConfig.footerFlow || motionConfig.footerCurtain) cleanups.push(mountFooterFlow(root, { stagger: motionConfig.footerFlow, curtain: motionConfig.footerCurtain }));
     if (motionConfig.pageTransition && motionConfig.preloader) cleanups.push(mountPageTransition());
     if (motionConfig.cursor) cleanups.push(mountCursor());
-    if (motionConfig.subsDeck && !motionConfig.subsInfinity && slug === "subsidiaries") cleanups.push(mountDeck(root));
+    if (!world && motionConfig.subsDeck && !motionConfig.subsInfinity && slug === "subsidiaries") cleanups.push(mountDeck(root));
     return () => {
       cleanups.reverse().forEach((c) => c && c());
       root.classList.remove("mx-hover", "mx-appear");

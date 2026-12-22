@@ -21,6 +21,10 @@ export const NOTES: Record<Lang, string[]> = {
 // lockup SVGs' main fill. The infinity line takes the colour of the company at the crossing (lib/fx/subs-infinity.js).
 export const SUB_COLORS = ["#4F585E", "#163D33", "#33201A", "#491017", "#034545", "#151E89", "#D9AB3B", "#4C3C70"];
 
+// I4 web address of each company (same order as SUB_SLUGS), for the "Visit site" button in the Subsidiaries world.
+// Empty = no button for that company yet.
+export const SUB_SITES = ["", "", "", "", "", "", "", ""];
+
 export default function SubsidiariesDeck({ lang }: { lang: Lang }) {
   return (
     <section className="mx-deck is-stacked" aria-label={lang === "ar" ? "الشركات" : "Companies"}>
