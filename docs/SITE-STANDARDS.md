@@ -294,7 +294,7 @@
 
 ## 10. المواقع: إيه الناقص (23 ديسمبر 2026)
 
-✓ = مطابق. الجدول بيفترض إن الـ PRs دي اتعملها merge: Connected Group 59 (مقاس الزرار)، Connected Systems 12، Connected Ventures 4، Ammar Omar 8.
+✓ = مطابق. الجدول بيفترض إن الـ PRs دي اتعملها merge: Connected Group 59 (مقاس الزرار)، Connected Systems 12 و14، Connected Ventures 4، Ammar Omar 8.
 
 | | Connected Group | Ammar Omar | Connected Systems | Connected Flow | Connected Ventures |
 |---|---|---|---|---|---|
@@ -315,10 +315,10 @@
 | الكلمة الكبيرة + effect (Group وAmmar Omar ‏117، الشركات 106 زي Ventures) | ✓ | ✓ | ✓ | ✗ لسه 117، ومن غير حد الشاشة | ✓ |
 | Footer reveal | ✓ | ✓ | ✓ | ✓ بس بيشتغل من ارتفاع 690px مش 560px | ✓ |
 | مفيش خلفية ورا اللوجو | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Part of Connected Group + السوشيال | مش مطلوب | مش مطلوب | ✓ | ✗ السوشيال بس، من غير اللينك | ✓ |
-| العنوان Sister Companies | مش مطلوب | مش مطلوب | ✓ | ✗ مكتوب Companies | ✓ |
+| Part of Connected Group + السوشيال | مش مطلوب | مش مطلوب | ✓ | ✗ ناقص Facebook | ✓ |
+| العنوان Sister Companies | مش مطلوب | مش مطلوب | ✓ | ✓ | ✓ |
 | ألوان الشركات في الفوتر، bold 800 | ✓ | ✓ | ✓ | ✗ bold 700، ولون Capital `#163d33` | ✓ |
-| لينكات السوشيال شغالة | ✗ مفيش لينكات فالأيقونات مخفية | ✓ | ✗ `#` | ✗ `#` | ✗ `#` |
+| لينكات السوشيال شغالة | ✗ مفيش لينكات فالأيقونات مخفية | ✓ | ✗ مستنية اللينكات | ✗ مستنية اللينكات | ✗ مستنية اللينكات |
 | cursor خاص | ✓ | ✓ | ✓ | ✓ | ✓ |
 | favicon | ✓ | ✓ | ✓ | ✗ | ✓ |
 | الموبايل كل 8 ثواني | ✓ | ✓ | ✓ | ✗ بالضغط بس | ✓ |
