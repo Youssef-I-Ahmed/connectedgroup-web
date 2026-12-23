@@ -149,7 +149,8 @@ html[dir="rtl"] .cgf .ao-ft__tag { letter-spacing: 0; }
   text-align: center;
   white-space: nowrap;
   direction: ltr;
-  font: 800 calc(117 * var(--u)) / 0.82 var(--f-alexandria), sans-serif; /* spec 158 is for AMMAR OMAR (10 letters); CONNECTED GROUP (15) at 117 spans the same width */
+  /* one size for every site (docs/SITE-STANDARDS.md): 117, and never past 8.09vw, where CONNECTED VENTURES fills 96% of the screen */
+  font: 800 min(calc(117 * var(--u)), 8.09vw) / 0.82 var(--f-alexandria), sans-serif;
   letter-spacing: -0.035em;
   color: rgba(176, 155, 120, 0.2);
   padding: calc(10 * var(--u)) 0 calc(18 * var(--u));
@@ -225,7 +226,9 @@ html[dir="rtl"] .cgf--m .ao-ft__brand { align-items: flex-start; }
 .cgf--m .ao-ft__col h4 { white-space: normal; font-size: max(10px, calc(8.3 * var(--u))); padding-bottom: calc(6 * var(--u)); }
 .cgf--m .ao-ft__col a { font-size: max(10px, calc(8.3 * var(--u))); } /* same as ammaromar.com's phone footer: 8.3u, never under 10px */
 .cgf--m .cgf-bar { margin: 0 calc(19 * var(--u)); font-size: 11px; } /* as on ammaromar.com */
-.cgf--m .cgf-wm, .cgf--m .cgf-wm::after { font-size: calc(30.3 * var(--u)); } /* spans the same width as AMMAR OMAR on the phone */
+.cgf--m .cgf-wm, .cgf--m .cgf-wm::after { font-size: min(calc(30.3 * var(--u)), 8.09vw); } /* the same size on every site */
+/* the word is English on /ar too: keep its spacing where the Arabic phone view resets it to 0 */
+html[lang="ar"] .view-mobile .cgf .cgf-wm { letter-spacing: -0.035em !important; }
 .cgf--m .cgf-wm::after { background-size: calc(202 * var(--u)) calc(86 * var(--u)), auto; }
 
 /* touch screens have no hover: the pattern spot sweeps across the whole wordmark every 5 seconds */
