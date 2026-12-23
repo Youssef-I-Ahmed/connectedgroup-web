@@ -963,7 +963,7 @@ html.mxf-pageFill, html.mxf-pageFill body { background: rgb(241, 237, 228); }
 @media (min-width: 744px), (orientation: landscape) and (min-width: 520px) {
   .mx-folds { --out: cubic-bezier(.22, 1, .36, 1); --ground: #1f1b14; --gold: #dcc18a; }
   .mx-fold {
-    position: absolute; z-index: 2; top: calc(22 * var(--u)); inset-inline-end: calc(40 * var(--u)); width: max(48px, calc(52 * var(--u))); height: max(48px, calc(52 * var(--u))); padding: 0;
+    position: absolute; z-index: 2; top: calc(22 * var(--u)); inset-inline-end: calc(40 * var(--u)); width: max(44px, calc(47 * var(--u))); height: max(44px, calc(47 * var(--u))); padding: 0; /* 47 = the pill, so they read as one piece (all sites) */
     display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--ground); box-shadow: 0 0 0 1px rgba(220, 193, 138, .38), 0 6px 22px rgba(0, 0, 0, .22); cursor: pointer;
     transform: scale(0); visibility: hidden; transition: transform .45s var(--out), visibility 0s .45s;
   }
