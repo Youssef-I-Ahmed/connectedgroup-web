@@ -975,6 +975,11 @@ html.mxf-pageFill, html.mxf-pageFill body { background: rgb(241, 237, 228); }
   .is-open .mx-fold { transform: scale(1.06); transition-delay: 0s; }
   .is-folded .mx-fold path { animation: mx-fold-draw 1s var(--out) .3s both; }
   .is-open .mx-fold path { animation: mx-fold-draw2 1s var(--out) both; }
+  /* S10 the left side of the mark: the A draws itself, then its light stripes come down one after the other */
+  .mx-fold svg.left { width: 54%; margin-top: -8%; }
+  .mx-fold .left path { stroke-width: .8; }
+  .is-folded .mx-fold .left .ray { stroke: none; animation: mx-fold-ray .5s var(--out) calc(.75s + var(--p) * .14s) both; }
+  .is-open .mx-fold .left .ray { animation: mx-fold-ray2 .5s var(--out) calc(.4s + var(--p) * .14s) both; }
   .is-folded .mx-navlogo { transform: translateY(calc(-130 * var(--u))); }
   /* the pill beside the button, its near end touching it */
   .mx-folds .mx-navpill { clip-path: inset(0 round 60px); transition: transform .6s var(--out), clip-path .6s var(--out), background-color .3s, visibility 0s; }
@@ -993,5 +998,7 @@ html.mxf-pageFill, html.mxf-pageFill body { background: rgb(241, 237, 228); }
   .is-folded:not(.is-open) .mx-lang { transform: translate(var(--lang-x), calc(var(--lang-y) - 40px)) scale(.4); opacity: 0; visibility: hidden; transition: transform .35s var(--out), opacity .2s, visibility 0s .35s; }
 }
 @keyframes mx-fold-draw { from { stroke-dashoffset: 1; fill-opacity: 0; } 60% { fill-opacity: 0; } to { stroke-dashoffset: 0; fill-opacity: 1; } }
+@keyframes mx-fold-ray { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes mx-fold-ray2 { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
 @keyframes mx-fold-draw2 { from { stroke-dashoffset: 1; fill-opacity: 0; } 60% { fill-opacity: 0; } to { stroke-dashoffset: 0; fill-opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .mx-folds *, .mx-fold path { transition: none !important; animation: none !important; } }
