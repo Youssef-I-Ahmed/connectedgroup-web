@@ -22,7 +22,7 @@
 .cgf a { color: inherit; text-decoration: none; }
 html[lang="ar"] .cgf { font-family: var(--f-alexandria), var(--f-inter), sans-serif; }
 
-/* ---- top row: brand left, links right (same in Arabic; text inside each block follows the language) ---- */
+/* ---- top row: brand left, links right (Arabic: mirrored by U4 at the end; without it only the text inside each block turns) ---- */
 .cgf .ao-ft__in {
   direction: ltr;
   max-width: calc(1177 * var(--u));
@@ -44,7 +44,8 @@ html[dir="rtl"] .cgf :is(.ao-ft__left, .ao-ft__col) { direction: rtl; }
   color: #000;
   white-space: nowrap;
 }
-html[lang="ar"] .cgf .ao-ft__brand { letter-spacing: 0; }
+/* the name is English on /ar too: keep its spacing where the Arabic phone view resets it to 0 */
+html[lang="ar"] .view-mobile .cgf .ao-ft__brand span { letter-spacing: -0.03em !important; }
 .cgf .ao-ft__mark { flex: none; width: calc(96 * var(--u)); height: calc(50 * var(--u)); color: #b09b78; }
 .cgf .ao-ft__tag {
   margin-top: calc(18 * var(--u));
@@ -336,3 +337,7 @@ html[lang="ar"] .view-mobile .cgf .cgf-wm { letter-spacing: -0.035em !important;
   .ao-ft__co:nth-of-type(7) { --i: 6; }
   .ao-ft__co:nth-of-type(8) { --i: 7; }
 }
+
+/* ---- U4 Arabic footer (flags footerRtl / mFooterRtl): the same order as Connected Flow's, read from the right:
+   brand, companies, Support. The bar under it already follows the page direction. ---- */
+:is(html[dir="rtl"].mxf-footerRtl .cgf--d, html[dir="rtl"].mxf-mFooterRtl .cgf--m) .ao-ft__in { direction: rtl; }

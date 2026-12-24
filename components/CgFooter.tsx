@@ -9,7 +9,7 @@ import { SUB_SLUGS, COMPANIES } from "./SubsidiariesDeck";
 // right; hovering or focusing a company turns it bold in its colour. Under it:
 // copyright + Back to top, then the big CONNECTED GROUP whose geometric pattern shows only under the pointer
 // (phones: it sweeps across every 5s). Styles: app/cg-footer.css; behaviour: lib/fx/cg-footer.js.
-// Company names + notes stay in English in both languages (as on ammaromar.com).
+// Company names, Connected Group itself included, stay in English in both languages.
 // Social links: PLACEHOLDER (no URLs yet), the icons are not links until Yousef sends them.
 const SOCIAL: { label: string; url: string; vb: string; d: string; rule?: "evenodd" }[] = [
   {
@@ -24,7 +24,7 @@ const SOCIAL: { label: string; url: string; vb: string; d: string; rule?: "eveno
 
 const T = {
   en: { rights: "All rights reserved.", name: "Connected Group", top: "Back to top" },
-  ar: { rights: "جميع الحقوق محفوظة.", name: "كونكتد جروب", top: "العودة للأعلى" },
+  ar: { rights: "جميع الحقوق محفوظة.", name: "Connected Group", top: "العودة للأعلى" },
 };
 
 export default function CgFooter({ lang, view }: { lang: Lang; view: "d" | "m" }) {
@@ -39,7 +39,7 @@ export default function CgFooter({ lang, view }: { lang: Lang; view: "d" | "m" }
           <div className="ao-ft__left">
             <div className="ao-ft__brand">
               <LogoMark uid={`cgf${view}`} className="ao-ft__mark" tight />
-              <span>{t("CONNECTED GROUP")}</span>
+              <span>CONNECTED GROUP</span>
             </div>
             <p className="ao-ft__tag">{t("EVERYTHING CONNECTS, EVERYTHING EVOLVES!")}</p>
             <div className="ao-ft__social">
