@@ -991,6 +991,12 @@ html.mxf-pageFill, html.mxf-pageFill body { background: rgb(241, 237, 228); }
   .is-open .mx-fold { transform: scale(1.06); transition-delay: 0s; }
   .is-folded .mx-fold path { animation: mx-fold-draw 1s var(--out) .3s both; }
   .is-open .mx-fold path { animation: mx-fold-draw2 1s var(--out) both; }
+  /* S11 three stripes from the mark: each one is pulled out from the left, one after the other */
+  .mx-fold svg.bars { width: 54%; }
+  .mx-folds .mx-fold .bars path { stroke: none; animation: none; }
+  .mx-fold .b { transform-box: fill-box; transform-origin: 0 50%; }
+  .is-folded .mx-fold .b { animation: mx-fold-bar .55s var(--out) calc(.3s + var(--p) * .11s) both; }
+  .is-open .mx-fold .b { animation: mx-fold-bar2 .55s var(--out) calc(var(--p) * .11s) both; }
   /* S10 the left side of the mark: the A draws itself, then its light stripes come down one after the other */
   .mx-fold svg.left { width: 54%; margin-top: -8%; }
   .mx-fold .left path { stroke-width: .8; }
@@ -1014,6 +1020,8 @@ html.mxf-pageFill, html.mxf-pageFill body { background: rgb(241, 237, 228); }
   .is-folded:not(.is-open) .mx-lang { transform: translate(var(--lang-x), calc(var(--lang-y) - 40px)) scale(.4); opacity: 0; visibility: hidden; transition: transform .35s var(--out), opacity .2s, visibility 0s .35s; }
 }
 @keyframes mx-fold-draw { from { stroke-dashoffset: 1; fill-opacity: 0; } 60% { fill-opacity: 0; } to { stroke-dashoffset: 0; fill-opacity: 1; } }
+@keyframes mx-fold-bar { from { transform: scaleX(0); } }
+@keyframes mx-fold-bar2 { from { transform: scaleX(0); } }
 @keyframes mx-fold-ray { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
 @keyframes mx-fold-ray2 { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
 @keyframes mx-fold-draw2 { from { stroke-dashoffset: 1; fill-opacity: 0; } 60% { fill-opacity: 0; } to { stroke-dashoffset: 0; fill-opacity: 1; } }
