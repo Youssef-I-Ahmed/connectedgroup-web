@@ -239,8 +239,8 @@ html[dir="rtl"] .m-footer.m-fl::before { transform-origin: right center; }
    The box wraps the art so the light can sit on it (an <img> has no ::after); masked by the art itself. */
 @property --mx-msx { syntax: "<number>"; inherits: false; initial-value: -0.4; }
 .m-about2-artbox { position: relative; }
-html[dir="rtl"] .m-about2-artbox { scale: -1 1; }
-html[dir="rtl"] .m-about2-artbox .m-about2-art { scale: none; }
+html[dir="rtl"]:not(.mxf-arTrueLogo) .m-about2-artbox { scale: -1 1; }
+html[dir="rtl"]:not(.mxf-arTrueLogo) .m-about2-artbox .m-about2-art { scale: none; }
 .m-about2-artbox::after {
   content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen;
   -webkit-mask: url(/figma/5bad1e10b21feefd0eb260856a8549069a8b0c96.png) no-repeat 50% 42% / cover;
