@@ -87,7 +87,7 @@
 | الموقع | الخلفية / الرسمة | الخط معمول من | الحركة |
 |---|---|---|---|
 | Connected Flow | `#1b2124` / `#fff` | [موج](menu-icons/connected-flow.svg) | الموج بيجري (المرجع، مركّب ومظبوط، ما يتغيرش) |
-| Connected Group | `#1f1b14` / `#dcc18a` | [3 شروط بميل حرف الـ A](menu-icons/connected-group.svg) | أشعة الضوء بتخرج من طرفهم اليمين، والشمال دهبي كامل من غير أي تشريط |
+| Connected Group | `#1f1b14` / `#dcc18a` | [3 شروط بميل حرف الـ A](menu-icons/connected-group.svg) | وهم ثابتين دهبي كامل من غير أي تقطيع؛ ومع الحركة أشعة الـ A التلاتة بتعدي وتخرج من طرفهم اليمين |
 | Ammar Omar | `#252729` / `#ece7df` | [راس الـ A المثلث](menu-icons/ammar-omar.svg) | بتمشي لتحت ورا بعض |
 | Connected Systems | `#0f1657` / `#eaf0ff` | [نقط بيانات، وفي كل خط نقطة `#56cff2`](menu-icons/connected-systems.svg) | كل خط بيجري بسرعته |
 | Connected Ventures | `#33201a` / `#ebe6e1` | [قطع بازل راكبة في بعض بدرجتين](menu-icons/connected-ventures.svg) | كل صف بيجري بسرعته |
