@@ -107,6 +107,22 @@ html.mx-appear.mxf-headingReveal :is(.cg-news .n-12-12503, .cg-connect .n-3-1507
   mask: radial-gradient(ellipse 36% 46% at 57% 52%, transparent 62%, #000 100%); }
 html[dir="rtl"] .mx-hv-tint { scale: -1 1; } /* keep the clear window on the (un-mirrored) logo */
 
+/* F3 AR hero with the building the right way round (flag heroArTrueLogo): own pictures, nothing mirrored */
+html[dir="rtl"].mxf-heroArTrueLogo .n-3-840 { scale: none; background-image: url(/hero-seq/ra/photo.webp); }
+html[dir="rtl"].mxf-heroArTrueLogo .mx-hv-tint { scale: none; }
+/* two lines each, as in English, so they stay clear of the O */
+html[dir="rtl"].mxf-heroArTrueLogo .cg-home .n-3-162 { max-width: 4.9em; line-height: 1.28 !important; } /* room for the Arabic dots between the lines */
+@media not all and (orientation: landscape) and (max-height: 550px) and (any-pointer: coarse) {
+  html[dir="rtl"].mxf-heroArTrueLogo .cg-home .n-3-162 { margin-top: calc(-26 * var(--u)); }
+}
+@media (orientation: landscape) and (max-height: 550px) and (any-pointer: coarse) {
+  html[dir="rtl"].mxf-heroArTrueLogo .cg-home .n-3-162 { padding-bottom: .2em; }
+}
+html[dir="rtl"].mxf-heroArTrueLogo .cg-home .n-3-163 { max-width: 8.5em; }
+@media (min-width: 744px) and (prefers-reduced-motion: no-preference), (orientation: landscape) and (min-width: 520px) and (prefers-reduced-motion: no-preference) {
+  html[dir="rtl"].mxf-heroVideo.mxf-heroArTrueLogo .cg-home .n-3-840 { background-image: url(/hero-seq/ra/001.webp); }
+}
+
 /* ===== G1 Home About = About page's About section (flag homeAboutDesktop, lib/pages.ts). Desktop. =====
    .mx-ha sits where the gold-ring section was (top 812) and is as tall as the About page section (809,
    was 717), so everything below moves down 92. Inner nodes keep their About-page Figma coordinates. */
