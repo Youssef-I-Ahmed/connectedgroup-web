@@ -89,7 +89,7 @@
 | Connected Knowledge | `#034545` / `#e2f0ee` | [صفحة الكتاب وتحتها ورقتين](menu-icons/connected-knowledge.svg) | لما يتركب |
 | Connected Potential | `#4c3c70` / `#ece8f6` | [3 شروط بتصغر وبتبهت](menu-icons/connected-potential.svg) | لما يتركب |
 | Connected Capital | `#173f35` / `#e2efe9` | [3 أسهم طالعة](menu-icons/connected-capital.svg) | لما يتركب |
-| Connected Conversions | `#491017` / `#f3e4e5` | [كف الإيد: خط فوق و3 صوابع](menu-icons/connected-conversions.svg) | لما يتركب |
+| Connected Conversions | `#360a10` / `#f6e9ea` | [كف الإيد: خط فوق و3 صوابع](menu-icons/connected-conversions.svg) | كل شرطة بتتشد من الشمال |
 
 الأشكال القديمة لسه موجودة كاختيارات: `navFoldMark` في Connected Group و`foldMark` في الباقي، `'bars'` (الشروط) أو `'left'` (النص الشمال من اللوجو) أو `'logo'` (اللوجو كله).
 
