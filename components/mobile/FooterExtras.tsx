@@ -10,7 +10,7 @@ const COPY = {
     rights: "Connected Group. All rights reserved.", top: "Back to top" },
   ar: { ask: "مستعد للتواصل؟", go: "ابدأ المحادثة", news: "اشترك في أخبار المجموعة", email: "بريدك الإلكتروني", join: "اشترك",
     ok: "شكراً، تم تسجيلك.", err: "تعذر الاشتراك الآن. حاول مرة أخرى.", bad: "اكتب بريداً إلكترونياً صحيحاً.",
-    rights: "كونكتد جروب. جميع الحقوق محفوظة.", top: "العودة للأعلى" },
+    rights: "Connected Group. جميع الحقوق محفوظة.", top: "العودة للأعلى" },
 };
 
 const Arrow = ({ up = false }: { up?: boolean }) => (

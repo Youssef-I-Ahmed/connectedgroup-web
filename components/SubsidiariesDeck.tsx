@@ -8,7 +8,7 @@ import type { Lang } from "@/lib/pages";
 export const SUB_SLUGS = ["flow", "capital", "ventures", "conversions", "knowledge", "systems", "identity", "potential"];
 export const COMPANIES: Record<Lang, string[]> = {
   en: ["Connected Flow", "Connected Capital", "Connected Ventures", "Connected Conversions", "Connected Knowledge", "Connected Systems", "Connected Identity", "Connected Potential"],
-  ar: ["كونكتد فلو", "كونكتد كابيتال", "كونكتد فنتشرز", "كونكتد كونفرجنز", "كونكتد نولدج", "كونكتد سيستمز", "كونكتد آيدنتيتي", "كونكتد بوتنشال"],
+  ar: ["Connected Flow", "Connected Capital", "Connected Ventures", "Connected Conversions", "Connected Knowledge", "Connected Systems", "Connected Identity", "Connected Potential"],
 };
 
 // one-line notes (Yousef), same order as SLUGS; used by the I2 infinity path (lib/fx/subs-infinity.js)

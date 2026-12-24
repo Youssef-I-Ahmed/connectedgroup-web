@@ -2,9 +2,9 @@
 export const AR = document.documentElement.lang === 'ar';
 const SITE = 'https://www.connected.group' + (AR ? '/ar' : ''), page = id => SITE + '/subsidiaries#' + id;
 const ARABIC = {
-  group: ['كونكتد جروب'], flow: ['كونكتد فلو', 'أتمتة الأعمال والتكامل'], capital: ['كونكتد كابيتال', 'الوصول للتمويل والحلول المالية'], ventures: ['كونكتد فنتشرز', 'بناء الأعمال وتطويرها'],
-  conversions: ['كونكتد كونفرجنز', 'استقطاب العملاء والتحويل'], knowledge: ['كونكتد نولدج', 'التعلم الشخصي والنمو المهني'], systems: ['كونكتد سيستمز', 'التقنية والابتكار الرقمي'],
-  identity: ['كونكتد آيدنتيتي', 'استراتيجية العلامة والتواصل'], potential: ['كونكتد بوتنشال', 'التعلم المؤسسي وتطوير القدرات'],
+  group: ['Connected Group'], flow: ['Connected Flow', 'أتمتة الأعمال والتكامل'], capital: ['Connected Capital', 'الوصول للتمويل والحلول المالية'], ventures: ['Connected Ventures', 'بناء الأعمال وتطويرها'],
+  conversions: ['Connected Conversions', 'استقطاب العملاء والتحويل'], knowledge: ['Connected Knowledge', 'التعلم الشخصي والنمو المهني'], systems: ['Connected Systems', 'التقنية والابتكار الرقمي'],
+  identity: ['Connected Identity', 'استراتيجية العلامة والتواصل'], potential: ['Connected Potential', 'التعلم المؤسسي وتطوير القدرات'],
 };
 export const WORLDS = [
   { id: 'group', scrim: '#1b1230', name: 'Connected Group', dark: true, ink: '#f4ead8' },
@@ -17,7 +17,7 @@ export const WORLDS = [
   { id: 'identity', dark: true, scrim: '#2e1c02', name: 'Connected Identity', line: 'Brand Strategy & Communication', ink: '#fff3d6' },
   { id: 'potential', scrim: '#3a2370', name: 'Connected Potential', line: 'Organisational Learning & Capability Advancement', dark: true, ink: '#f6eeff' },
 ].map(w => ({ ...w, ...(AR && { name: ARABIC[w.id][0], line: ARABIC[w.id][1] }), href: w.line ? page(w.id) : SITE + '/about' }));
-export const VISIT = AR ? 'زيارة الموقع' : 'Visit site', ABOUT = AR ? 'عن كونكتد جروب' : 'About the group';
+export const VISIT = AR ? 'زيارة الموقع' : 'Visit site', ABOUT = AR ? 'عن Connected Group' : 'About the group';
 // The group speaks a new line each time the loop comes back round to it.
 export const LAPS = AR ? [
   { big: 'روابط ترتقي بك.', small: 'كل شيء يتصل، كل شيء يتطور!' },
