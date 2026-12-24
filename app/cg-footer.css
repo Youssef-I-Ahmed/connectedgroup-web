@@ -339,4 +339,4 @@ html[lang="ar"] .view-mobile .cgf .cgf-wm { letter-spacing: -0.035em !important;
 
 /* ---- U4 Arabic footer (flags footerRtl / mFooterRtl): the same order as Connected Flow's, read from the right:
    brand, companies, Support. The bar under it already follows the page direction. ---- */
-html[dir="rtl"].mxf-footerRtl .cgf--d .ao-ft__in { direction: rtl; }
+:is(html[dir="rtl"].mxf-footerRtl .cgf--d, html[dir="rtl"].mxf-mFooterRtl .cgf--m) .ao-ft__in { direction: rtl; }
