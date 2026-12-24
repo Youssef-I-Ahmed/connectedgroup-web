@@ -75,10 +75,10 @@ export function getPage(slug: Slug, lang: Lang): PageData {
 }
 
 export const TITLES: Record<Slug, { en: string; ar: string }> = {
-  home: { en: "Connected Group", ar: "كونكتد جروب" },
-  about: { en: "About | Connected Group", ar: "من نحن | كونكتد جروب" },
-  subsidiaries: { en: "Subsidiaries | Connected Group", ar: "الشركات التابعة | كونكتد جروب" },
-  careers: { en: "Careers | Connected Group", ar: "الوظائف | كونكتد جروب" },
-  news: { en: "News | Connected Group", ar: "الأخبار | كونكتد جروب" },
-  connect: { en: "Connect | Connected Group", ar: "تواصل | كونكتد جروب" },
+  home: { en: "Connected Group", ar: "Connected Group" },
+  about: { en: "About | Connected Group", ar: "من نحن | Connected Group" },
+  subsidiaries: { en: "Subsidiaries | Connected Group", ar: "الشركات التابعة | Connected Group" },
+  careers: { en: "Careers | Connected Group", ar: "الوظائف | Connected Group" },
+  news: { en: "News | Connected Group", ar: "الأخبار | Connected Group" },
+  connect: { en: "Connect | Connected Group", ar: "تواصل | Connected Group" },
 };

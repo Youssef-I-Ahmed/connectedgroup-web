@@ -7,6 +7,8 @@ html[dir="rtl"] .n-8-3073 { scale: -1 1; }
 /* 8-3073 has transform-origin 0 0, so the flip swings it off its box (art lands off-screen left, under
    the text). Shift it back by its own width so the mirrored art sits where the box is. */
 html[dir="rtl"] .n-8-3073 { translate: calc(1113.12 * var(--u)) var(--mx-py, 0px); }
+/* F4 (flag arTrueLogo): the logo is never mirrored. The whole mark, a little smaller, stands right of the text; it drifts less, so its foot stays off the founder photo below. */
+html[dir="rtl"].mxf-arTrueLogo .n-8-3073 { scale: .8; translate: calc(-150 * var(--u)) calc(15 * var(--u) + .3 * var(--mx-py, 0px)); }
 
 /* AR: phone number must read left-to-right */
 html[dir="rtl"] [data-i18n^="+"] .tx { direction: ltr; unicode-bidi: isolate; text-align: right; }

@@ -161,7 +161,7 @@ export default function MobileView({ slug, lang }: { slug: Slug; lang: Lang }) {
                 <h2>{t("THE MAN BEHIND IT ALL")}</h2>
                 <p>{t(FOUNDER)}</p>
               </div>
-              <img src={IMG.portrait} alt={lang === "ar" ? "عمّار عمر" : "Ammar Omar"} className="m-founder-img" />
+              <img src={IMG.portrait} alt={lang === "ar" ? "Ammar Omar" : "Ammar Omar"} className="m-founder-img" />
             </section>
             <Cards />
             <section className="m-values">
