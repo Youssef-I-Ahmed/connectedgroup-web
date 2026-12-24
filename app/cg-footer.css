@@ -44,7 +44,8 @@ html[dir="rtl"] .cgf :is(.ao-ft__left, .ao-ft__col) { direction: rtl; }
   color: #000;
   white-space: nowrap;
 }
-html[lang="ar"] .cgf .ao-ft__brand { letter-spacing: 0; }
+/* the name is English on /ar too: keep its spacing where the Arabic phone view resets it to 0 */
+html[lang="ar"] .view-mobile .cgf .ao-ft__brand span { letter-spacing: -0.03em !important; }
 .cgf .ao-ft__mark { flex: none; width: calc(96 * var(--u)); height: calc(50 * var(--u)); color: #b09b78; }
 .cgf .ao-ft__tag {
   margin-top: calc(18 * var(--u));
