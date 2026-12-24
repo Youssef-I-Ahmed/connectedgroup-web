@@ -1035,3 +1035,15 @@ html.mxf-pageFill, html.mxf-pageFill body { background: rgb(241, 237, 228); }
 @keyframes mx-fold-ray2 { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
 @keyframes mx-fold-draw2 { from { stroke-dashoffset: 1; fill-opacity: 0; } 60% { fill-opacity: 0; } to { stroke-dashoffset: 0; fill-opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .mx-folds *, .mx-fold path { transition: none !important; animation: none !important; } }
+
+/* ===== S13 phones: the menu button is the same moving icon (flag mMenuIcon, components/mobile/MobileMenu.tsx); open, it is the X ===== */
+.m-burger.has-icon { background: #1f1b14 !important; border: 0; box-shadow: 0 0 0 1px rgba(220, 193, 138, .38); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.m-burger.has-icon > span { background: #dcc18a; opacity: 0; }
+.m-burger.has-icon.is-open > span:nth-child(1), .m-burger.has-icon.is-open > span:nth-child(3) { opacity: 1; }
+.m-burger.has-icon > i { position: absolute; inset: 0; display: grid; place-items: center; --ground: #1f1b14; color: #dcc18a; transition: opacity .25s, scale .35s cubic-bezier(.2,.8,.2,1); }
+.m-burger.has-icon.is-open > i { opacity: 0; scale: .5; }
+.m-burger .lines { display: block; width: 56%; height: auto; fill: currentColor; overflow: hidden; }
+.m-burger .lines .rays { fill: var(--ground); }
+.m-burger .lines svg { width: 12px; height: 5px; overflow: hidden; }
+.m-burger .lines .m { animation: mx-fold-rays calc(1.5s - var(--p) * .15s) linear infinite paused; }
+@media (prefers-reduced-motion: reduce) { .m-burger .lines .m { animation: none; } .m-burger.has-icon > i, .m-burger.has-icon > span { transition: none; } }
