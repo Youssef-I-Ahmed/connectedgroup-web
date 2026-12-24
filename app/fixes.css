@@ -995,7 +995,8 @@ html.mxf-pageFill, html.mxf-pageFill body { background: rgb(241, 237, 228); }
   .mx-fold svg.lines { width: 56%; overflow: hidden; }
   .mx-folds .mx-fold .lines path { stroke: none; animation: none; }
   .mx-folds .mx-fold .lines .rays path { fill: var(--ground); }
-  .mx-fold .lines .m { animation: mx-fold-rays 1.5s linear infinite paused; }
+  .mx-fold .lines svg { width: 12px; height: 5px; overflow: hidden; } /* the window the rays run through, in the icon's own units */
+  .mx-fold .lines .m { animation: mx-fold-rays calc(.95s - var(--p) * .1s) linear infinite paused; }
   /* S11 three stripes from the mark: each one is pulled out from the left, one after the other */
   .mx-fold svg.bars { width: 54%; }
   .mx-folds .mx-fold .bars path { stroke: none; animation: none; }
@@ -1025,7 +1026,7 @@ html.mxf-pageFill, html.mxf-pageFill body { background: rgb(241, 237, 228); }
   .is-folded:not(.is-open) .mx-lang { transform: translate(var(--lang-x), calc(var(--lang-y) - 40px)) scale(.4); opacity: 0; visibility: hidden; transition: transform .35s var(--out), opacity .2s, visibility 0s .35s; }
 }
 @keyframes mx-fold-draw { from { stroke-dashoffset: 1; fill-opacity: 0; } 60% { fill-opacity: 0; } to { stroke-dashoffset: 0; fill-opacity: 1; } }
-@keyframes mx-fold-rays { to { transform: translateX(38px); } }
+@keyframes mx-fold-rays { to { transform: translateX(10px); } }
 @keyframes mx-fold-bar { from { transform: scaleX(0); } }
 @keyframes mx-fold-bar2 { from { transform: scaleX(0); } }
 @keyframes mx-fold-ray { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
