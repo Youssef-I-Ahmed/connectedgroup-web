@@ -31,6 +31,7 @@ a { color: inherit; text-decoration: none; }
 .hint { position: fixed; inset-inline-end: var(--pad); width: 180px; text-align: center; bottom: calc(var(--pad) + 112px); font-size: 13px; font-weight: 400; pointer-events: none; transition: opacity .4s; z-index: 2; }
 .moved .hint { opacity: 0; }
 .chapter h2 { font-weight: 800; font-size: clamp(27px, 3.2vw, 52px); letter-spacing: -.01em; text-transform: uppercase; }
+.caps :is(.chapter, .hint, .top) { text-transform: uppercase; }
 .embed .top { display: none; }
 .drive #stage { touch-action: pan-y; }
 .drive .ring { display: none; }
