@@ -114,6 +114,7 @@ const go = i => { if (DRIVE) return tellHost({ go: i }); const k = Math.round(ai
 const step = d => { if (DRIVE) return tellHost({ step: d }); if (leaving(d)) return; aim = d > 0 ? Math.floor(aim + 1.001) : Math.ceil(aim - 1.001); aim = clamp(aim, Math.round(u) - 2, Math.round(u) + 2); dir = d; document.documentElement.classList.add('moved'); };
 addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (DRIVE && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) { e.preventDefault(); tellHost({ key: e.key === 'ArrowDown' ? 1 : -1, repeat: e.repeat }); return; } // the page counts the presses
   if (['ArrowDown', 'ArrowRight', 'PageDown'].includes(e.key) || (e.key === ' ' && e.target === document.body)) { e.preventDefault(); if (!e.repeat) step(1); }
   if (['ArrowUp', 'ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); if (!e.repeat) step(-1); }
 });
