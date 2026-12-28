@@ -1,7 +1,7 @@
 /* One quiet moment in every place (a click starts it, the first visit plays it), and two tall banners beside the logo. */
 import { THREE, L, S, TAU, clamp, lerp, smooth, rng, patch, markCentre, CLOCK } from './kit.js';
 import { MARKS } from './marks.js';
-import { WORLDS, LAPS, AR } from './content.js';
+import { WORLDS, LAPS, AR, caps } from './content.js';
 import { mark, sheet, font } from './brand.js';
 import { GROUND, instanced } from './arch.js';
 
@@ -31,7 +31,7 @@ function sample(w, h, n, paint, seed = 5) {
   return Array.from({ length: n }, (_, i) => pts[i % pts.length]);
 }
 export const samplePart = (id, n) => { const { box } = MARKS[id], h = Math.round(700 * box[3] / box[2]); return sample(700, h, n, x => mark(x, id, 350, h / 2, 698, '#fff')); };
-const sampleText = (lines, n) => sample(1400, 420, n, x => { x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.direction = AR ? 'rtl' : 'ltr'; x.font = `600 124px ${font()}`; lines.forEach((l, i) => x.fillText(l, 700, 115 + i * 190, 1380)); });
+const sampleText = (lines, n) => sample(1400, 420, n, x => { x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.direction = AR ? 'rtl' : 'ltr'; x.font = `600 124px ${font()}`; lines.forEach((l, i) => x.fillText(caps(l), 700, 115 + i * 190, 1380)); });
 
 /* A swarm of lights that can take any shape. */
 function swarm(n, { size, blend = THREE.AdditiveBlending, wild = 2, soft = 1, power = 3 }) {
@@ -112,7 +112,7 @@ export function eight(t, o, v) { const c = Math.cos(t), s = Math.sin(t), q = 1 +
 function banners(id) {
   const { cloth, ink } = SPEC[id], BW = 2.3, BH = 9, words = AR ? ['كل شيء يتطور', 'كل شيء يتصل'] : ['Everything connects', 'Everything evolves'], x0 = markCentre(id) - 1.1, out = [], masts = [];
   words.forEach((word, i) => {
-    const map = sheet(384, 1504, x => { x.fillStyle = cloth; x.fillRect(0, 0, 384, 1504); const g = x.createLinearGradient(0, 0, 384, 0); [0, .22, .48, .74, 1].forEach((s, j) => g.addColorStop(s, j % 2 ? 'rgba(255,255,255,.08)' : 'rgba(0,0,0,.12)')); x.fillStyle = g; x.fillRect(0, 0, 384, 1504); x.strokeStyle = ink; x.globalAlpha = .35; x.lineWidth = 2; x.strokeRect(26, 26, 332, 1452); x.globalAlpha = 1; mark(x, id, 192, 590, 200, ink); x.fillStyle = ink; x.save(); x.translate(192, 1410); x.rotate(-Math.PI / 2); x.font = `400 66px ${font()}`; x.textBaseline = 'middle'; x.direction = 'ltr'; x.textAlign = 'left'; x.fillText(word, 0, 4, 700); x.restore(); });
+    const map = sheet(384, 1504, x => { x.fillStyle = cloth; x.fillRect(0, 0, 384, 1504); const g = x.createLinearGradient(0, 0, 384, 0); [0, .22, .48, .74, 1].forEach((s, j) => g.addColorStop(s, j % 2 ? 'rgba(255,255,255,.08)' : 'rgba(0,0,0,.12)')); x.fillStyle = g; x.fillRect(0, 0, 384, 1504); x.strokeStyle = ink; x.globalAlpha = .35; x.lineWidth = 2; x.strokeRect(26, 26, 332, 1452); x.globalAlpha = 1; mark(x, id, 192, 590, 200, ink); x.fillStyle = ink; x.save(); x.translate(192, 1410); x.rotate(-Math.PI / 2); x.font = `400 66px ${font()}`; x.textBaseline = 'middle'; x.direction = 'ltr'; x.textAlign = 'left'; x.fillText(caps(word), 0, 4, 700); x.restore(); });
     const u = { open: { value: 0 }, clock: CLOCK }, m = new THREE.Mesh(new THREE.PlaneGeometry(BW, BH, 8, 90).translate(0, -BH / 2, 0), patch(new THREE.MeshStandardMaterial({ map, side: THREE.DoubleSide, roughness: .85, emissive: '#fff', emissiveMap: map, emissiveIntensity: .1 }), { uniforms: u, head: 'uniform float open, clock;', vertex: `{ float d = (1. - uv.y) * ${BH.toFixed(1)}, l = open * ${BH.toFixed(1)}, R = .12 + .24 * (1. - open); if (d > l) { float a = (d - l) / R; transformed.y = -l - R * sin(a); transformed.z += R * (1. - cos(a)); } else transformed.z += (sin(d * .9 - clock * 1.5 + ${i}.7) * .12 + sin(position.x * 2.4 + clock * 1.1) * .07) * d / l; }` }));
     m.position.set(x0 + (i ? 1 : -1) * 10.9, 5.55, -L - .6); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; m.visible = false; m.userData.open = u.open; out.push(m);
     // The frame it hangs from: two masts and a crossbar.

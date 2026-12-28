@@ -1,5 +1,8 @@
 // Every word on the site lives here, in both languages. The Arabic is the wording of connected.group/ar.
 export const AR = document.documentElement.lang === 'ar';
+// ?caps: every word in capitals. The page's own words by CSS (.caps in style.css), the ones drawn on a canvas through caps().
+const CAPS = new URLSearchParams(location.search).has('caps'); if (CAPS) document.documentElement.classList.add('caps');
+export const caps = s => CAPS ? s.toUpperCase() : s;
 const SITE = 'https://www.connected.group' + (AR ? '/ar' : ''), page = id => SITE + '/subsidiaries#' + id;
 const ARABIC = {
   group: ['Connected Group'], flow: ['Connected Flow', 'أتمتة الأعمال والتكامل'], capital: ['Connected Capital', 'الوصول للتمويل والحلول المالية'], ventures: ['Connected Ventures', 'بناء الأعمال وتطويرها'],

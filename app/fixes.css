@@ -750,6 +750,7 @@ html.mx-ps-off .mx-ps { display: none !important; }
   html[lang="ar"] .mx-inf__name { font-family: var(--f-alexandria), sans-serif; letter-spacing: 0; }
   .mx-inf__note { margin: calc(12 * var(--u)) 0 0; font: 500 calc(17 * var(--u)) / 1.4 var(--f-inter), sans-serif; color: rgb(150, 126, 88); }
   html[lang="ar"] .mx-inf__note { font-family: var(--f-alexandria), sans-serif; }
+  .mx-inf--caps .mx-inf__note { text-transform: uppercase; } /* I5 (subsCaps) */
   .mx-inf__count { position: absolute; left: 0; right: 0; bottom: calc(6 * var(--u)); margin: 0; text-align: center; font: 500 calc(13 * var(--u)) / 1 var(--f-inter), sans-serif; letter-spacing: .12em; color: rgb(150, 126, 88); direction: ltr; }
   .mx-inf__item { position: absolute; width: calc(150 * var(--u)); height: calc(60 * var(--u)); padding: calc(6 * var(--u)) calc(10 * var(--u)); border: 0; border-radius: calc(12 * var(--u));
     background: rgb(241, 237, 228); cursor: pointer; transform: translate(-50%, -50%) scale(var(--s, 1)); transition: box-shadow .4s ease; }
