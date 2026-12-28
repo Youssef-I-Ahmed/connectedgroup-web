@@ -62,8 +62,10 @@ const film = post(renderer), paint = t => { renderer.setRenderTarget(film.main);
 const finest = () => Math.min(Math.max(devicePixelRatio, 1.5), 2.4, Math.sqrt(3.8e6 / (innerWidth * innerHeight)));
 let D = 16, fov = 45, dpr = finest(), tall = false;
 const worlds = new Array(N);
+// ?fast: the camera reaches the next place in about one second instead of two. ?lazy: only the place ahead is made ready, the others while the visitor stands still (see prepare() below).
+const PACE = query.has('fast') ? 4.8 : 2.4, LAZY = query.has('lazy'); let opened = false;
 function world(i) {
-  if (!worlds[i]) { const w = worlds[i] = BUILD[WORLDS[i].id](-(L - D), walk(WORLDS[i].id, -(L - D), tall)); reflections(w); w.dome = w.scene.children.find(o => o.renderOrder === -10); w.dome.userData.horizon?.then(c => { w.scene.fog.color.copy(c); reflections(w); }); Promise.all([w.dome.userData.horizon, arrived()]).then(() => capture(w)); w.dress = dress(WORLDS[i].id, w); }
+  if (!worlds[i]) { const w = worlds[i] = BUILD[WORLDS[i].id](-(L - D), walk(WORLDS[i].id, -(L - D), tall)); reflections(w); w.dome = w.scene.children.find(o => o.renderOrder === -10); w.dome.userData.horizon?.then(c => { w.scene.fog.color.copy(c); reflections(w); }); if (!LAZY || !opened) { w.caught = true; Promise.all([w.dome.userData.horizon, arrived()]).then(() => capture(w)); } opened = true; w.dress = dress(WORLDS[i].id, w); }
   return worlds[i];
 }
 function resize() {
@@ -112,6 +114,7 @@ const go = i => { if (DRIVE) return tellHost({ go: i }); const k = Math.round(ai
 const step = d => { if (DRIVE) return tellHost({ step: d }); if (leaving(d)) return; aim = d > 0 ? Math.floor(aim + 1.001) : Math.ceil(aim - 1.001); aim = clamp(aim, Math.round(u) - 2, Math.round(u) + 2); dir = d; document.documentElement.classList.add('moved'); };
 addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (DRIVE && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) { e.preventDefault(); tellHost({ key: e.key === 'ArrowDown' ? 1 : -1, repeat: e.repeat }); return; } // the page counts the presses
   if (['ArrowDown', 'ArrowRight', 'PageDown'].includes(e.key) || (e.key === ' ' && e.target === document.body)) { e.preventDefault(); if (!e.repeat) step(1); }
   if (['ArrowUp', 'ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); if (!e.repeat) step(-1); }
 });
@@ -196,6 +199,20 @@ function draw(t) {
   renderer.render(B.scene, cam2);
   stencil.setLocked(false); stencil.setTest(false); stencil.setMask(255);
 }
+/* ?lazy: a place is made ready in one go (built, shaders, photographs, its reflections) and only while the camera rests, so nothing heavy happens during a move.
+   The place after next comes first, because it shows through the next door; the far ones wait until the visitor has stood still a little longer. */
+let rest = 0, busy = false;
+const warm = w => { const was = renderer.getRenderTarget(); renderer.setRenderTarget(film.main); const p = renderer.compileAsync(w.scene, cam2); renderer.setRenderTarget(was); return p; };
+async function prepare() {
+  const k = Math.round(u), d = [0, 1, 2, -1, 3, -2, 4, -3, -4].find(q => !worlds[mod(k + q, N)]?.caught), near = d >= 0 && d < 3; if (!near) settled = true;
+  if (d === undefined || rest < (near ? .25 : .9) || (!near && show)) return;
+  busy = true;
+  try {
+    const w = world(mod(k + d, N)); if (d !== 0 && d !== 1) { w.update(0, 0, 0); w.dress(0); } await warm(w);
+    await Promise.all([w.dome.userData.horizon, arrived()]); while (rest < .15) await new Promise(requestAnimationFrame);
+    w.caught = true; capture(w); await warm(w);
+  } finally { busy = false; }
+}
 let prev = 0, slow = 0, times = [], settled = false, raised = -1e9, lowered = -1e9, ceiling = 9;
 function tick(now) {
   requestAnimationFrame(tick); if (Math.abs(ringS - ringTo) > .002) follow();
@@ -205,13 +222,13 @@ function tick(now) {
   // Whatever starts finishes: a pause in the scroll sends the camera on to the next stop.
   if (!touch && now - lastInput > 130 && aim !== Math.round(aim)) aim = dir > 0 ? Math.ceil(aim - .03) : Math.floor(aim + .03);
   if (calm.matches) { aim = Math.round(aim); if (u !== aim) { u = aim; vel = 0; canvas.animate([{ opacity: 0 }, { opacity: 1 }], 350); } }
-  else { const w = 2.4, n = Math.ceil(dt / .008), h = dt / n; for (let q = 0; q < n; q++) { vel += (w * w * (aim - u) - 2 * w * vel) * h; u += vel * h; } if (Math.abs(aim - u) < 1e-4 && Math.abs(vel) < 1e-3) { u = aim; vel = 0; } }
-  speed = lerp(speed, calm.matches ? 0 : vel, 1 - Math.exp(-dt * 8));
+  else { const w = PACE, n = Math.ceil(dt / .008), h = dt / n; for (let q = 0; q < n; q++) { vel += (w * w * (aim - u) - 2 * w * vel) * h; u += vel * h; } if (Math.abs(aim - u) < 1e-4 && Math.abs(vel) < 1e-3) { u = aim; vel = 0; } }
+  speed = lerp(speed, calm.matches ? 0 : vel * 2.4 / PACE, 1 - Math.exp(-dt * 8));
   const e = 1 - Math.exp(-dt * 4); look.x = lerp(look.x, calm.matches ? 0 : mouse.x, e); look.y = lerp(look.y, calm.matches ? 0 : mouse.y, e);
   // Without a mouse the places show what they can do by themselves, every eight seconds.
   if (hands.matches && !calm.matches && !touch && atStop()) { const p = now / 1000 % 8 / 3; if (p < 1) { point.set(-.6 + p * 1.2, -.42 + Math.sin(p * 9) * .12); woke = now - 1200; } }
-  still = atStop() && !show && !document.hidden ? still + dt : 0; if (still > 2.2) start(now / 1000);
-  paint(calm.matches ? 0 : now / 1000); words();
+  rest = Math.abs(aim - u) < .01 ? rest + dt : 0; still = atStop() && !show && !document.hidden ? still + dt : 0; if (still > 2.2) start(now / 1000);
+  paint(calm.matches ? 0 : now / 1000); words(); if (LAZY && !busy) prepare();
   // Weak machines get fewer pixels instead of fewer frames.
   if (settled && raw < .25 && !document.hidden) { times.push(raw); if (times.length === 60) { const f = times.sort((a, b) => a - b)[36], best = finest(), least = best * .7; times.length = 0;
     const set = v => { dpr = v; resize(); paint(now / 1000); };
@@ -223,6 +240,7 @@ world(mod(Math.round(u), N));
 Promise.race([arrived(), new Promise(r => setTimeout(r, 4000))]).then(() => requestAnimationFrame(now => {
   prev = now; paint(now / 1000); words(); document.documentElement.classList.add('ready'); performance.mark('loop-open'); if (DRIVE) tellHost({ open: true });
   requestAnimationFrame(tick);
+  if (LAZY) return;
   // The rest of the worlds are built quietly, nearest first.
   const at = mod(Math.round(u), N), rest = WORLDS.map((_, k) => (at + k) % N).filter(k => !worlds[k]); rest.sort((x, y) => Math.min(mod(x - at, N), mod(at - x, N)) - Math.min(mod(y - at, N), mod(at - y, N)));
   (async () => { for (const k of rest) { await new Promise(r => (window.requestIdleCallback || setTimeout)(r, { timeout: 400 })); const w = world(k); w.update(0, 0, 0); w.dress(0); await renderer.compileAsync(w.scene, cam2); } performance.mark('loop-all'); settled = true; })();
