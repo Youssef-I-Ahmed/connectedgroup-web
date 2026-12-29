@@ -68,7 +68,7 @@ const aside = i => {
 
 // The picture on screen is always as fine as the screen (sharp). The scene behind it is drawn with fewer pixels (finest) and gathered over several frames;
 // tick() lowers only that second number, where the picture would really stutter (under 30 frames a second), and tries again later.
-let cap = 3; // only a machine that still stutters with the smallest scene gets a coarser picture
+let cap = 3, chances = 3; // only a machine that still stutters with the smallest scene gets a coarser picture
 const sharp = () => Math.min(Math.max(devicePixelRatio, 1.5), cap, Math.sqrt(5.2e6 / (innerWidth * innerHeight)));
 const finest = () => Math.min(sharp(), Math.max(2, sharp() * .72), Math.sqrt(2.6e6 / (innerWidth * innerHeight)));
 let canvas0 = '', D = 16, fov = 45, dpr = finest(), tall = false;
@@ -76,7 +76,7 @@ const worlds = new Array(N);
 // ?fast: the camera reaches the next place in about one second instead of two. ?lazy: only the place ahead is made ready, the others while the visitor stands still (see prepare() below).
 const PACE = query.has('fast') ? 4.8 : 2.4, LAZY = query.has('lazy'); let opened = false;
 function world(i) {
-  if (!worlds[i]) { const w = worlds[i] = BUILD[WORLDS[i].id](-(L - D), walk(WORLDS[i].id, -(L - D), tall)); reflections(w); w.dome = w.scene.children.find(o => o.renderOrder === -10); w.dome.userData.horizon?.then(c => { w.scene.fog.color.copy(c); reflections(w); }); if (!LAZY || !opened) { w.caught = true; Promise.all([w.dome.userData.horizon, arrived()]).then(() => capture(w)); } opened = true; w.dress = dress(WORLDS[i].id, w); }
+  if (!worlds[i]) { const w = worlds[i] = BUILD[WORLDS[i].id](-(L - D), walk(WORLDS[i].id, -(L - D), tall)); reflections(w); w.dome = w.scene.children.find(o => o.renderOrder === -10); w.dome.userData.horizon?.then(c => { w.scene.fog.color.copy(c); reflections(w); }, () => {}); if (!LAZY || !opened) { w.caught = true; Promise.allSettled([w.dome.userData.horizon, arrived()]).then(() => capture(w)); } opened = true; w.dress = dress(WORLDS[i].id, w); }
   return worlds[i];
 }
 function resize() {
@@ -231,7 +231,7 @@ async function prepare() {
   busy = true;
   try {
     const w = world(mod(k + d, N)); if (d !== 0 && d !== 1) { w.update(0, 0, 0); w.dress(0); } await warm(w);
-    await Promise.all([w.dome.userData.horizon, arrived()]); while (rest < .15) await new Promise(requestAnimationFrame);
+    await Promise.allSettled([w.dome.userData.horizon, arrived()]); while (rest < .15) await new Promise(requestAnimationFrame);
     w.caught = true; capture(w); await warm(w);
   } finally { busy = false; }
 }
@@ -256,6 +256,7 @@ function tick(now) {
     const set = v => { dpr = v; resize(); paint(now / 1000); };
     if (f > 1 / 31 && dpr > least + .01) { if (now - raised < 8000) ceiling = dpr * .99; set(Math.max(least, dpr * .88)); lowered = now; }
     else if (f > 1 / 28 && cap > 1.5 && now - lowered > 3000) { cap = Math.max(1.5, sharp() * .85); set(Math.min(dpr, finest())); lowered = now; }
+    else if (f < 1 / 45 && cap < 3 && chances && atStop() && now - lowered > 9000) { chances--; cap = 3; set(Math.min(dpr, finest())); raised = lowered = now; }
     else if (f < 1 / 40 && atStop() && dpr < Math.min(best, ceiling) - .01 && now - lowered > 6000) { set(Math.min(best, ceiling, dpr / .88)); raised = now; } } }
 }
 world(mod(Math.round(u), N));

@@ -3,6 +3,8 @@ import { THREE, rng, patch, FEEL, FEEL_GLSL } from './kit.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 const URL = import.meta.env.BASE_URL + 'real/', pending = new Set(), cache = {};
 const wait = p => { pending.add(p); p.catch(e => console.warn('asset', e)).finally(() => pending.delete(p)); return p; };
+/* A weak connection drops a file now and then: ask again, a little later each time, before giving up. */
+const again = (ask, left = 5, pause = 500) => ask().catch(e => left ? new Promise(r => setTimeout(r, pause)).then(() => again(ask, left - 1, pause * 1.8)) : Promise.reject(e));
 /* Resolves when all that was asked for so far has arrived. */
 export const arrived = () => Promise.allSettled([...pending]);
 
@@ -10,7 +12,7 @@ function picture(name, srgb = false, mips = true) {
   return cache[name] ??= (() => {
     const t = new THREE.Texture(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = 8;
     if (!mips) { t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; t.wrapT = THREE.ClampToEdgeWrapping; }
-    t.userData.ready = wait(new Promise((ok, no) => { const i = new Image(); i.decoding = 'async'; i.onload = () => { t.image = i; t.needsUpdate = true; ok(t); }; i.onerror = () => no(new Error(name)); i.src = URL + name + '.webp'; }));
+    t.userData.ready = wait(again(() => new Promise((ok, no) => { const i = new Image(); i.decoding = 'async'; i.onload = () => { t.image = i; t.needsUpdate = true; ok(t); }; i.onerror = () => no(new Error(name)); i.src = URL + name + '.webp'; })));
     return t;
   })();
 }
@@ -80,7 +82,7 @@ export function grove(scene, name, spots, { y0, size = .42, tint = '#fff', seed 
 const gltf = new GLTFLoader(), files = {};
 export function props(scene, name, list, { scale = 1 / 6, glow = null, tint = null, shadow = .8 } = {}) {
   const o = new THREE.Group(); scene.add(o); if (shadow) o.add(blobs(list.map(([x, y, z, , s = 1]) => [x, y + .012, z, s * shadow]), .7));
-  wait(files[name] ??= gltf.loadAsync(URL + name + '.glb')).then(f => { f.scene.updateMatrixWorld(true); f.scene.traverse(n => { if (!n.isMesh) return; const mat = n.material.clone(); mat.envMapIntensity = 1; if (glow && /bulb|glass/.test(mat.name)) { mat.emissive = new THREE.Color(glow); mat.emissiveIntensity = /bulb/.test(mat.name) ? 14 : 1.4; mat.emissiveMap = null; mat.transparent = false; } if (tint) mat.color.multiply(new THREE.Color(tint));
+  wait(files[name] ??= again(() => gltf.loadAsync(URL + name + '.glb'))).then(f => { f.scene.updateMatrixWorld(true); f.scene.traverse(n => { if (!n.isMesh) return; const mat = n.material.clone(); mat.envMapIntensity = 1; if (glow && /bulb|glass/.test(mat.name)) { mat.emissive = new THREE.Color(glow); mat.emissiveIntensity = /bulb/.test(mat.name) ? 14 : 1.4; mat.emissiveMap = null; mat.transparent = false; } if (tint) mat.color.multiply(new THREE.Color(tint));
     const m = new THREE.InstancedMesh(n.geometry, mat, list.length); m.frustumCulled = false; m.castShadow = m.receiveShadow = true; list.forEach(([x, y, z, ry = 0, s = 1], i) => m.setMatrixAt(i, M.compose(V.set(x, y, z), Q.setFromEuler(E.set(0, ry, 0)), W.setScalar(s * scale)).multiply(n.matrixWorld))); o.add(m); }); scene.userData.sun.shadow.needsUpdate = true; });
   return o;
 }
