@@ -53,28 +53,39 @@ function capture(w) {
 const cam = new THREE.PerspectiveCamera(45, 1, .05, 260), cam2 = cam.clone();
 const doorScene = new THREE.Scene(), door = new THREE.Mesh(new THREE.CircleGeometry(2.36, 72), new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, stencilWrite: true, stencilRef: 1, stencilFunc: THREE.AlwaysStencilFunc, stencilZPass: THREE.ReplaceStencilOp }));
 door.position.z = -L; doorScene.add(door);
+// Behind the door distance starts again, and only there: the rest keeps its depth, which gather() in post.js needs.
+const farScene = new THREE.Scene(), farDoor = new THREE.Mesh(door.geometry, new THREE.ShaderMaterial({ colorWrite: false, depthFunc: THREE.AlwaysDepth, stencilWrite: true, stencilRef: 1, stencilFunc: THREE.EqualStencilFunc, vertexShader: 'void main(){ gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); gl_Position.z = gl_Position.w; }', fragmentShader: 'void main(){ gl_FragColor = vec4(0.); }' }));
+farDoor.position.z = -L; farScene.add(farDoor);
 
 const mirror = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType }); MIRROR.t.value = mirror.texture;
-const film = post(renderer), paint = t => { renderer.setRenderTarget(film.main); draw(t); film.finish(speed, cam); };
+const film = post(renderer), paint = t => { renderer.setRenderTarget(film.main); draw(t); film.finish(speed, back, jit.x, jit.y); };
+// The tiny step aside of every frame (see gather in post.js), and the way back from this frame's view to the one before.
+const HOPS = Array.from({ length: 16 }, (_, n) => [2, 3].map(b => { let f = 1, r = 0; for (let i = n + 1; i > 0; i = Math.floor(i / b)) { f /= b; r += f * (i % b); } return r - .5; })), jit = { n: 0, x: 0, y: 0 }, back = new THREE.Matrix4(), seenFrom = new THREE.Matrix4(), seenNow = new THREE.Matrix4();
+const aside = i => {
+  seenNow.copy(cam.matrixWorld); seenNow.elements[14] -= i * L; seenNow.invert().premultiply(cam.projectionMatrix); back.copy(seenNow).invert().premultiply(seenFrom); seenFrom.copy(seenNow);
+  [jit.x, jit.y] = HOPS[jit.n = (jit.n + 1) % HOPS.length]; for (const c of [cam, cam2]) { c.projectionMatrix.elements[8] -= 2 * jit.x / film.main.width; c.projectionMatrix.elements[9] -= 2 * jit.y / film.main.height; }
+};
 
-// As sharp as the screen allows, within a number of pixels a good laptop or phone can draw. tick() lowers it only where the
-// picture would really stutter (under 30 frames a second), never far enough to show pixels, and tries again later.
-const finest = () => Math.min(Math.max(devicePixelRatio, 1.5), 2.4, Math.sqrt(3.8e6 / (innerWidth * innerHeight)));
-let D = 16, fov = 45, dpr = finest(), tall = false;
+// The picture on screen is always as fine as the screen (sharp). The scene behind it is drawn with fewer pixels (finest) and gathered over several frames;
+// tick() lowers only that second number, where the picture would really stutter (under 30 frames a second), and tries again later.
+let cap = 3, chances = 3; // only a machine that still stutters with the smallest scene gets a coarser picture
+const sharp = () => Math.min(Math.max(devicePixelRatio, 1.5), cap, Math.sqrt(5.2e6 / (innerWidth * innerHeight)));
+const finest = () => Math.min(sharp(), Math.max(2, sharp() * .72), Math.sqrt(2.6e6 / (innerWidth * innerHeight)));
+let canvas0 = '', D = 16, fov = 45, dpr = finest(), tall = false;
 const worlds = new Array(N);
 // ?fast: the camera reaches the next place in about one second instead of two. ?lazy: only the place ahead is made ready, the others while the visitor stands still (see prepare() below).
 const PACE = query.has('fast') ? 4.8 : 2.4, LAZY = query.has('lazy'); let opened = false;
 function world(i) {
-  if (!worlds[i]) { const w = worlds[i] = BUILD[WORLDS[i].id](-(L - D), walk(WORLDS[i].id, -(L - D), tall)); reflections(w); w.dome = w.scene.children.find(o => o.renderOrder === -10); w.dome.userData.horizon?.then(c => { w.scene.fog.color.copy(c); reflections(w); }); if (!LAZY || !opened) { w.caught = true; Promise.all([w.dome.userData.horizon, arrived()]).then(() => capture(w)); } opened = true; w.dress = dress(WORLDS[i].id, w); }
+  if (!worlds[i]) { const w = worlds[i] = BUILD[WORLDS[i].id](-(L - D), walk(WORLDS[i].id, -(L - D), tall)); reflections(w); w.dome = w.scene.children.find(o => o.renderOrder === -10); w.dome.userData.horizon?.then(c => { w.scene.fog.color.copy(c); reflections(w); }, () => {}); if (!LAZY || !opened) { w.caught = true; Promise.allSettled([w.dome.userData.horizon, arrived()]).then(() => capture(w)); } opened = true; w.dress = dress(WORLDS[i].id, w); }
   return worlds[i];
 }
 function resize() {
   const w = innerWidth, h = innerHeight, asp = w / h; tall = asp < 1;
   fov = tall ? 56 : 45; const half = Math.tan(fov * Math.PI / 360);
   D = clamp(17 / (2 * half * asp), 17, 42);
-  renderer.setPixelRatio(dpr); renderer.setSize(w, h, false); cam.aspect = cam2.aspect = asp;
+  const fine = sharp(); if (canvas0 !== `${w} ${h} ${fine}`) { canvas0 = `${w} ${h} ${fine}`; renderer.setPixelRatio(fine); renderer.setSize(w, h, false); } cam.aspect = cam2.aspect = asp;
   SHOW.h.value = h * dpr; SHOW.tall = tall;
-  film.size(Math.round(w * dpr), Math.round(h * dpr)); mirror.setSize(Math.round(w * dpr / 2), Math.round(h * dpr / 2)); MIRROR.s.value.set(Math.round(w * dpr), Math.round(h * dpr));
+  film.size(Math.round(w * dpr), Math.round(h * dpr), renderer.domElement.width, renderer.domElement.height); mirror.setSize(Math.round(w * dpr / 2), Math.round(h * dpr / 2)); MIRROR.s.value.set(Math.round(w * dpr), Math.round(h * dpr));
 }
 addEventListener('resize', () => { if (import.meta.env.DEV && window.__loop?.frozen) return; resize(); if (document.documentElement.classList.contains('ready')) paint(performance.now() / 1000); }); resize();
 
@@ -95,16 +106,26 @@ function push(d, fresh) {
 }
 /* Inside another page (?embed) the walk has a first and a last place, and beyond them the scroll belongs to that page. */
 const leaving = d => { if (!EMBED || !atStop() || !(d > 0 ? Math.round(u) >= N - 1 : Math.round(u) <= 0)) return false; if (parent !== window) parent.postMessage({ connectedLoop: 'leave', dir: Math.sign(d) }, '*'); return true; };
-let paused = false;
+let paused = false, one = false;
 if (DRIVE) {
   const box = () => frameElement.getBoundingClientRect(), relay = (type, e, more) => { const b = box(); frameElement.dispatchEvent(new parent[type](e.type, { bubbles: true, cancelable: true, clientX: e.clientX + b.left, clientY: e.clientY + b.top, ...more })); };
-  addEventListener('message', ({ data, origin }) => { if (origin !== location.origin || !data?.toLoop) return; const { place, run, sites } = data.toLoop;
+  addEventListener('message', ({ data, origin }) => { if (origin !== location.origin || !data?.toLoop) return; const { place, run, sites, foot } = data.toLoop; if (data.toLoop.one !== undefined) one = data.toLoop.one;
+    if (foot !== undefined) document.documentElement.style.setProperty('--foot', foot + 'px');
     if (place !== undefined && place !== aim) { dir = Math.sign(place - u) || 1; aim = place; document.documentElement.classList.add('moved'); }
     if (run !== undefined) paused = !run;
     if (sites) chapters.slice(1).forEach((c, i) => { const a = c.lastElementChild; a.hidden = !sites[i]; if (sites[i]) { a.href = sites[i]; a.target = '_blank'; a.rel = 'noopener'; } }); });
   // The page's smooth scroll and its own cursor keep working while the pointer is over the places.
   addEventListener('wheel', e => { if (!parent.lenis || e.ctrlKey) return; e.preventDefault(); relay('WheelEvent', e, { deltaX: e.deltaX, deltaY: e.deltaY, deltaMode: e.deltaMode, shiftKey: e.shiftKey }); }, { passive: false });
   addEventListener('pointermove', e => { if (e.pointerType === 'mouse') relay('PointerEvent', e, { pointerType: 'mouse' }); });
+  // One swipe, one place: the finger never scrolls the page from here, so a hard swipe cannot run on past the next place.
+  let from = null;
+  addEventListener('touchstart', e => { from = one && e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null; }, { passive: true });
+  addEventListener('touchmove', e => {
+    if (!one || e.touches.length > 1) return; const d = from ? from.y - e.touches[0].clientY : 0;
+    if (from && d < 0 && aim <= 0) return;                    // pulling the page down to refresh it
+    if (e.cancelable) e.preventDefault();
+    if (from && Math.abs(d) > 24 && Math.abs(d) > Math.abs(from.x - e.touches[0].clientX)) { from = null; tellHost({ step: Math.sign(d) }); }
+  }, { passive: false });
   document.documentElement.addEventListener('pointerleave', () => parent.document.dispatchEvent(new parent.PointerEvent('pointerleave')));
   document.documentElement.classList.toggle('host-cursor', parent.document.documentElement.classList.contains('mx-cursor-on'));
   tellHost({ hello: true });
@@ -180,6 +201,7 @@ function draw(t) {
   wake = lerp(wake, performance.now() - woke < 2600 ? 1 : 0, .07); TOUCH.k.value = wake * smooth(0, .1, prog); CLOCK.value = t;
   TOUCH.o.value.copy(cam.position); TOUCH.d.value.set(point.x, point.y, .5).applyMatrix4(far4.copy(cam.projectionMatrix).invert()).applyMatrix4(cam.matrixWorld).sub(cam.position).normalize();
   { const d = TOUCH.d.value, s = d.y < -.02 ? Math.min((GROUND - cam.position.y) / d.y, 60) : 60; far.copy(d).multiplyScalar(s).add(cam.position); far.y = GROUND; wake < .03 ? TOUCH.p.value.copy(far) : TOUCH.p.value.lerp(far, .16); }
+  cam2.projectionMatrix.copy(cam.projectionMatrix); aside(i);
   A.update(prog, t, z); A.dress(prog); A.scene.userData.sun.shadow.needsUpdate ||= !!A.live && beat % 3 === 0;
   // Places with water or polished floors are first drawn upside down, at half size.
   MIRROR.k.value = A.mirror ? smooth(0, .12, prog) : 0;
@@ -191,10 +213,10 @@ function draw(t) {
   stencil.setMask(255); renderer.clear(true, true, true);
   renderer.render(A.scene, cam);
   const B = world(b); TOUCH.k.value = SHOW.k = 0;
-  cam2.position.copy(cam.position); cam2.position.z += L; cam2.quaternion.copy(cam.quaternion); cam2.fov = cam.fov; cam2.updateProjectionMatrix(); cam2.projectionMatrix.elements[9] += shift; cam2.updateMatrixWorld();
+  cam2.position.copy(cam.position); cam2.position.z += L; cam2.quaternion.copy(cam.quaternion); cam2.updateMatrixWorld();
   B.update(0, t, z + L); B.dress(0); if (z < -L + 14) B.scene.userData.sun.shadow.needsUpdate ||= !!B.live && beat % 6 === 1;
   renderer.render(doorScene, cam);
-  renderer.clearDepth();
+  renderer.render(farScene, cam);
   stencil.setTest(true); stencil.setFunc(gl.EQUAL, 1, 255); stencil.setOp(gl.KEEP, gl.KEEP, gl.KEEP); stencil.setMask(0); stencil.setLocked(true);
   renderer.render(B.scene, cam2);
   stencil.setLocked(false); stencil.setTest(false); stencil.setMask(255);
@@ -209,7 +231,7 @@ async function prepare() {
   busy = true;
   try {
     const w = world(mod(k + d, N)); if (d !== 0 && d !== 1) { w.update(0, 0, 0); w.dress(0); } await warm(w);
-    await Promise.all([w.dome.userData.horizon, arrived()]); while (rest < .15) await new Promise(requestAnimationFrame);
+    await Promise.allSettled([w.dome.userData.horizon, arrived()]); while (rest < .15) await new Promise(requestAnimationFrame);
     w.caught = true; capture(w); await warm(w);
   } finally { busy = false; }
 }
@@ -233,6 +255,8 @@ function tick(now) {
   if (settled && raw < .25 && !document.hidden) { times.push(raw); if (times.length === 60) { const f = times.sort((a, b) => a - b)[36], best = finest(), least = best * .7; times.length = 0;
     const set = v => { dpr = v; resize(); paint(now / 1000); };
     if (f > 1 / 31 && dpr > least + .01) { if (now - raised < 8000) ceiling = dpr * .99; set(Math.max(least, dpr * .88)); lowered = now; }
+    else if (f > 1 / 28 && cap > 1.5 && now - lowered > 3000) { cap = Math.max(1.5, sharp() * .85); set(Math.min(dpr, finest())); lowered = now; }
+    else if (f < 1 / 45 && cap < 3 && chances && atStop() && now - lowered > 9000) { chances--; cap = 3; set(Math.min(dpr, finest())); raised = lowered = now; }
     else if (f < 1 / 40 && atStop() && dpr < Math.min(best, ceiling) - .01 && now - lowered > 6000) { set(Math.min(best, ceiling, dpr / .88)); raised = now; } } }
 }
 world(mod(Math.round(u), N));
