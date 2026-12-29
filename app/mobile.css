@@ -71,7 +71,7 @@ html[lang="ar"] .view-mobile, html[lang="ar"] .view-mobile * { font-family: var(
 .m-menu li a[aria-current] { color: var(--gold); }
 .m-menu-lang { align-self: flex-start; padding: calc(10 * var(--m)) calc(20 * var(--m)); border-radius: 999px; background: var(--gold); color: #fff !important; font-weight: 500; font-size: calc(15 * var(--m)); }
 html.m-menu-open { overflow: hidden; }
-html.m-menu-open .m-header--over { position: fixed; }
+html.m-menu-full .m-header--over { position: fixed; }
 
 /* buttons */
 .m-btn { display: inline-flex; align-items: center; padding: calc(14 * var(--m)) calc(22 * var(--m)); border-radius: calc(16 * var(--m)); background: var(--gold);
