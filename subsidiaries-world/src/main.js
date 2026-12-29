@@ -95,16 +95,26 @@ function push(d, fresh) {
 }
 /* Inside another page (?embed) the walk has a first and a last place, and beyond them the scroll belongs to that page. */
 const leaving = d => { if (!EMBED || !atStop() || !(d > 0 ? Math.round(u) >= N - 1 : Math.round(u) <= 0)) return false; if (parent !== window) parent.postMessage({ connectedLoop: 'leave', dir: Math.sign(d) }, '*'); return true; };
-let paused = false;
+let paused = false, one = false;
 if (DRIVE) {
   const box = () => frameElement.getBoundingClientRect(), relay = (type, e, more) => { const b = box(); frameElement.dispatchEvent(new parent[type](e.type, { bubbles: true, cancelable: true, clientX: e.clientX + b.left, clientY: e.clientY + b.top, ...more })); };
-  addEventListener('message', ({ data, origin }) => { if (origin !== location.origin || !data?.toLoop) return; const { place, run, sites } = data.toLoop;
+  addEventListener('message', ({ data, origin }) => { if (origin !== location.origin || !data?.toLoop) return; const { place, run, sites, foot } = data.toLoop; if (data.toLoop.one !== undefined) one = data.toLoop.one;
+    if (foot !== undefined) document.documentElement.style.setProperty('--foot', foot + 'px');
     if (place !== undefined && place !== aim) { dir = Math.sign(place - u) || 1; aim = place; document.documentElement.classList.add('moved'); }
     if (run !== undefined) paused = !run;
     if (sites) chapters.slice(1).forEach((c, i) => { const a = c.lastElementChild; a.hidden = !sites[i]; if (sites[i]) { a.href = sites[i]; a.target = '_blank'; a.rel = 'noopener'; } }); });
   // The page's smooth scroll and its own cursor keep working while the pointer is over the places.
   addEventListener('wheel', e => { if (!parent.lenis || e.ctrlKey) return; e.preventDefault(); relay('WheelEvent', e, { deltaX: e.deltaX, deltaY: e.deltaY, deltaMode: e.deltaMode, shiftKey: e.shiftKey }); }, { passive: false });
   addEventListener('pointermove', e => { if (e.pointerType === 'mouse') relay('PointerEvent', e, { pointerType: 'mouse' }); });
+  // One swipe, one place: the finger never scrolls the page from here, so a hard swipe cannot run on past the next place.
+  let from = null;
+  addEventListener('touchstart', e => { from = one && e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null; }, { passive: true });
+  addEventListener('touchmove', e => {
+    if (!one || e.touches.length > 1) return; const d = from ? from.y - e.touches[0].clientY : 0;
+    if (from && d < 0 && aim <= 0) return;                    // pulling the page down to refresh it
+    if (e.cancelable) e.preventDefault();
+    if (from && Math.abs(d) > 24 && Math.abs(d) > Math.abs(from.x - e.touches[0].clientX)) { from = null; tellHost({ step: Math.sign(d) }); }
+  }, { passive: false });
   document.documentElement.addEventListener('pointerleave', () => parent.document.dispatchEvent(new parent.PointerEvent('pointerleave')));
   document.documentElement.classList.toggle('host-cursor', parent.document.documentElement.classList.contains('mx-cursor-on'));
   tellHost({ hello: true });

@@ -19,4 +19,5 @@ Flags in `lib/motion-config.ts`. Design-native behaviors (hover, appear, typewri
 ## Subsidiaries world
 `/subsidiaries` shows the group and its eight companies as real 3D places; the page scroll picks the place (flag `subsWorld`, `lib/fx/subs-world.js`).
 - Company web addresses for the "Visit site" button: `SUB_SITES` in `components/SubsidiariesDeck.tsx`. Empty = no button.
+- One scroll, one company (flag `subsOneScroll`): a wheel turn, trackpad push, swipe or arrow press moves exactly one place, however hard it is. On phones the picture runs under the browser bars; `EDGE` in `lib/fx/subs-world.js` holds the strip colours.
 - Source of the places: `subsidiaries-world/` (its own small Vite project). After a change: `cd subsidiaries-world && npm install && npm run build`, which rewrites `public/subsidiaries-world/`. Never edit that folder by hand.
