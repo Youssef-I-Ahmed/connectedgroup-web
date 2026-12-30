@@ -1050,3 +1050,15 @@ html.mxf-pageFill, html.mxf-pageFill body { background: rgb(241, 237, 228); }
 .m-burger .lines svg { width: 12px; height: 5px; overflow: hidden; }
 .m-burger .lines .m { animation: mx-fold-rays calc(1.5s - var(--p) * .15s) linear infinite paused; }
 @media (prefers-reduced-motion: reduce) { .m-burger .lines .m { animation: none; } .m-burger.has-icon > i, .m-burger.has-icon > span { transition: none; } }
+
+/* ===== I4 "Visit site" outside the 3D world: the deck's cards, both infinity paths and the phone's grid ===== */
+a.mx-visit.mx-visit { display: inline-block; padding: 9px 18px; border-radius: 99px; background: #2a2d34; color: #fff; font: 500 14px / 1.3 var(--f-inter), sans-serif; white-space: nowrap; text-decoration: none; transition: background .25s; }
+html[lang="ar"] a.mx-visit.mx-visit { font-family: var(--f-alexandria), sans-serif; }
+.mx-visit:focus-visible { outline: 2px solid #b09b78; outline-offset: 3px; }
+@media (hover: hover) { a.mx-visit.mx-visit:hover { background: rgb(150, 126, 88); } }
+.mx-inf__text .mx-visit { margin-top: calc(14 * var(--u)); pointer-events: auto; }
+.m-inf__stage > .mx-visit { position: absolute; left: 50%; translate: -50% 0; z-index: 101; }
+:is(.mx-deck__card, .m-subs__card) { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+:is(.mx-deck__card, .m-subs__card) > img { flex: 1; min-height: 0; }
+:is(.mx-deck__card, .m-subs__card) > a.mx-visit.mx-visit { padding: 5px 14px; font-size: 12px; }
+.m-subs__card { height: calc(128 * var(--m)); }

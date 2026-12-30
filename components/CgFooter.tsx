@@ -2,11 +2,11 @@ import type { Lang } from "@/lib/pages";
 import { tr, href } from "@/lib/i18n";
 import LogoMark from "./LogoMark";
 import { motionConfig } from "@/lib/motion-config";
-import { SUB_SLUGS, COMPANIES } from "./SubsidiariesDeck";
+import { SUB_SLUGS, SUB_SITES, COMPANIES } from "./SubsidiariesDeck";
 
 // U1 unified footer (flag footerStyle "ao"): the Ammar Omar footer (Yousef's FOOTER-SPEC.md + footer-kit, 15 Dec)
 // with Connected Group content. Brand block left (A+O mark, name, tagline, round social icons), Companies + Support
-// right; hovering or focusing a company turns it bold in its colour. Under it:
+// right; each company links to its own site, and hovering or focusing it turns it bold in its colour. Under it:
 // copyright + Back to top, then the big CONNECTED GROUP whose geometric pattern shows only under the pointer
 // (phones: it sweeps across every 5s). Styles: app/cg-footer.css; behaviour: lib/fx/cg-footer.js.
 // Company names, Connected Group itself included, stay in English in both languages.
@@ -31,7 +31,6 @@ export default function CgFooter({ lang, view }: { lang: Lang; view: "d" | "m" }
   const t = tr(lang);
   const c = T[lang];
   const year = 2026;
-  const subs = href(lang, "/subsidiaries");
   return (
     <div className={`cgf cgf--${view}${motionConfig.footerTopFlow ? " cgf--flow" : ""}`} data-cgf="">
       <footer className="ao-ft">
@@ -59,7 +58,7 @@ export default function CgFooter({ lang, view }: { lang: Lang; view: "d" | "m" }
             <div className="ao-ft__col">
               <h4>{t("Subsidiaries")}</h4>
               {COMPANIES.en.map((name, i) => (
-                <a key={name} className="ao-ft__co" data-co={SUB_SLUGS[i]} href={`${subs}#${SUB_SLUGS[i]}`}>
+                <a key={name} className="ao-ft__co" data-co={SUB_SLUGS[i]} href={SUB_SITES[i]} target="_blank" rel="noopener">
                   <span className="ao-ft__co-name" data-text={name}>{name}</span>
                 </a>
               ))}
