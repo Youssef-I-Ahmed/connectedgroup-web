@@ -1,8 +1,9 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { iconMotion, LINES, playEvery8 } from "@/lib/fx/nav-fold";
+import { iconMotion, LINES, playEvery8, tapAway } from "@/lib/fx/nav-fold";
 import { motionConfig } from "@/lib/motion-config";
 
+const small = motionConfig.mMenuSmall;
 type Item = { href: string; label: string; active: boolean };
 export default function MobileMenu({ items, langHref, langLabel, langCode, menuLabel }: {
   items: Item[]; langHref: string; langLabel: string; langCode: string; menuLabel: string;
@@ -14,7 +15,11 @@ export default function MobileMenu({ items, langHref, langLabel, langCode, menuL
     if (motionConfig.mMenuIcon) return playEvery8(iconMotion(btn), () => btn.offsetWidth > 0 && btn.ariaExpanded !== "true");
   }, []);
   useEffect(() => {
+    if (small) return tapAway(() => burger.current?.ariaExpanded === "true", ".m-header :is(a, button, ul)", () => setOpen(false));
+  }, []);
+  useEffect(() => {
     document.documentElement.classList.toggle("m-menu-open", open);
+    document.documentElement.classList.toggle("m-menu-full", open && !small);
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -25,7 +30,7 @@ export default function MobileMenu({ items, langHref, langLabel, langCode, menuL
         <span /><span /><span />
         {motionConfig.mMenuIcon && <i dangerouslySetInnerHTML={{ __html: LINES }} />}
       </button>
-      <nav className={`m-menu${open ? " is-open" : ""}`} aria-hidden={!open}>
+      <nav className={`${small ? "m-mini" : "m-menu"}${open ? " is-open" : ""}`} aria-hidden={!open}>
         <ul>
           {items.map((it, i) => (
             <li key={it.href} style={{ ["--i" as string]: i }}>
@@ -33,7 +38,7 @@ export default function MobileMenu({ items, langHref, langLabel, langCode, menuL
             </li>
           ))}
         </ul>
-        <a className="m-menu-lang" href={langHref} hrefLang={langCode} lang={langCode} tabIndex={open ? 0 : -1}>{langLabel}</a>
+        <a className={small ? "m-mini-lang" : "m-menu-lang"} href={langHref} hrefLang={langCode} lang={langCode} tabIndex={open ? 0 : -1}>{langLabel}</a>
       </nav>
     </>
   );
