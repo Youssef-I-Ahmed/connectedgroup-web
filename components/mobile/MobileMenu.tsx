@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { menuRail } from "@/lib/fx/menu-rail";
 import { iconMotion, LINES, playAgain, tapAway } from "@/lib/fx/nav-fold";
 import { motionConfig } from "@/lib/motion-config";
 
@@ -10,12 +11,17 @@ export default function MobileMenu({ items, langHref, langLabel, langCode, menuL
 }) {
   const [open, setOpen] = useState(false);
   const burger = useRef<HTMLButtonElement>(null);
+  const nav = useRef<HTMLElement>(null);
   useEffect(() => {
     const btn = burger.current!;
     if (motionConfig.mMenuIcon) return playAgain(iconMotion(btn), () => btn.offsetWidth > 0 && btn.ariaExpanded !== "true");
   }, []);
   useEffect(() => {
     if (small) return tapAway(() => burger.current?.ariaExpanded === "true", ".m-header :is(a, button, ul)", () => setOpen(false));
+  }, []);
+  useEffect(() => {
+    const el = nav.current!;
+    if (small && motionConfig.mMenuRail) return menuRail({ card: el.querySelector("ul")!, watch: el, isOpen: () => el.classList.contains("is-open"), every: motionConfig.mLoopSec });
   }, []);
   useEffect(() => {
     document.documentElement.classList.toggle("m-menu-open", open);
@@ -30,7 +36,7 @@ export default function MobileMenu({ items, langHref, langLabel, langCode, menuL
         <span /><span /><span />
         {motionConfig.mMenuIcon && <i dangerouslySetInnerHTML={{ __html: LINES }} />}
       </button>
-      <nav className={`${small ? "m-mini" : "m-menu"}${open ? " is-open" : ""}`} aria-hidden={!open}>
+      <nav ref={nav} className={`${small ? "m-mini" : "m-menu"}${open ? " is-open" : ""}`} aria-hidden={!open}>
         <ul>
           {items.map((it, i) => (
             <li key={it.href} style={{ ["--i" as string]: i }}>
