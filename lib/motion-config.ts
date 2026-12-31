@@ -115,6 +115,7 @@ export const motionConfig = {
   heroLight: true, // L2 home: the page opens after a few hero frames, the rest follow; only the frames around the scroll are kept unpacked in memory (lib/fx/frame-store.js); the 3D logo is built once the page is open (lib/fx/logo-3d.js). false = all 181 first
   lightPaint: true, // L3 film grain without a blend layer over the whole page, and the soft gold drift redrawn 10 times a second instead of 60 (app/fixes.css, app/mobile-fx.css). Same look. false = as before
   mSharp3d: true, // L4 phones: the gold 3D logo is drawn at the screen's own fineness, up to 3x (lib/fx/logo-3d.js). false = 2x at most
+  iphoneLight: true, // L7 iPhones only: the gold 3D logo and the hero frames at 2x, and the Subsidiaries places with fewer pixels behind the same picture (lib/fx/iphone.js, ?iphone in subsidiaries-world/src/main.js). false = as on every other phone
   subsLight: true, // L5 Subsidiaries 3D: while nothing moves but the background, it is drawn 30 times a second; full speed for every move, show and pointer; water mirrors every second frame (?light in subsidiaries-world/src/main.js). false = always full
   subsTrueLogos: true, // L6 Subsidiaries 3D: the second colour of each logo as in the company's own file: Capital's bar green, Potential's strokes fading purple, Conversions' palm, Flow's two greys (?true in subsidiaries-world/). false = gold / pink ones
   // T: heading face (desktop, EN). "inter" = current L1 look. "montserrat" = the face of the official

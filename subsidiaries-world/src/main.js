@@ -18,7 +18,7 @@ $('#story').innerHTML = WORLDS.map((w, i) => {
 const chapters = [...document.querySelectorAll('.chapter')], EMBED = new URLSearchParams(location.search).has('embed'); if (EMBED) document.documentElement.classList.add('embed');
 /* ?embed&drive: a page of the same site holds this one still and its own scroll says which place to stand in. */
 // ?light: less work for the same picture. ?quiet: a finger moves on, but nothing answers it. ?every: seconds between two of the places' own small moves on a touch screen.
-const query = new URLSearchParams(location.search), LIGHT = query.has('light'), QUIET = query.has('quiet') && hands.matches, EVERY = +query.get('every') || 8, DRIVE = query.has('drive') && parent !== window && parent.location.origin === location.origin, tellHost = m => parent.postMessage({ connectedLoop: m }, location.origin);
+const query = new URLSearchParams(location.search), LIGHT = query.has('light'), IPHONE = query.has('iphone'), QUIET = query.has('quiet') && hands.matches, EVERY = +query.get('every') || 8, DRIVE = query.has('drive') && parent !== window && parent.location.origin === location.origin, tellHost = m => parent.postMessage({ connectedLoop: m }, location.origin);
 if (DRIVE) { const [h, , a] = chapters[0].children; document.documentElement.classList.add('drive'); h.textContent = LAPS[0].big = AR ? 'الشركات التابعة' : 'Subsidiaries'; a.href = (AR ? '/ar' : '') + '/about'; document.querySelectorAll('.chapter a').forEach((e, i) => { e.target = '_top'; if (i) e.hidden = true; }); }
 { const m = MARKS.group, s = $('#brand-mark'); s.setAttribute('viewBox', '112 86 139 73'); s.innerHTML = m.parts.map(p => `<path d="${p.d}" transform="translate(${p.m[4]} ${p.m[5]})" opacity="${p.o}"/>`).join(''); }
 
@@ -69,9 +69,10 @@ const aside = i => {
 
 // The picture on screen is always as fine as the screen (sharp). The scene behind it is drawn with fewer pixels (finest) and gathered over several frames;
 // tick() lowers only that second number, where the picture would really stutter (under 30 frames a second), and tries again later.
-let cap = 3, chances = 3; // only a machine that still stutters with the smallest scene gets a coarser picture
+// ?iphone: a picture of 2 points for each of the screen's, a smaller scene behind it, and any step down only while the camera rests (30 a second is what Low Power Mode gives, and no reason for one).
+const TOP = IPHONE ? 2 : 3; let cap = TOP, chances = 3; // only a machine that still stutters with the smallest scene gets a coarser picture
 const sharp = () => Math.min(Math.max(devicePixelRatio, 1.5), cap, Math.sqrt(5.2e6 / (innerWidth * innerHeight)));
-const finest = () => Math.min(sharp(), Math.max(2, sharp() * .72), Math.sqrt((LIGHT ? 2e6 : 2.6e6) / (innerWidth * innerHeight)));
+const finest = () => Math.min(sharp(), IPHONE ? 1.6 : Math.max(2, sharp() * .72), Math.sqrt((LIGHT ? 2e6 : 2.6e6) / (innerWidth * innerHeight)));
 const kept = { a: -1, beat: -9, at: new THREE.Vector3(), q: new THREE.Quaternion() }; let idle = false; // the camera of the last mirrored picture
 let canvas0 = '', D = 16, fov = 45, dpr = finest(), tall = false;
 const worlds = new Array(N);
@@ -261,11 +262,12 @@ function tick(now) {
   rest = Math.abs(aim - u) < .01 ? rest + dt : 0; still = atStop() && !show && !document.hidden ? still + dt : 0; if (still > 2.2) start(now / 1000);
   paint(calm.matches ? 0 : now / 1000); words(); if (LAZY && !busy) prepare();
   // Weak machines get fewer pixels instead of fewer frames.
-  if (settled && raw < .25 && !(idle && raw < 1 / 27) && !document.hidden) { times.push(raw); if (times.length === 60) { const f = times.sort((a, b) => a - b)[36], best = finest(), least = best * .7; times.length = 0;
+  if ((settled || IPHONE) && raw < .25 && !(idle && raw < 1 / 27) && !document.hidden) { times.push(raw); if (times.length === 60) { const f = times.sort((a, b) => a - b)[36], best = finest(), least = best * .7; times.length = 0;
     const set = v => { dpr = v; resize(); paint(now / 1000); };
-    if (f > 1 / 31 && dpr > least + .01) { if (now - raised < 8000) ceiling = dpr * .99; set(Math.max(least, dpr * .88)); lowered = now; }
-    else if (f > 1 / 28 && cap > 1.5 && now - lowered > 3000) { cap = Math.max(1.5, sharp() * .85); set(Math.min(dpr, finest())); lowered = now; }
-    else if (f < 1 / 45 && cap < 3 && chances && atStop() && now - lowered > 9000) { chances--; cap = 3; set(Math.min(dpr, finest())); raised = lowered = now; }
+    if (IPHONE && !atStop()) return;
+    if (f > (IPHONE ? 1 / 27 : 1 / 31) && dpr > least + .01) { if (now - raised < 8000) ceiling = dpr * .99; set(Math.max(least, dpr * .88)); lowered = now; }
+    else if (f > (IPHONE ? 1 / 25 : 1 / 28) && cap > 1.5 && now - lowered > 3000) { cap = Math.max(1.5, sharp() * .85); set(Math.min(dpr, finest())); lowered = now; }
+    else if (f < 1 / 45 && cap < TOP && chances && atStop() && now - lowered > 9000) { chances--; cap = TOP; set(Math.min(dpr, finest())); raised = lowered = now; }
     else if (f < 1 / 40 && atStop() && dpr < Math.min(best, ceiling) - .01 && now - lowered > 6000) { set(Math.min(best, ceiling, dpr / .88)); raised = now; } } }
 }
 world(mod(Math.round(u), N));
