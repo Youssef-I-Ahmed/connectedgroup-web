@@ -113,6 +113,7 @@ export const motionConfig = {
   mMenuStays: true, // S16 phones: going down, only the logo leaves; the menu button stays on every page (lib/fx/m-header.js, app/mobile-fx.css). false = both leave
   newsFill: true, // N5 News: the page's sheet always covers the whole first screen, so the footer no longer shows under it (app/fixes.css). false = as tall as its text
   footerLast: true, // U4 the footer never shows before the page's content is over: every page's sheet covers the whole first screen, and when a held scene ends the page (Values, Vision / Mission) its last step covers the screen too (lib/fx/cg-footer.js, app/cg-footer.css). false = the footer can peek out under them
+  mFillArt: true, // N6 phones, News + Careers: the gold 3D logo of the About page fills the space the text leaves on the first screen; where the text already fills it, no logo (app/mobile-fx.css). false = text only
   heroLight: true, // L2 home: the page opens after a few hero frames, the rest follow; only the frames around the scroll are kept unpacked in memory (lib/fx/frame-store.js); the 3D logo is built once the page is open (lib/fx/logo-3d.js). false = all 181 first
   lightPaint: true, // L3 film grain without a blend layer over the whole page, and the soft gold drift redrawn 10 times a second instead of 60 (app/fixes.css, app/mobile-fx.css). Same look. false = as before
   mSharp3d: true, // L4 phones: the gold 3D logo is drawn at the screen's own fineness, up to 3x (lib/fx/logo-3d.js). false = 2x at most
