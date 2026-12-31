@@ -48,8 +48,8 @@ const clad = (m, night) => patch(m, { uniforms: { gone: m.userData.gone = { valu
   emissive: 'totalEmissiveRadiance += cLight + wash * diffuseColor.rgb * (1. - cGlass) * exp(-max(0., vCy + 3.66) * .62) * (.35 + .65 * pow(abs(cos(vC.x * 1.35)), 3.));' });
 
 /* Drops doubled points: they make the bevel fold over itself and fill the hole. */
-function clean(shape) {
-  const tidy = pts => { const o = []; for (const p of pts) if (!o.length || p.distanceTo(o.at(-1)) > .12) o.push(p); while (o.length > 3 && o[0].distanceTo(o.at(-1)) < .12) o.pop(); return o; };
+function clean(shape, gap = .12) {
+  const tidy = pts => { const o = []; for (const p of pts) if (!o.length || p.distanceTo(o.at(-1)) > gap) o.push(p); while (o.length > 3 && o[0].distanceTo(o.at(-1)) < gap) o.pop(); return o; };
   const s = new THREE.Shape(tidy(shape.getPoints(10))); s.holes = shape.holes.map(h => new THREE.Path(tidy(h.getPoints(10)))); return s;
 }
 
@@ -66,14 +66,21 @@ function along(g, shapes) {
   return new THREE.BufferAttribute(out, 1);
 }
 
+/* ?true: the second colour of each logo as in the company's own file (card-*.svg): there it is the first colour let through, so here it is the
+   first colour on its way to white by the same amount. Potential's strokes start whole beside the ring and fade away round the turn. */
+export const TRUE = new URLSearchParams(location.search).has('true');
+const LET = { flow: [1, .4, .66], capital: [.45, 1], conversions: [1, .45], potential: [.48, .33, .65, .22, .82, .15, .96, .99, 1, 1, .99, 1] };
+export const FADE = { potential: LET.potential };
+
 /* The real logo, extruded. Origin = centre of its O, at the back face, which is where the door hangs. */
 export function logo(id, materials) {
   // A little of its own colour in the dark, so the brand colour survives every light.
-  for (const m of materials) { m.emissive.copy(m.color); m.emissiveIntensity = .02; clad(m, NIGHT[id]); }
+  const shades = TRUE && LET[id]?.map(a => { if (a === 1) return materials[0]; const m = materials[1].clone(); m.color.set('#fff').convertLinearToSRGB().lerp(materials[0].color.clone().convertLinearToSRGB(), a).convertSRGBToLinear(); return m; });
+  for (const m of new Set(shades ? [...materials, ...shades] : materials)) { m.emissive.copy(m.color); m.emissiveIntensity = .02; clad(m, NIGHT[id]); }
   const { hole, parts } = MARKS[id], group = new THREE.Group(), loose = [];
   for (const p of parts) {
     const { paths } = loader.parse(`<svg xmlns="http://www.w3.org/2000/svg"><path d="${p.d}"/></svg>`);
-    const shapes = paths.flatMap(q => q.toShapes()).map(clean);
+    const shapes = paths.flatMap(q => q.toShapes()).map(q => clean(q, TRUE && id === 'ventures' ? .2 : .12)); // the puzzle's crowded points closed two of its gaps
     let g = new THREE.ExtrudeGeometry(shapes, { depth: DEPTH / S, bevelEnabled: true, bevelThickness: .9, bevelSize: .35, bevelOffset: -.35, bevelSegments: 3, curveSegments: 10 });
     g = toCreasedNormals(g, .5); g.setAttribute('run', along(g, shapes));
     const m = p.m;
@@ -84,7 +91,7 @@ export function logo(id, materials) {
     const c = g.boundingBox.getCenter(new THREE.Vector3());
     g.translate(-c.x, -c.y, 0);
     const solid = p === parts.reduce((a, b) => (b.d.length > a.d.length ? b : a));
-    const mesh = new THREE.Mesh(g, solid ? materials[0] : (p.o < 1 ? materials[1] : materials[0]));
+    const mesh = new THREE.Mesh(g, shades ? shades[parts.indexOf(p)] : solid ? materials[0] : (p.o < 1 ? materials[1] : materials[0]));
     mesh.position.set(c.x, c.y, 0);
     mesh.userData.home = mesh.position.clone(); mesh.castShadow = mesh.receiveShadow = true;
     group.add(mesh);

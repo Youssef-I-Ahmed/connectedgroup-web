@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { iconMotion, LINES, playEvery8, tapAway } from "@/lib/fx/nav-fold";
+import { iconMotion, LINES, playAgain, tapAway } from "@/lib/fx/nav-fold";
 import { motionConfig } from "@/lib/motion-config";
 
 const small = motionConfig.mMenuSmall;
@@ -12,7 +12,7 @@ export default function MobileMenu({ items, langHref, langLabel, langCode, menuL
   const burger = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     const btn = burger.current!;
-    if (motionConfig.mMenuIcon) return playEvery8(iconMotion(btn), () => btn.offsetWidth > 0 && btn.ariaExpanded !== "true");
+    if (motionConfig.mMenuIcon) return playAgain(iconMotion(btn), () => btn.offsetWidth > 0 && btn.ariaExpanded !== "true");
   }, []);
   useEffect(() => {
     if (small) return tapAway(() => burger.current?.ariaExpanded === "true", ".m-header :is(a, button, ul)", () => setOpen(false));

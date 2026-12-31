@@ -1,5 +1,5 @@
 /* One quiet moment in every place (a click starts it, the first visit plays it), and two tall banners beside the logo. */
-import { THREE, L, S, TAU, clamp, lerp, smooth, rng, patch, markCentre, CLOCK } from './kit.js';
+import { THREE, TRUE, L, S, TAU, clamp, lerp, smooth, rng, patch, markCentre, CLOCK } from './kit.js';
 import { MARKS } from './marks.js';
 import { WORLDS, LAPS, AR, caps } from './content.js';
 import { mark, sheet, font } from './brand.js';
@@ -30,7 +30,7 @@ function sample(w, h, n, paint, seed = 5) {
   for (let i = pts.length - 1; i > 0; i--) { const k = Math.floor(r() * (i + 1)); [pts[i], pts[k]] = [pts[k], pts[i]]; }
   return Array.from({ length: n }, (_, i) => pts[i % pts.length]);
 }
-export const samplePart = (id, n) => { const { box } = MARKS[id], h = Math.round(700 * box[3] / box[2]); return sample(700, h, n, x => mark(x, id, 350, h / 2, 698, '#fff')); };
+export const samplePart = (id, n) => { const { box } = MARKS[id], h = Math.round(700 * box[3] / box[2]); return sample(700, h, n, x => mark(x, id, 350, h / 2, 698, '#fff', TRUE)); };
 const sampleText = (lines, n) => sample(1400, 420, n, x => { x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.direction = AR ? 'rtl' : 'ltr'; x.font = `600 124px ${font()}`; lines.forEach((l, i) => x.fillText(caps(l), 700, 115 + i * 190, 1380)); });
 
 /* A swarm of lights that can take any shape. */

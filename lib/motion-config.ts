@@ -13,11 +13,11 @@ export const motionConfig = {
   navHideFrom: "top" as "top" | "hero", // S7 desktop nav leaves on scroll down and is back on any scroll up; "top" = from 140px, as on ammaromar.com, "hero" = only after 60% of the first screen (lib/fx/sticky-nav.js)
   navFold: true, // S9 desktop: past the top the whole header folds into one round button in the corner, the A+O mark in gold; the pages and the language pour out of it when it is pointed at or tapped (as on Connected Flow and Connected Identity). lib/fx/nav-fold.js. false = S7 (header hides going down, returns going up)
   navFoldMark: "lines" as "lines" | "bars" | "left" | "logo", // S10/S11 what is drawn in that button: "lines" = a menu icon of three lines, solid at rest, the A's rays of light running out of their right ends for as long as it is open, as the waves run on Connected Flow; "bars" = a menu icon of three stripes drawn from the logo, wide to narrow, their ends cut like the legs of the A; "left" = the left side of the mark, the A with its light stripes, like the cursor and the light on the footer's big name; "logo" = the whole A+O mark
-  mMenuIcon: true, // S13 phones: the phone's menu button shows the same moving icon as the desktop's (it plays every 8s) and turns into the X when open. false = three plain lines (components/mobile/MobileMenu.tsx)
+  mMenuIcon: true, // S13 phones: the phone's menu button shows the same moving icon as the desktop's (it plays every mLoopSec) and turns into the X when open. false = three plain lines (components/mobile/MobileMenu.tsx)
   mMenuSmall: true, // S14 phones: the phone menu is a small card that drops out under the round button, with the language beside the button and the page still in view, as on Connected Flow and Connected Identity. false = the menu over the whole screen (components/mobile/MobileMenu.tsx, app/mobile-fx.css)
   navLogoMoves: true, // S8 desktop: the logo leaves and comes back with the nav pill and the language button, as one header (lib/fx/home-link.js moves it into the sticky header). false = the logo stays at the top of the page
   navLogoUnify: true, // S4 desktop nav logo: the visible mark is 77 wide, 30 from the edge, 40 from the top on every page, and the nav pill is centered on About too; Figma had the mark 76 wide and 2.5 further in on Home, Subsidiaries, Careers and News (app/fixes.css)
-  mHoverLoop: true, // S5 phones: what hover plays on desktop plays by itself every 8s: wordmark light, About art light (app/cg-footer.css, app/mobile-fx.css). false = 5s
+  mHoverLoop: true, // S5 phones: what hover plays on desktop plays by itself every mLoopSec: wordmark light, About art light (app/cg-footer.css, app/mobile-fx.css). false = 5s
   // polish layer (not in Figma)
   smoothScroll: true, // E1 Lenis inertial wheel scroll (lib/fx/lenis.js)
   stickyNav: true, // E2 nav pill stays on screen, hides on scroll down (lib/fx/sticky-nav.js)
@@ -105,6 +105,18 @@ export const motionConfig = {
   mFooterRtl: true, // U4 same in the phone view. false = the English column order
   mFooterReveal: true, // U3 same reveal in the phone view. false = footer follows the page
   footerWmFx: "sheen" as "pattern" | "sheen", // W1 big CONNECTED GROUP under the AO footer, under the pointer: "sheen" = the logo's light stripes (thick band, then thinner + fainter) sit under the pointer and glide after it (lib/fx/cg-footer.js, app/cg-footer.css .cgf-wm--sheen); phones: a slow pass every 5s. "pattern" = the Ammar Omar pattern spot as before
+  // ----- meeting of 31 Dec -----
+  refreshTop: true, // R1 a refresh opens the page at its top, Subsidiaries at its first place; Back and Forward still return to where the visitor was (lib/RootLayout.tsx). false = the browser's own way
+  valuesOneScroll: true, // O1 About values: one wheel turn, swipe or arrow press = exactly one value, desktop + phone (lib/fx/one-scroll.js). false = V2b (free scroll steps through them)
+  mLoopSec: 3, // S15 touch screens: seconds between two runs of everything that plays by itself in place of a hover: menu icon, About light, footer name, Subsidiaries places. The one number for all of them; 8 = S5
+  mNoTouchFx: true, // P2 phones: nothing answers a tap or a finger except links and buttons that lead somewhere: the Values numbers, the Subsidiaries places and the press effects stay still. Desktop hover untouched. false = as before
+  mMenuStays: true, // S16 phones: going down, only the logo leaves; the menu button stays on every page (lib/fx/m-header.js, app/mobile-fx.css). false = both leave
+  newsFill: true, // N5 News: the page's sheet always covers the whole first screen, so the footer no longer shows under it (app/fixes.css). false = as tall as its text
+  heroLight: true, // L2 home: the page opens after a few hero frames, the rest follow; only the frames around the scroll are kept unpacked in memory (lib/fx/frame-store.js); the 3D logo is built once the page is open (lib/fx/logo-3d.js). false = all 181 first
+  lightPaint: true, // L3 film grain without a blend layer over the whole page, and the soft gold drift redrawn 10 times a second instead of 60 (app/fixes.css, app/mobile-fx.css). Same look. false = as before
+  mSharp3d: true, // L4 phones: the gold 3D logo is drawn at the screen's own fineness, up to 3x (lib/fx/logo-3d.js). false = 2x at most
+  subsLight: true, // L5 Subsidiaries 3D: while nothing moves but the background, it is drawn 30 times a second; full speed for every move, show and pointer; water mirrors every second frame (?light in subsidiaries-world/src/main.js). false = always full
+  subsTrueLogos: true, // L6 Subsidiaries 3D: the second colour of each logo as in the company's own file: Capital's bar green, Potential's strokes fading purple, Conversions' palm, Flow's two greys (?true in subsidiaries-world/). false = gold / pink ones
   // T: heading face (desktop, EN). "inter" = current L1 look. "montserrat" = the face of the official
   // subsidiary lockups + footer wordmark. "archivo" = Archivo Expanded, wide architectural grotesk.
   typeFace: "montserrat" as "inter" | "montserrat" | "archivo",

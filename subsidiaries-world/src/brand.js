@@ -1,5 +1,5 @@
 /* Each company's own mark in its place: flags along the way, metal set into the paving, signs over the road. */
-import { THREE, patch, CLOCK } from './kit.js';
+import { THREE, patch, CLOCK, TRUE, FADE } from './kit.js';
 import { MARKS } from './marks.js';
 import { WORLDS, AR, caps } from './content.js';
 import { GROUND, instanced } from './arch.js';
@@ -10,9 +10,15 @@ export function sheet(w, h, draw) { const K = 2;
   const c = document.createElement('canvas'); c.width = w * K; c.height = h * K; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
   const go = () => { const x = c.getContext('2d'); x.clearRect(0, 0, c.width, c.height); x.save(); x.scale(K, K); draw(x); x.restore(); t.needsUpdate = true; }; go(); document.fonts?.ready.then(go); return t;
 }
-export function mark(x, id, cx, cy, width, ink) {
+/* The light that runs out of the A in the group's own file (its gradient, letter for letter). */
+const RAY = [42.52 * .72, 71.57 * .35, 42.52 * -.59, 71.57 * .43, 42.52 * .82, 71.57 * .3], STOPS = [[0, 1], [.15, .98], [.3, .91], [.44, .8], [.59, .64], [.74, .43], [.89, .18], [.98, 0]];
+/* whole = every part at full strength, for whoever only needs the shape. */
+export function mark(x, id, cx, cy, width, ink, whole = false) {
   const { box, parts } = MARKS[id], k = width / box[2]; x.save(); x.translate(cx - box[2] * k / 2, cy - box[3] * k / 2); x.scale(k, k); x.translate(-box[0], -box[1]); x.fillStyle = ink;
-  for (const p of parts) { x.save(); x.globalAlpha = p.o; x.translate(p.m[4], p.m[5]); x.fill(new Path2D(p.d)); x.restore(); } x.restore();
+  parts.forEach((p, i) => { x.save(); x.globalAlpha = whole ? 1 : TRUE && FADE[id] ? FADE[id][i] : p.o; x.translate(p.m[4], p.m[5]); const d = new Path2D(p.d);
+    if (TRUE && !whole && id === 'group' && !i) { const g = x.createLinearGradient(0, 0, 1, 0), q = new Path2D(), [r, G, b] = new THREE.Color(ink).convertLinearToSRGB().toArray().map(v => Math.round(v * 255)); STOPS.forEach(([s, a]) => g.addColorStop(s, `rgba(${r},${G},${b},${a})`)); q.addPath(d, new DOMMatrix(RAY).inverse()); x.fillStyle = g; x.transform(...RAY); x.fill(q); }
+    else x.fill(d);
+    x.restore(); }); x.restore();
 }
 /* Cloth flags on slim masts. spots: [x, z]; scale 1 = a twelve metre mast. hang = height when there is no mast. */
 export function flags(scene, id, name, spots, { cloth, ink, scale = 1, hang = null, glow = .04 }) {

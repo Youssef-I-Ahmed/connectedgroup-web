@@ -254,11 +254,11 @@ html[dir="rtl"]:not(.mxf-arTrueLogo) .m-about2-artbox .m-about2-art { scale: non
   36% { --mx-msx: 1.4; }
   100% { --mx-msx: 1.4; }
 }
-/* S5 (flag mHoverLoop): the same 1.8s run, every 8s */
-.mxf-mHoverLoop .m-about2-artbox::after { animation: mx-msheen-8 8s 0.9s infinite; }
-@keyframes mx-msheen-8 {
+/* S5 (flag mHoverLoop): every --m-loop (mLoopSec) */
+.mxf-mHoverLoop .m-about2-artbox::after { animation: mx-msheen-loop var(--m-loop) 0.9s infinite; }
+@keyframes mx-msheen-loop {
   0% { --mx-msx: -0.4; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-  22.5% { --mx-msx: 1.4; }
+  60% { --mx-msx: 1.4; }
   100% { --mx-msx: 1.4; }
 }
 .mx-l3-ready .m-about2--home .m-about2-artbox::after { display: none; } /* the 3D logo sits there instead */
@@ -284,3 +284,22 @@ html[dir="rtl"]:not(.mxf-arTrueLogo) .m-about2-artbox .m-about2-art { scale: non
 .view-mobile .m-mini-lang { display: flex; position: absolute; z-index: 2; inset: auto; top: calc(22 * var(--m)); inset-inline-end: calc(64 * var(--m) + 8px); align-items: center; justify-content: center; height: calc(44 * var(--m)); padding: 0 20px; border: 0; border-radius: 999px; background: #1f1b14; color: #fff; box-shadow: 0 0 0 1px rgba(220, 193, 138, .38); -webkit-backdrop-filter: none; backdrop-filter: none; font-size: 14px; font-weight: 500; line-height: 1; white-space: nowrap; font-family: var(--f-alexandria), Inter, sans-serif; opacity: 0; visibility: hidden; scale: .4; transition: scale .35s cubic-bezier(.22,1,.36,1), opacity .2s, visibility 0s .35s; }
 .view-mobile .m-mini.is-open .m-mini-lang { opacity: 1; visibility: visible; scale: 1; transition: scale .5s cubic-bezier(.22,1,.36,1), opacity .3s, visibility 0s; }
 @media (prefers-reduced-motion: reduce) { .view-mobile .m-mini ul, .view-mobile .m-mini li a, .view-mobile .m-mini-lang { transition: none !important; } }
+
+/* ===== S16 mMenuStays: going down only the logo leaves; the round menu button stays where it is, on every page =====
+   The bar behind them goes with the logo, and what is under it can be touched. */
+.m-header .m-logo { transition: translate .5s cubic-bezier(.2, .8, .2, 1); }
+.mxf-mMenuStays .view-mobile .m-header.is-hidden { transform: none; background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; pointer-events: none; }
+.mxf-mMenuStays .m-header.is-hidden .m-logo { translate: 0 calc(-100 * var(--m)); }
+.mxf-mMenuStays .m-header.is-hidden .m-burger { pointer-events: auto; }
+@media (prefers-reduced-motion: reduce) { .m-header .m-logo { transition: none; } }
+
+/* ===== P2 mNoTouchFx: a finger only opens links ===== */
+.m-orbit--still .m-orbit__dot { pointer-events: none; }
+.mxf-mNoTouchFx .m-btn:active { scale: none; }
+.mxf-mNoTouchFx .cf--mobile .cf-send:active:not(:focus-visible)::before { transform: scaleX(0); }
+
+/* ===== L3 lightPaint, phones (see app/fixes.css) ===== */
+.mxf-lightPaint.mxf-meshBg :is(.m-about2, .m-contact)::after { animation-timing-function: steps(260); }
+@media (max-width: 743px) and (orientation: portrait), (max-width: 519px) {
+  .mxf-lightPaint.mxf-grain body::after { opacity: .043; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+}
