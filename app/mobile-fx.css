@@ -285,6 +285,14 @@ html[dir="rtl"]:not(.mxf-arTrueLogo) .m-about2-artbox .m-about2-art { scale: non
 .view-mobile .m-mini.is-open .m-mini-lang { opacity: 1; visibility: visible; scale: 1; transition: scale .5s cubic-bezier(.22,1,.36,1), opacity .3s, visibility 0s; }
 @media (prefers-reduced-motion: reduce) { .view-mobile .m-mini ul, .view-mobile .m-mini li a, .view-mobile .m-mini-lang { transition: none !important; } }
 
+/* ===== Phones: the drawing beside the links of the small menu (switch: mMenuRail; lib/fx/menu-rail.js). The words move over to give it room. ===== */
+@media (max-width: 767px) {
+  .view-mobile .m-mini ul[data-rail] { min-width: 208px; padding-inline-start: 50px; }
+  .view-mobile .m-mini ul[data-rail] li a { padding-inline: 16px; }
+  .menu-rail { position: absolute; top: 0; inset-inline-start: 0; max-width: none; pointer-events: none; }
+  [dir="rtl"] .menu-rail { transform: scaleX(-1); }
+}
+
 /* ===== S16 mMenuStays: going down only the logo leaves; the round menu button stays where it is, on every page =====
    The bar behind them goes with the logo, and what is under it can be touched. */
 .m-header .m-logo { transition: translate .5s cubic-bezier(.2, .8, .2, 1); }
@@ -302,12 +310,4 @@ html[dir="rtl"]:not(.mxf-arTrueLogo) .m-about2-artbox .m-about2-art { scale: non
 .mxf-lightPaint.mxf-meshBg :is(.m-about2, .m-contact)::after { animation-timing-function: steps(260); }
 @media (max-width: 743px) and (orientation: portrait), (max-width: 519px) {
   .mxf-lightPaint.mxf-grain body::after { opacity: .043; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-}
-
-/* ===== Phones: the drawing beside the links of the small menu (switch: mMenuRail; lib/fx/menu-rail.js). The words move over to give it room. ===== */
-@media (max-width: 767px) {
-  .view-mobile .m-mini ul[data-rail] { min-width: 208px; padding-inline-start: 50px; }
-  .view-mobile .m-mini ul[data-rail] li a { padding-inline: 16px; }
-  .menu-rail { position: absolute; top: 0; inset-inline-start: 0; max-width: none; pointer-events: none; }
-  [dir="rtl"] .menu-rail { transform: scaleX(-1); }
 }
