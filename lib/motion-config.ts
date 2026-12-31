@@ -17,7 +17,7 @@ export const motionConfig = {
   mMenuSmall: true, // S14 phones: the phone menu is a small card that drops out under the round button, with the language beside the button and the page still in view, as on Connected Flow and Connected Identity. false = the menu over the whole screen (components/mobile/MobileMenu.tsx, app/mobile-fx.css)
   navLogoMoves: true, // S8 desktop: the logo leaves and comes back with the nav pill and the language button, as one header (lib/fx/home-link.js moves it into the sticky header). false = the logo stays at the top of the page
   navLogoUnify: true, // S4 desktop nav logo: the visible mark is 77 wide, 30 from the edge, 40 from the top on every page, and the nav pill is centered on About too; Figma had the mark 76 wide and 2.5 further in on Home, Subsidiaries, Careers and News (app/fixes.css)
-  mHoverLoop: true, // S5 phones: what hover plays on desktop plays by itself every 8s: wordmark light, footer company colours, About art light (app/cg-footer.css, app/mobile-fx.css). false = 5s, and no company colours
+  mHoverLoop: true, // S5 phones: what hover plays on desktop plays by itself every 8s: wordmark light, About art light (app/cg-footer.css, app/mobile-fx.css). false = 5s
   // polish layer (not in Figma)
   smoothScroll: true, // E1 Lenis inertial wheel scroll (lib/fx/lenis.js)
   stickyNav: true, // E2 nav pill stays on screen, hides on scroll down (lib/fx/sticky-nav.js)

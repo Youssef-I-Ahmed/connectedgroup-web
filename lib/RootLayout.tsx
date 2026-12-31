@@ -5,6 +5,7 @@ import Preloader from "@/components/Preloader";
 import "../app/globals.css";
 import "../app/generated.css";
 import "../app/mobile.css";
+import "../app/form-alert.css";
 import "../app/fixes.css";
 import "../app/mobile-fx.css";
 import "../app/cg-footer.css";
