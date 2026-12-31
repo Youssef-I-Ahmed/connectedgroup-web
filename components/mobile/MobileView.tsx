@@ -191,6 +191,8 @@ export default function MobileView({ slug, lang }: { slug: Slug; lang: Lang }) {
             {slug === "careers" && <p className="m-kicker">{t("Connect your talent with opportunities that elevate you!")}</p>}
             {slug === "careers" && <p>{t(CAREERS)}</p>}
             {slug === "news" && <p>{t(NEWS)}</p>}
+            {/* N6: the gold logo fills what the text leaves of the first screen (app/mobile-fx.css) */}
+            {motionConfig.mFillArt && slug !== "subsidiaries" && <div className="m-fill" aria-hidden="true"><div className="m-fill__room"><i /></div></div>}
           </section>
         )}
 

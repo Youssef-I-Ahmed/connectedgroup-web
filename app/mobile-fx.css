@@ -311,3 +311,18 @@ html[dir="rtl"]:not(.mxf-arTrueLogo) .m-about2-artbox .m-about2-art { scale: non
 @media (max-width: 743px) and (orientation: portrait), (max-width: 519px) {
   .mxf-lightPaint.mxf-grain body::after { opacity: .043; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 }
+
+/* ===== N6 mFillArt: News + Careers. The text keeps its place; the gold logo takes the rest of the first screen (as it is with the
+   browser's bars showing), as large as fits. Under 120px of room there is no logo. Same light as on About, every --m-loop. ===== */
+.mxf-mFillArt :is(.mp-news, .mp-careers) .m-simple { display: flex; flex-direction: column; min-height: calc(100svh - 88 * var(--m)); padding-bottom: calc(28 * var(--m)); }
+.m-fill { flex: 1; position: relative; margin-top: calc(20 * var(--m)); }
+.m-fill__room { position: absolute; inset: 0; container-type: size; display: grid; place-items: center; } /* absolute: a size query reads 0 on a flex item stretched by min-height */
+.m-fill i { display: none; position: relative; width: min(94cqw, 163.9cqh); aspect-ratio: 1200 / 732; background: url(/figma/logo-3d-1200.webp) center / 100% 100% no-repeat; }
+@container (min-height: 120px) { .m-fill i { display: block; } }
+.m-fill i::after {
+  content: ""; position: absolute; inset: 0; mix-blend-mode: screen;
+  -webkit-mask: url(/figma/logo-3d-1200.webp) center / 100% 100% no-repeat; mask: url(/figma/logo-3d-1200.webp) center / 100% 100% no-repeat;
+  background: linear-gradient(105deg, transparent calc(var(--mx-msx) * 100% - 20%), rgba(255, 246, 226, .38) calc(var(--mx-msx) * 100% - 4%), rgba(255, 246, 226, .38) calc(var(--mx-msx) * 100% + 4%), transparent calc(var(--mx-msx) * 100% + 20%));
+}
+.mxf-mHoverLoop .m-fill i::after { animation: mx-msheen-loop var(--m-loop) 0.9s infinite; }
+@media (prefers-reduced-motion: reduce) { .m-fill.m-fill i::after { animation: none; } }

@@ -316,3 +316,16 @@ html[lang="ar"] .view-mobile .cgf .cgf-wm { letter-spacing: -0.035em !important;
 /* ---- U4 Arabic footer (flags footerRtl / mFooterRtl): the same order as Connected Flow's, read from the right:
    brand, companies, Support. The bar under it already follows the page direction. ---- */
 :is(html[dir="rtl"].mxf-footerRtl .cgf--d, html[dir="rtl"].mxf-mFooterRtl .cgf--m) .ao-ft__in { direction: rtl; }
+
+/* ---- U4 the footer comes last (flag footerLast): it stays covered until the page's content is over ---- */
+/* short pages: the sheet covers the whole first screen */
+.mxf-footerLast .view-desktop :is(.cg-careers, .cg-connect) > div,
+.mxf-footerLast .view-desktop .cg-connect .n-3-1480 { min-height: 100svh; } /* 3-1480: the gold half of Connect */
+.mxf-footerLast :is(.mp-careers, .mp-connect) > main { min-height: calc(100vh - 88 * var(--m)); min-height: calc(100lvh - 88 * var(--m)); }
+/* desktop Values and Vision / Mission: the room between the held stage and the bottom of the screen (its top and height as in app/fixes.css) */
+.mxf-footerLast .view-desktop .cg-held-last {
+  --held: min(calc(var(--held-stage) * var(--u)), var(--mx-stage-limit, 100svh));
+  min-height: calc(var(--held-end) * var(--u) + 100lvh - var(--held) - max(var(--mx-stage-inset, 0px), calc((100svh - var(--held)) / 2)));
+}
+/* phones: the held screen is as tall as the screen with the browser's bars showing; the page also covers what they uncover when they fold */
+.mxf-footerLast :is(.mp-about, .mp-home) > main:has(.m-orbit, .m-vms) { padding-bottom: calc(100lvh - 100svh); }
