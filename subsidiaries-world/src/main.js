@@ -17,7 +17,8 @@ $('#story').innerHTML = WORLDS.map((w, i) => {
 }).join('');
 const chapters = [...document.querySelectorAll('.chapter')], EMBED = new URLSearchParams(location.search).has('embed'); if (EMBED) document.documentElement.classList.add('embed');
 /* ?embed&drive: a page of the same site holds this one still and its own scroll says which place to stand in. */
-const query = new URLSearchParams(location.search), DRIVE = query.has('drive') && parent !== window && parent.location.origin === location.origin, tellHost = m => parent.postMessage({ connectedLoop: m }, location.origin);
+// ?light: less work for the same picture. ?quiet: a finger moves on, but nothing answers it. ?every: seconds between two of the places' own small moves on a touch screen.
+const query = new URLSearchParams(location.search), LIGHT = query.has('light'), QUIET = query.has('quiet') && hands.matches, EVERY = +query.get('every') || 8, DRIVE = query.has('drive') && parent !== window && parent.location.origin === location.origin, tellHost = m => parent.postMessage({ connectedLoop: m }, location.origin);
 if (DRIVE) { const [h, , a] = chapters[0].children; document.documentElement.classList.add('drive'); h.textContent = LAPS[0].big = AR ? 'الشركات التابعة' : 'Subsidiaries'; a.href = (AR ? '/ar' : '') + '/about'; document.querySelectorAll('.chapter a').forEach((e, i) => { e.target = '_top'; if (i) e.hidden = true; }); }
 { const m = MARKS.group, s = $('#brand-mark'); s.setAttribute('viewBox', '112 86 139 73'); s.innerHTML = m.parts.map(p => `<path d="${p.d}" transform="translate(${p.m[4]} ${p.m[5]})" opacity="${p.o}"/>`).join(''); }
 
@@ -70,7 +71,8 @@ const aside = i => {
 // tick() lowers only that second number, where the picture would really stutter (under 30 frames a second), and tries again later.
 let cap = 3, chances = 3; // only a machine that still stutters with the smallest scene gets a coarser picture
 const sharp = () => Math.min(Math.max(devicePixelRatio, 1.5), cap, Math.sqrt(5.2e6 / (innerWidth * innerHeight)));
-const finest = () => Math.min(sharp(), Math.max(2, sharp() * .72), Math.sqrt(2.6e6 / (innerWidth * innerHeight)));
+const finest = () => Math.min(sharp(), Math.max(2, sharp() * .72), Math.sqrt((LIGHT ? 2e6 : 2.6e6) / (innerWidth * innerHeight)));
+const kept = { a: -1, beat: -9, at: new THREE.Vector3(), q: new THREE.Quaternion() }; let idle = false; // the camera of the last mirrored picture
 let canvas0 = '', D = 16, fov = 45, dpr = finest(), tall = false;
 const worlds = new Array(N);
 // ?fast: the camera reaches the next place in about one second instead of two. ?lazy: only the place ahead is made ready, the others while the visitor stands still (see prepare() below).
@@ -85,7 +87,7 @@ function resize() {
   D = clamp(17 / (2 * half * asp), 17, 42);
   const fine = sharp(); if (canvas0 !== `${w} ${h} ${fine}`) { canvas0 = `${w} ${h} ${fine}`; renderer.setPixelRatio(fine); renderer.setSize(w, h, false); } cam.aspect = cam2.aspect = asp;
   SHOW.h.value = h * dpr; SHOW.tall = tall;
-  film.size(Math.round(w * dpr), Math.round(h * dpr), renderer.domElement.width, renderer.domElement.height); mirror.setSize(Math.round(w * dpr / 2), Math.round(h * dpr / 2)); MIRROR.s.value.set(Math.round(w * dpr), Math.round(h * dpr));
+  film.size(Math.round(w * dpr), Math.round(h * dpr), renderer.domElement.width, renderer.domElement.height); kept.a = -1; mirror.setSize(Math.round(w * dpr / 2), Math.round(h * dpr / 2)); MIRROR.s.value.set(Math.round(w * dpr), Math.round(h * dpr));
 }
 addEventListener('resize', () => { if (import.meta.env.DEV && window.__loop?.frozen) return; resize(); if (document.documentElement.classList.contains('ready')) paint(performance.now() / 1000); }); resize();
 
@@ -150,10 +152,10 @@ let touch = null; const canvas = renderer.domElement, mouse = { x: 0, y: 0 }, lo
 canvas.addEventListener('pointerdown', e => { touch = { y: e.clientY, moved: 0 }; canvas.setPointerCapture(e.pointerId); });
 addEventListener('pointermove', e => {
   if (e.pointerType === 'mouse') { mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = e.clientY / innerHeight * 2 - 1; }
-  if (!calm.matches) { point.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); woke = performance.now(); }
+  if (!calm.matches && (!QUIET || e.pointerType === 'mouse')) { point.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); woke = performance.now(); }
   if (touch && (e.pointerType !== 'mouse' || e.buttons)) { const d = touch.y - e.clientY; touch.y = e.clientY; touch.moved += Math.abs(d); if (touch.moved > 6) push(d / innerHeight * 1.5, true); }
 });
-canvas.addEventListener('pointerup', () => { if (touch && touch.moved < 6 ) step(1); touch = null; lastInput = 0; });
+canvas.addEventListener('pointerup', () => { if (touch && touch.moved < 6 && !QUIET) step(1); touch = null; lastInput = 0; });
 canvas.addEventListener('pointercancel', () => { touch = null; lastInput = 0; });
 
 /* ── Moments: they play by themselves, rest a little, and play again for as long as the visitor stays ── */
@@ -205,7 +207,10 @@ function draw(t) {
   A.update(prog, t, z); A.dress(prog); A.scene.userData.sun.shadow.needsUpdate ||= !!A.live && beat % 3 === 0;
   // Places with water or polished floors are first drawn upside down, at half size.
   MIRROR.k.value = A.mirror ? smooth(0, .12, prog) : 0;
-  if (A.mirror) {
+  // ?light: while the camera stands, the water keeps its picture for a second frame.
+  const hold = LIGHT && !idle && A.mirror && kept.a === a && kept.beat === beat - 1 && kept.at.distanceToSquared(cam.position) < 1e-5 && 1 - Math.abs(kept.q.dot(cam.quaternion)) < 1e-8;
+  if (A.mirror && !hold) {
+    kept.a = a; kept.beat = beat; kept.at.copy(cam.position); kept.q.copy(cam.quaternion);
     const S = A.scene, sun = S.userData.sun, fl = A.dome.material.uniforms.flip, wet = A.mirror; S.scale.y = -1; S.position.y = GROUND * 2; if (fl) fl.value = -1; const need = sun.shadow.needsUpdate, k = MIRROR.k.value; sun.shadow.needsUpdate = false; sun.shadow.intensity = 0; MIRROR.k.value = 0; MIRROR.t.value = null; for (const o of wet) o.visible = false;
     const to = renderer.getRenderTarget(); renderer.setRenderTarget(mirror); renderer.clear(); renderer.render(S, cam); renderer.setRenderTarget(to);
     S.scale.y = 1; S.position.y = 0; if (fl) fl.value = 1; sun.shadow.needsUpdate = need; sun.shadow.intensity = 1; MIRROR.t.value = mirror.texture; MIRROR.k.value = k; for (const o of wet) o.visible = true;
@@ -239,7 +244,11 @@ let prev = 0, slow = 0, times = [], settled = false, raised = -1e9, lowered = -1
 function tick(now) {
   requestAnimationFrame(tick); if (Math.abs(ringS - ringTo) > .002) follow();
   if (import.meta.env.DEV && window.__loop.frozen) return;
-  const raw = (now - prev) / 1000; if (raw < 1 / 75) return; prev = now; if (paused) return;
+  const raw = (now - prev) / 1000; if (raw < 1 / 75) return;
+  // ?light: nothing moves but water and walkers, nobody points at anything: every second frame is enough.
+  idle = LIGHT && settled && !show && !touch && u === aim && atStop() && Math.abs(speed) < 1e-3 && (hands.matches || now - woke > 2600);
+  if (idle && raw < 1 / 32) return;
+  prev = now; if (paused) return;
   const dt = Math.min(raw, .4);
   // Whatever starts finishes: a pause in the scroll sends the camera on to the next stop.
   if (!touch && now - lastInput > 130 && aim !== Math.round(aim)) aim = dir > 0 ? Math.ceil(aim - .03) : Math.floor(aim + .03);
@@ -247,12 +256,12 @@ function tick(now) {
   else { const w = PACE, n = Math.ceil(dt / .008), h = dt / n; for (let q = 0; q < n; q++) { vel += (w * w * (aim - u) - 2 * w * vel) * h; u += vel * h; } if (Math.abs(aim - u) < 1e-4 && Math.abs(vel) < 1e-3) { u = aim; vel = 0; } }
   speed = lerp(speed, calm.matches ? 0 : vel * 2.4 / PACE, 1 - Math.exp(-dt * 8));
   const e = 1 - Math.exp(-dt * 4); look.x = lerp(look.x, calm.matches ? 0 : mouse.x, e); look.y = lerp(look.y, calm.matches ? 0 : mouse.y, e);
-  // Without a mouse the places show what they can do by themselves, every eight seconds.
-  if (hands.matches && !calm.matches && !touch && atStop()) { const p = now / 1000 % 8 / 3; if (p < 1) { point.set(-.6 + p * 1.2, -.42 + Math.sin(p * 9) * .12); woke = now - 1200; } }
+  // Without a mouse the places show what they can do by themselves, every ?every seconds.
+  if (hands.matches && !calm.matches && !touch && atStop()) { const p = now / 1000 % EVERY / Math.min(3, EVERY * .6); if (p < 1) { point.set(-.6 + p * 1.2, -.42 + Math.sin(p * 9) * .12); woke = now - 1200; } }
   rest = Math.abs(aim - u) < .01 ? rest + dt : 0; still = atStop() && !show && !document.hidden ? still + dt : 0; if (still > 2.2) start(now / 1000);
   paint(calm.matches ? 0 : now / 1000); words(); if (LAZY && !busy) prepare();
   // Weak machines get fewer pixels instead of fewer frames.
-  if (settled && raw < .25 && !document.hidden) { times.push(raw); if (times.length === 60) { const f = times.sort((a, b) => a - b)[36], best = finest(), least = best * .7; times.length = 0;
+  if (settled && raw < .25 && !(idle && raw < 1 / 27) && !document.hidden) { times.push(raw); if (times.length === 60) { const f = times.sort((a, b) => a - b)[36], best = finest(), least = best * .7; times.length = 0;
     const set = v => { dpr = v; resize(); paint(now / 1000); };
     if (f > 1 / 31 && dpr > least + .01) { if (now - raised < 8000) ceiling = dpr * .99; set(Math.max(least, dpr * .88)); lowered = now; }
     else if (f > 1 / 28 && cap > 1.5 && now - lowered > 3000) { cap = Math.max(1.5, sharp() * .85); set(Math.min(dpr, finest())); lowered = now; }

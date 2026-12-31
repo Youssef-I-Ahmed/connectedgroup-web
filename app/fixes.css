@@ -1062,3 +1062,16 @@ html[lang="ar"] a.mx-visit.mx-visit { font-family: var(--f-alexandria), sans-ser
 :is(.mx-deck__card, .m-subs__card) > img { flex: 1; min-height: 0; }
 :is(.mx-deck__card, .m-subs__card) > a.mx-visit.mx-visit { padding: 5px 14px; font-size: 12px; }
 .m-subs__card { height: calc(128 * var(--m)); }
+
+/* ===== N5 newsFill: the News sheet always covers the first screen; the footer waits under it and shows on scroll ===== */
+.mxf-newsFill .cg-news > div { min-height: 100svh; }
+.mxf-newsFill .mp-news > main { min-height: calc(100vh - 88 * var(--m)); min-height: calc(100lvh - 88 * var(--m)); }
+
+/* ===== L3 lightPaint =====
+   Grain: "multiply" over the whole screen makes the browser blend every layer of the page again on every frame, the 3D
+   canvases too. The same noise as plain dark grains at the matching strength looks the same and costs one simple layer.
+   Gold drift: 60 repaints a second of whole sections become 10; at 16px a second nobody can tell. */
+.mxf-lightPaint.mxf-grain body::after { mix-blend-mode: normal; opacity: .051; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+@media (min-width: 744px), (orientation: landscape) and (min-width: 520px) {
+  .mxf-lightPaint.mxf-meshBg :is(.n-8-3070, .n-3-1480, .n-8-4540, .n-3-878, .n-3-1416, .n-5-364, .n-12-12459, .n-42-13057)::after { animation-timing-function: steps(260); }
+}

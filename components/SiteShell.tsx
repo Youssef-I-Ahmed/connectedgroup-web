@@ -81,7 +81,7 @@ export default function SiteShell({ children, lang, slug }: { children: ReactNod
     let world = motionConfig.subsDeck && motionConfig.subsWorld && slug === "subsidiaries" ? mountSubsWorld(root, { lang, onFail: () => { world?.(); world = null; infinity(); } }) : null;
     if (world) cleanups.push(() => world?.());
     else infinity();
-    if (motionConfig.valuesOrbit && slug === "about") cleanups.push(mountValuesOrbit(root, { scroll: motionConfig.valuesOrbitScroll }), mountMOrbit(root));
+    if (motionConfig.valuesOrbit && slug === "about") cleanups.push(mountValuesOrbit(root, { scroll: motionConfig.valuesOrbitScroll, one: motionConfig.valuesOneScroll }), mountMOrbit(root, { one: motionConfig.valuesOneScroll, still: motionConfig.mNoTouchFx }));
     if (motionConfig.valuesLine) cleanups.push(mountValuesLine(root));
     if (motionConfig.vmSplit && (slug === "about" || slug === "home")) cleanups.push(mountVmSplit(root), mountMVm(root));
     cleanups.push(mountMPolish(root, { parallax: motionConfig.parallax, founderSettle: motionConfig.mFounderSettle, threads: slug === "connect" && motionConfig.connectThreads, light: slug === "connect" && motionConfig.connectLight, glow: motionConfig.mConnectGlow, footer: !ao && motionConfig.footerFlow, wordmark: !ao && motionConfig.wordmark && motionConfig.wordmarkReveal }));
